@@ -1,0 +1,65 @@
+% =========================================================
+% 5. SUPUESTOS DE MODELACIÓN Y CONSIDERACIONES PRÁCTICAS   (T1.3)
+% =========================================================
+\section{Supuestos de modelación y consideraciones prácticas}
+\label{sec:supuestos}
+
+\subsection{Supuestos adoptados}
+
+El modelo de la Sección~\ref{sec:modelo} descansa en los supuestos de la Tabla~\ref{tab:supuestos}. Cada uno se acompaña de su consecuencia sobre la validez del modelo y de la etapa del proyecto en que se levanta.
+
+\begin{table}[H]
+\centering
+\caption{Supuestos de modelación, limitaciones y etapa de levantamiento.}
+\label{tab:supuestos}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.4cm}|}
+\hline
+\textbf{Supuesto} & \textbf{Limitación que implica} & \textbf{Se levanta en} \\
+\hline
+S1. Satélite y rotor rígidos, un solo eje de rotación & No hay acoplamiento giroscópico entre ejes ni modos flexibles (paneles solares). & Fuera de alcance; discusión de tres ejes \\
+\hline
+S2. Inercias y parámetros constantes & No se representa el consumo de propelente, el despliegue de paneles ni la variación térmica de $R$, $K_t$ o $b$. & Avance 2 (sensibilidad paramétrica) \\
+\hline
+S3. Motor de continua equivalente, relaciones $\tau_m=K_t i$ y $e_b=K_e\omega_w$ lineales & Se omiten la conmutación electrónica del motor sin escobillas, el rizado de torque y la saturación magnética. & Avance 2 \\
+\hline
+S4. Sin saturación de tensión, corriente, torque ni velocidad & El modelo admite corrientes superiores a $I_{max}$ y velocidades superiores a $\omega_{w,max}$. & Avance 2 \\
+\hline
+S5. Fricción solo viscosa & No se representa la fricción de Coulomb ni el efecto Stribeck, que dominan a baja velocidad y en las inversiones de giro. & Avance 2 \\
+\hline
+S6. Rotor balanceado y alineado con el eje de rotación & No se modelan las vibraciones por desbalance estático y dinámico del rotor. & Fuera de alcance \\
+\hline
+S7. Sensores ideales, sin retardo, ruido ni muestreo & El lazo de control del Avance 1 se simula en tiempo continuo. & Avance 2 (tiempo discreto) \\
+\hline
+S8. Perturbaciones agregadas en un solo torque $\tau_d$ acotado & No se distingue entre gradiente de gravedad, radiación solar, arrastre ni momento magnético residual. & Avance 2 (perfiles de $\tau_d$) \\
+\hline
+S9. Sin dinámica térmica & No se evalúa el calentamiento de rodamientos y devanados. & Fuera de alcance \\
+\hline
+S10. Parámetros del motor y del satélite asumidos & $J_B$, $R$, $L$ y $b$ no están medidos ni citados. & Avance 2 (identificación) \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Realismo del modelo y limitaciones}
+
+El modelo es una representación de primer orden. Captura con fidelidad el fenómeno central del sistema, que es el intercambio de momento angular entre rueda y cuerpo: la comprobación de la Sección~\ref{sec:modelo} muestra que lo conserva sin error apreciable, y la estructura (un integrador de la actitud más la dinámica electromecánica de la rueda) es la misma que se usa en bancos de ensayo de un eje con una rueda \cite{gong15}. Este alcance es suficiente para diseñar y evaluar un PID preliminar, pero no para predecir el desempeño de una misión real.
+
+Las limitaciones más relevantes son las siguientes:
+
+\begin{itemize}
+    \item \textbf{Operación fuera de los límites del actuador.} Los supuestos S4 y S5 hacen que el modelo sea optimista para maniobras grandes: un controlador que lo exija más allá de $0{,}23\,\mathrm{mN\,m}$ o de $8000\,\mathrm{rpm}$ no es realizable, y la zona de baja velocidad se simplifica por la ausencia de fricción de Coulomb. Estos efectos se incorporan en el Avance~2.
+    \item \textbf{Incertidumbre de los parámetros.} Los valores de $J_B$, $R$, $L$ y $b$ son supuestos (S10) y $K_e$ y $K_t$ dependen de la tensión de bus supuesta. La respuesta mostrada es, por lo tanto, un resultado de dimensionamiento y no de una planta medida. En particular, $J_w$ se estimó como $H_{w,max}/\omega_{w,max}$ y la fuente consultada no declara el momento angular máximo de forma consistente entre sus versiones.
+    \item \textbf{Acumulación de momento angular.} El modelo lineal no incorpora ningún mecanismo de descarga; con una perturbación de torque de signo constante, la rueda crecería sin límite en el modelo, mientras que la rueda real se satura. La descarga mediante actuadores magnéticos \cite{yang16} se aborda en el Avance~2.
+    \item \textbf{Un eje.} La generalización a tres ejes introduce acoplamiento giroscópico y una cinemática de actitud no lineal \cite{markley14}, que el modelo de un eje no representa.
+\end{itemize}
+
+\subsection{Consideraciones prácticas para el diseño del control}
+
+De las propiedades del modelo se derivan tres consideraciones para el controlador que se implementa en esta entrega:
+
+\begin{itemize}
+    \item \textbf{Signo del lazo.} La función de transferencia de la ecuación~\eqref{eq:mod_tf} es negativa, por lo que el controlador debe aplicar la ganancia con el signo opuesto al de un sistema convencional.
+    \item \textbf{Sistema sin restitución.} Al existir un doble integrador en el origen, el lazo cerrado depende por completo del controlador para estabilizar la actitud; un PID con acción derivativa será necesario para amortiguar, y la acción integral deberá evaluarse con cuidado ante la saturación futura.
+    \item \textbf{Rango de operación.} La tensión debe mantenerse en un rango en que la corriente pico quede bajo $I_{max}$. Con los parámetros actuales, esto corresponde a escalones del orden de $0{,}25\,\mathrm{V}$ (Tabla~\ref{tab:verificacion}).
+\end{itemize}

@@ -8,4 +8,5 @@ Control de actitud de un satélite (1 eje) con rueda de reacción. USACH, Ing. C
 - `matlab/params_rw.m` — única fuente de parámetros del proyecto.
 - `simulink/`, `datos/`, `resultados/` — modelos, datasets y salidas.
 
-Compilar: `cd informe && pdflatex main.tex` (dos veces).
+Compilar (XeLaTeX, plantilla Fancy Analysis Report): `cd informe && xelatex main.tex` (dos veces).
+Verificar el modelo: `cd matlab && matlab -batch "verifica_modelo_rw"`.

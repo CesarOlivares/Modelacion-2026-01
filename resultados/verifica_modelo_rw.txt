@@ -1,0 +1,35 @@
+=== Parametros ===
+J_B = 3.333333e-02 kg m^2 | J_w = 2.029226e-06 kg m^2 | J_B/J_w = 16426.6
+K_t = K_e = 7.758803e-03 | R = 10.000 ohm | L = 1.000e-03 H | b = 1.372711e-08 N m s/rad
+w_max = 837.7580 rad/s | H_max = 1.700000e-03 N m s | I_max = 2.964375e-02 A
+
+=== Polos de lazo abierto ===
+  p1 = 0.000000e+00 +0.000000e+00i
+  p2 = 0.000000e+00 +0.000000e+00i
+  p3 = -2.974430e+00 +0.000000e+00i
+  p4 = -9.997032e+03 +0.000000e+00i
+  Jeq = 2.029102e-06 kg m^2 | tau_mec = 0.336299 s | tau_ele = 1.000000e-04 s | tau_mec/tau_ele = 3363.0
+  polo mecanico aproximado -1/tau_mec = -2.973547 1/s
+
+=== Conservacion del momento angular (tau_d = 0, pulso 0.25 V, 0.5 s) ===
+  max |H_tot| = 9.506e-19 N m s (debe ser ~0, cond. inicial nula)
+  w_w(0.5 s) = 24.8805 rad/s | w_w(2 s) = 0.2873 rad/s
+  dtheta(2 s) = -1.748973e-05 rad/s | -Jw*w_w/(JB+Jw) = -1.748973e-05 rad/s
+  theta(2 s) = -9.725983e-04 rad = -0.0557 deg
+  pico de corriente = 2.493958e-02 A  (I_max = 2.964375e-02 A)  -> 0.8 veces I_max
+  con pulso de 1 V: pico de corriente = 9.975833e-02 A = 3.37 veces I_max
+
+=== Regimen con V = 0.25 V constante ===
+  w_w(6 s) simulada = 32.148155 rad/s | teorica V/(K_e + R b/K_t) = 32.148156 rad/s
+
+=== Theta/V: analitica vs numerica ===
+  error relativo maximo en 0.01-10000 rad/s = 1.926e-13
+  polos analiticos de G: 0 y raices de Q(s): [-9997.03 -2.97443]
+
+=== Orden minimo de la realizacion ===
+  theta/V: orden 3 de 4 (el modo del momento angular total no es alcanzable con V)
+  rango obsv(A,C_theta) = 4 de 4
+
+=== Limites de maniobra ===
+  velocidad angular maxima del satelite (rueda de 0 a w_max): 0.050997 rad/s = 2.9219 deg/s
+  aceleracion angular maxima con tau_max: 6.900000e-03 rad/s^2

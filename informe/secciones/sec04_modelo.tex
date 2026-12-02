@@ -1,0 +1,175 @@
+% =========================================================
+% 4. MODELOS MATEMÁTICOS DEL SISTEMA   (T1.3)
+% Todas las cifras salen de matlab/verifica_modelo_rw.m
+% (salida completa: resultados/verifica_modelo_rw.txt).
+% Parámetros: matlab/params_rw.m. Modelo: matlab/modelo_rw.m.
+% =========================================================
+\section{Modelos matemáticos del sistema}
+\label{sec:modelo}
+
+\subsection{Modelos disponibles en la literatura}
+
+La dinámica de un satélite con ruedas de reacción se formula, en los textos de referencia, como un sistema de cuerpo rígido con momento angular almacenado en volantes de inercia, cuyas ecuaciones de Euler se complementan con las ecuaciones de cada rueda \cite{markley14,wie08,sidi97}. Para un solo eje, esas ecuaciones se reducen al balance de momento angular de la ecuación~\eqref{eq:fis_Htot}, que es la base del modelo adoptado aquí.
+
+En trabajos de control de CubeSats con ruedas de reacción, el modelo se amplía con el actuador. Helmy et al.\ plantean un modelo de 12 estados para tres ejes que incluye la corriente y la velocidad de cada rueda \cite{helmy23}, y Gong construye un banco de ensayo de un eje con una rueda impulsada por un motor sin escobillas, sobre el cual compara un PID con un LQR \cite{gong15}. El modelo de esta entrega sigue ese mismo criterio de un eje, y representa el motor como un motor de corriente continua equivalente \cite{ogata10}. Modelos de mayor fidelidad, con fricción no lineal, saturaciones y desbalance del rotor, se dejan para el Avance~2.
+
+\subsection{Variables y convenciones}
+
+El modelo tiene cuatro estados, una entrada de control y una entrada de perturbación, definidos en la Tabla~\ref{tab:variables}. La actitud $\theta$ es la salida a controlar y la velocidad de la rueda $\omega_w$ se mide respecto del cuerpo, de modo que coincide con la velocidad que ve el motor.
+
+\begin{table}[H]
+\centering
+\caption{Variables del modelo.}
+\label{tab:variables}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|l|c|}
+\hline
+\textbf{Variable} & \textbf{Símbolo} & \textbf{Significado} & \textbf{Unidad} \\
+\hline
+Estado 1 & $\theta$ & Actitud del satélite & $\mathrm{rad}$ \\
+\hline
+Estado 2 & $\dot{\theta}$ & Velocidad angular inercial del satélite & $\mathrm{rad/s}$ \\
+\hline
+Estado 3 & $\omega_w$ & Velocidad de la rueda respecto del cuerpo & $\mathrm{rad/s}$ \\
+\hline
+Estado 4 & $i$ & Corriente de armadura & $\mathrm{A}$ \\
+\hline
+Entrada de control & $V$ & Tensión de armadura & $\mathrm{V}$ \\
+\hline
+Perturbación & $\tau_d$ & Torque externo sobre el satélite & $\mathrm{N\,m}$ \\
+\hline
+Salidas & $\theta,\ \omega_w$ & Actitud y velocidad de la rueda & $\mathrm{rad},\ \mathrm{rad/s}$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Ecuaciones del modelo}
+
+El modelo reúne tres balances: eléctrico, de la rueda y del cuerpo. Con $J_B$ la inercia del cuerpo sin el rotor y $J_w$ la del rotor, ambas respecto del eje de rotación, el \textbf{circuito de armadura} del motor satisface
+\begin{equation}
+    L\,\frac{di}{dt} = V - R\,i - K_e\,\omega_w .
+    \label{eq:mod_electrica}
+\end{equation}
+El torque que el motor aplica sobre el rotor es $\tau_m = K_t\, i$ (ecuación~\eqref{eq:fis_torque}), y sobre el rotor actúa además la fricción viscosa $b\,\omega_w$ de los rodamientos. Como el rotor gira a la velocidad inercial $\dot{\theta}+\omega_w$, su \textbf{balance de momento angular} es
+\begin{equation}
+    J_w\,(\ddot{\theta} + \dot{\omega}_w) = K_t\, i - b\,\omega_w .
+    \label{eq:mod_rueda}
+\end{equation}
+El cuerpo del satélite recibe el torque externo $\tau_d$ y la reacción del torque neto sobre el rotor, de signo contrario:
+\begin{equation}
+    J_B\,\ddot{\theta} = \tau_d - \left(K_t\, i - b\,\omega_w\right).
+    \label{eq:mod_cuerpo}
+\end{equation}
+La suma de las ecuaciones~\eqref{eq:mod_rueda} y~\eqref{eq:mod_cuerpo} entrega $(J_B+J_w)\ddot{\theta} + J_w\dot{\omega}_w = \tau_d$, que con $\tau_d=0$ coincide con la ecuación~\eqref{eq:fis_reaccion} y confirma la consistencia con el principio de conservación de la Sección~\ref{sec:principios}. Al resolver para las aceleraciones, y con $1/J_{eq} = 1/J_w + 1/J_B$, se obtiene
+\begin{align}
+    \ddot{\theta} &= \frac{1}{J_B}\left(\tau_d - K_t\, i + b\,\omega_w\right), \label{eq:mod_theta}\\
+    \dot{\omega}_w &= \frac{1}{J_{eq}}\left(K_t\, i - b\,\omega_w\right) - \frac{\tau_d}{J_B}. \label{eq:mod_ww}
+\end{align}
+Las ecuaciones~\eqref{eq:mod_electrica}, \eqref{eq:mod_theta} y~\eqref{eq:mod_ww} son un sistema lineal e invariante en el tiempo. La inercia reducida $J_{eq}$ es prácticamente igual a $J_w$ porque $J_B \gg J_w$, de modo que la rueda se acelera casi como si el cuerpo estuviera fijo.
+
+\subsection{Parámetros y su significado físico}
+
+La Tabla~\ref{tab:parametros} reúne los parámetros con su significado, valor y origen. Solo los datos de la rueda provienen de una fuente citada; el resto son hipótesis de modelación del equipo, definidas de modo que sean coherentes con esos datos, y se sustituirán por valores identificados en el Avance~2.
+
+\begin{table}[H]
+\centering
+\caption{Parámetros del modelo, significado físico y origen.}
+\label{tab:parametros}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.6cm}|c|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{2.5cm}|}
+\hline
+\textbf{Parámetro} & \textbf{Símbolo} & \textbf{Significado físico} & \textbf{Valor} \\
+\hline
+Inercia del cuerpo & $J_B$ & Resistencia del satélite (sin rotor) a cambiar su giro sobre el eje & $3{,}3333\times10^{-2}\ \mathrm{kg\,m^2}$ \\
+\hline
+Inercia del rotor & $J_w$ & Inercia del volante de la rueda & $2{,}0292\times10^{-6}\ \mathrm{kg\,m^2}$ \\
+\hline
+Constante de torque & $K_t$ & Torque por unidad de corriente & $7{,}7588\times10^{-3}\ \mathrm{N\,m/A}$ \\
+\hline
+Constante de fcem & $K_e$ & Tensión inducida por unidad de velocidad & $7{,}7588\times10^{-3}\ \mathrm{V\,s/rad}$ \\
+\hline
+Resistencia & $R$ & Resistencia equivalente de armadura & $10\ \Omega$ \\
+\hline
+Inductancia & $L$ & Inductancia equivalente de armadura & $1\ \mathrm{mH}$ \\
+\hline
+Fricción viscosa & $b$ & Torque de fricción por unidad de velocidad & $1{,}3727\times10^{-8}\ \mathrm{N\,m\,s/rad}$ \\
+\hline
+\end{tabularx}
+\end{table}
+
+El origen de cada valor es el siguiente. $J_w$ se calcula como $H_{w,max}/\omega_{w,max}$ con los datos de la Tabla~\ref{tab:rw_ref}. $J_B$ corresponde a un bloque homogéneo de $0{,}1 \times 0{,}1 \times 0{,}3\,\mathrm{m}$ y $4\,\mathrm{kg}$ que gira sobre un eje transversal, $J_B = \frac{m}{12}(a^2+b^2)$; es una \textbf{hipótesis} de dimensionamiento de un satélite tipo 3U. La constante $K_e$ se obtiene de suponer que la velocidad máxima de $8000\,\mathrm{rpm}$ \cite{cubewheel} se alcanza en vacío con una tensión de bus de $6{,}5\,\mathrm{V}$ (hipótesis), y $K_t = K_e$ por igualdad en el sistema internacional para una conversión sin pérdidas. Por último, $R$, $L$ y $b$ son \textbf{supuestos} de orden de magnitud; $b$ se fijó para que el torque de fricción a velocidad máxima sea el $5$\,\% del torque máximo de la rueda. Con estos valores, la corriente que produce el torque máximo es $I_{max}=\tau_{w,max}/K_t = 29{,}64\,\mathrm{mA}$.
+
+\subsection{Representación en espacio de estados}
+
+Con $x = [\theta,\ \dot{\theta},\ \omega_w,\ i]^{\top}$, $u = V$ y la perturbación $d=\tau_d$, el sistema es $\dot{x} = A x + B u + E d$, con salida $y = Cx$:
+\begin{equation}
+A = \begin{bmatrix}
+0 & 1 & 0 & 0\\
+0 & 0 & \dfrac{b}{J_B} & -\dfrac{K_t}{J_B}\\[2mm]
+0 & 0 & -\dfrac{b}{J_{eq}} & \dfrac{K_t}{J_{eq}}\\[2mm]
+0 & 0 & -\dfrac{K_e}{L} & -\dfrac{R}{L}
+\end{bmatrix},\quad
+B = \begin{bmatrix}0\\0\\0\\ \dfrac{1}{L}\end{bmatrix},\quad
+E = \begin{bmatrix}0\\ \dfrac{1}{J_B}\\[1mm] -\dfrac{1}{J_B}\\ 0\end{bmatrix},\quad
+C = \begin{bmatrix}1&0&0&0\\0&0&1&0\end{bmatrix}.
+\label{eq:mod_ss}
+\end{equation}
+Esta representación está implementada en la función \texttt{modelo\_rw.m}, que lee los valores de \texttt{params\_rw.m}.
+
+\subsection{Funciones de transferencia y propiedades}
+
+Al eliminar los estados intermedios, la función de transferencia desde la tensión hasta la actitud es
+\begin{equation}
+    \frac{\Theta(s)}{V(s)} = -\,\frac{J_w\, K_t}{s\,\left[\,J_B J_w L\, s^2 + \big(J_B J_w R + (J_B+J_w) L b\big)\, s + (J_B+J_w)(K_e K_t + R b)\,\right]},
+    \label{eq:mod_tf}
+\end{equation}
+y desde el torque de perturbación hasta la actitud tiene un doble integrador en el origen. Del modelo se desprenden cuatro propiedades:
+
+\begin{itemize}
+    \item \textbf{Signo negativo.} Una tensión positiva acelera la rueda en sentido positivo y el satélite gira en sentido negativo. Al diseñar el lazo de control, el signo de la ganancia debe compensar esta inversión.
+    \item \textbf{Doble polo en el origen.} El satélite sin control no tiene restitución: si recibe velocidad, la conserva y la actitud deriva. Los polos de lazo abierto son $0$, $0$, $-2{,}9744\,\mathrm{s^{-1}}$ y $-9997{,}0\,\mathrm{s^{-1}}$.
+    \item \textbf{Dos escalas de tiempo.} El polo lento corresponde a la dinámica electromecánica de la rueda, con $\tau_{mec} = J_{eq} R/(K_e K_t + R b) = 0{,}3363\,\mathrm{s}$, y el rápido a la dinámica eléctrica, con $\tau_{ele} = L/R = 0{,}1\,\mathrm{ms}$. La relación $\tau_{mec}/\tau_{ele}\approx 3363$ permite, si se requiere, despreciar la inductancia.
+    \item \textbf{Modo no alcanzable.} El momento angular total es constante frente a la tensión, por lo que la tensión solo alcanza tres de los cuatro modos: la realización mínima de $\Theta/V$ es de orden 3, y el modo en el origen asociado al momento angular total solo se modifica con $\tau_d$.
+\end{itemize}
+
+\subsection{Verificación numérica del modelo}
+
+El script \texttt{verifica\_modelo\_rw.m} comprueba el modelo con cuatro ensayos. Se aplica un pulso de tensión de $0{,}25\,\mathrm{V}$ durante $0{,}5\,\mathrm{s}$ con $\tau_d = 0$ y condiciones iniciales nulas; la Figura~\ref{fig:pulso} presenta la respuesta.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_modelo_pulso.png}
+\caption{Respuesta del modelo lineal a un pulso de tensión de $0{,}25\,\mathrm{V}$ durante $0{,}5\,\mathrm{s}$ con $\tau_d=0$: tensión, velocidad de la rueda y actitud, y momentos angulares del cuerpo, de la rueda y total. Elaboración propia con \texttt{verifica\_modelo\_rw.m}.}
+\label{fig:pulso}
+\end{figure}
+
+En la Figura~\ref{fig:pulso} la rueda se acelera hasta $24{,}88\,\mathrm{rad/s}$ al término del pulso y el satélite gira en sentido contrario. Al retirar la tensión, la fuerza contraelectromotriz frena la rueda con la constante $\tau_{mec}$ y la actitud se estabiliza en $-0{,}0557^{\circ}$. El panel inferior muestra que el momento angular de la rueda y el del cuerpo son iguales y de signo opuesto en todo instante, de modo que el total permanece en cero.
+
+La Tabla~\ref{tab:verificacion} resume las comprobaciones cuantitativas. El momento angular total se mantiene en el orden del error de redondeo, la velocidad de régimen simulada coincide con la analítica $V/(K_e + R b/K_t)$ y la función de transferencia de la ecuación~\eqref{eq:mod_tf} reproduce a la del modelo numérico.
+
+\begin{table}[H]
+\centering
+\caption{Comprobaciones numéricas del modelo lineal.}
+\label{tab:verificacion}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{3.1cm}|>{\centering\arraybackslash}p{3.1cm}|}
+\hline
+\textbf{Comprobación} & \textbf{Simulado / numérico} & \textbf{Teórico / analítico} \\
+\hline
+Momento angular total, $\max|H_{tot}|$ & $9{,}5\times10^{-19}\ \mathrm{N\,m\,s}$ & $0$ \\
+\hline
+Velocidad de régimen con $V=0{,}25\,\mathrm{V}$ & $32{,}148155\ \mathrm{rad/s}$ & $32{,}148156\ \mathrm{rad/s}$ \\
+\hline
+$\dot{\theta}$ al final del ensayo & $-1{,}74897\times10^{-5}\ \mathrm{rad/s}$ & $-1{,}74897\times10^{-5}\ \mathrm{rad/s}$ \\
+\hline
+$\Theta/V$ analítica frente a numérica (error relativo máximo) & $1{,}9\times10^{-13}$ & $0$ \\
+\hline
+Corriente máxima del ensayo & $24{,}94\ \mathrm{mA}$ & $I_{max} = 29{,}64\ \mathrm{mA}$ \\
+\hline
+\end{tabularx}
+\end{table}
+
+La última fila de la Tabla~\ref{tab:verificacion} es relevante para el diseño: con una tensión de $1\,\mathrm{V}$ el modelo lineal predice una corriente pico de $99{,}8\,\mathrm{mA}$, es decir $3{,}4$ veces la corriente asociada al torque máximo de la rueda. Dado que el modelo lineal no limita corriente ni torque, el controlador del Avance~1 debe mantenerse en un rango de operación pequeño; la limitación se incorpora en el Avance~2. Además, el torque máximo de $0{,}23\,\mathrm{mN\,m}$ entrega al satélite una aceleración angular máxima de $6{,}9\times10^{-3}\,\mathrm{rad/s^2}$, y el momento almacenable limita la velocidad angular alcanzable a $0{,}0510\,\mathrm{rad/s}$ ($2{,}92^{\circ}/\mathrm{s}$), que fija el orden de magnitud de las maniobras que el sistema puede ejecutar.

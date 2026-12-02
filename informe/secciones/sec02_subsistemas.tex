@@ -84,17 +84,17 @@ La Figura~\ref{fig:funcional} muestra el flujo de señales y de energía. La cad
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[>=Stealth, line width=0.7pt, node distance=7mm,
-  blk/.style={draw=grisoscuro, rounded corners=2pt, minimum height=11mm, minimum width=22mm, align=center, font=\footnotesize, fill=white},
-  sum/.style={draw=grisoscuro, circle, inner sep=1pt, font=\footnotesize, fill=white},
+\begin{tikzpicture}[scale=0.84, transform shape, >=Stealth, line width=0.7pt, node distance=7mm,
+  blk/.style={draw=DarkGray, rounded corners=2pt, minimum height=11mm, minimum width=22mm, align=center, font=\footnotesize, fill=white},
+  sum/.style={draw=DarkGray, circle, inner sep=1pt, font=\footnotesize, fill=white},
   ext/.style={font=\footnotesize, align=center}]
   \node[ext] (ref) {$\theta_{ref}$};
   \node[sum, right=6mm of ref] (s1) {$\Sigma$};
-  \node[blk, fill=usachverde!15, right=7mm of s1] (ctl) {Controlador\\(computador a bordo)};
+  \node[blk, fill=MediumBlue!15, right=7mm of s1] (ctl) {Controlador\\(computador a bordo)};
   \node[blk, right=7mm of ctl] (drv) {\textit{Driver}\\de potencia};
   \node[blk, right=7mm of drv] (mot) {Motor y\\rueda};
   \node[sum, right=7mm of mot] (s2) {$\Sigma$};
-  \node[blk, fill=usachnaranjo!15, right=7mm of s2] (sat) {Cuerpo del\\satélite};
+  \node[blk, fill=Orange!15, right=7mm of s2] (sat) {Cuerpo del\\satélite};
   \node[ext, right=6mm of sat] (out) {$\theta$};
   \node[blk, below=12mm of ctl, xshift=2.2cm] (sen) {Sensores};
   \node[ext, above=7mm of s2] (dist) {Perturbación $\tau_d$};
@@ -108,7 +108,7 @@ La Figura~\ref{fig:funcional} muestra el flujo de señales y de energía. La cad
   \draw[->] (sat) -- (out);
   \draw[->] ($(sat.east)+(4mm,0)$) |- (sen.east);
   \draw[->] (sen.west) -| node[pos=0.25, below, font=\scriptsize]{medición} (s1.south);
-  \draw[->, dashed, grisoscuro] (mot.south) |- node[pos=0.8, below, font=\scriptsize, xshift=-6mm]{$\omega_w$} (sen.east);
+  \draw[->, dashed, DarkGray] (mot.south) |- node[pos=0.8, below, font=\scriptsize, xshift=-6mm]{$\omega_w$} (sen.east);
 \end{tikzpicture}
 \caption{Diagrama funcional del sistema de control de actitud con rueda de reacción. Elaboración propia.}
 \label{fig:funcional}

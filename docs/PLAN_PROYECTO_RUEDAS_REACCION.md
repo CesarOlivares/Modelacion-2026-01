@@ -147,7 +147,10 @@ Para que cada tarea se pueda hacer sola y todo encaje:
 | T1.0 | hecho | 2026-12-02 | Cambio: bibliografía en `informe/referencias.tex` (thebibliography, como pide la plantilla USACH) en vez de `refs.bib`. `matlab/params_rw.m` solo con valores citados; el resto en NaN [PEND]. |
 | T1.1 | hecho | 2026-12-02 | 10 fuentes verificadas, ver `docs/notas_biblio.md` (pendientes: H_max de CubeWheel y año de la edición NASA SoA). |
 | T1.2 | hecho | 2026-12-02 | `informe/secciones/sec01..03`. Quedan referencias cruzadas a `sec:modelo` y `sec:supuestos` que T1.3 debe definir. Portada con integrantes PENDIENTES. |
-| T1.3 – T1.7 | pendiente | | |
+| T1.3 | hecho | 2026-12-02 | `sec04_modelo.tex`, `sec05_supuestos.tex`, `matlab/modelo_rw.m`, `matlab/verifica_modelo_rw.m` (salida en `resultados/verifica_modelo_rw.txt`, figura `informe/figuras/fig_modelo_pulso.png`). Modelo lineal de 4 estados (theta, dtheta, w_w, i), entradas V y tau_d. Parametros: solo la rueda esta citada; J_B, R, L, b, V_max son SUPUESTOS (A2 los identifica). Convencion: J_B es la inercia del cuerpo SIN rotor; tf theta/V es negativa; doble integrador en el origen. |
+| T1.4 – T1.7 | pendiente | | |
+
+**Plantilla:** el informe usa `Fancy_Analysis_Report` (`informe/analysis_orax.sty`), se compila con **XeLaTeX** (Fira Sans). Desviaciones: numeracion de secciones activada y margen inferior 3,2 cm para que el pie de ondas no tape texto. **Presupuesto de paginas:** el enunciado sugiere 10-12 sin portada ni bibliografia; con secs 1-5 ya hay 13 paginas -> en T1.7 hay que condensar (p. ej. secs 1-3).
 | T2.x | pendiente | | |
 | T3.x | pendiente | | |
 
