@@ -1,0 +1,90 @@
+% =========================================================
+% 1. DESCRIPCIÓN GENERAL DEL SISTEMA   (T1.2)
+% Entradas: docs/notas_biblio.md. Convenciones: ver matlab/params_rw.m
+% =========================================================
+\section{Descripción general del sistema}
+\label{sec:descripcion}
+
+\subsection{Propósito del sistema}
+
+Un satélite en órbita no dispone de un punto de apoyo externo para orientarse: su actitud solo puede modificarse mediante torques internos o mediante torques externos de pequeña magnitud, como los de origen magnético. El sistema estudiado en este trabajo es un subsistema de control de actitud basado en una \textbf{rueda de reacción} (\textit{reaction wheel}, RW), esto es, un volante de inercia accionado por un motor eléctrico que se instala en el interior del satélite. Cuando el motor acelera la rueda en un sentido, el cuerpo del satélite reacciona girando en el sentido contrario, de modo que el momento angular total del conjunto se conserva \cite{wertz78,sidi97,markley14}. De este modo, la actitud se modifica sin consumir propelente y con una acción de control continua y de alta resolución.
+
+El propósito del sistema es, por tanto, \textbf{orientar y estabilizar el satélite alrededor de un eje} siguiendo una referencia de actitud y rechazando las perturbaciones de torque del entorno espacial. El proyecto considera el caso de un satélite pequeño de clase CubeSat, donde las ruedas de reacción son el actuador predominante en los sistemas de determinación y control de actitud (ADCS) comerciales \cite{nasasoa}.
+
+\subsection{Aplicaciones actuales}
+
+Las ruedas de reacción se emplean en misiones que exigen apuntamiento preciso o maniobras suaves de reorientación. Entre las aplicaciones más frecuentes se encuentran:
+
+\begin{itemize}
+    \item \textbf{Observación de la Tierra:} apuntar la cámara hacia un blanco en tierra mientras el satélite se desplaza en órbita.
+    \item \textbf{Astronomía y comunicaciones:} mantener la dirección de un telescopio, de una antena o de un enlace óptico con un error angular reducido.
+    \item \textbf{Demostración de tecnología:} validar algoritmos de control en plataformas CubeSat de bajo costo y en bancos de ensayo de laboratorio con un solo eje de rotación \cite{gong15,helmy23}.
+\end{itemize}
+
+El informe de estado del arte de tecnología para satélites pequeños de la NASA reporta ruedas de reacción comerciales con torques máximos del orden de $0{,}2\,\mathrm{mN\,m}$ hasta $0{,}3\,\mathrm{N\,m}$ y capacidades de almacenamiento de momento angular entre $0{,}5\,\mathrm{mN\,m\,s}$ y $8\,\mathrm{N\,m\,s}$ \cite{nasasoa}. En el extremo inferior se ubica, por ejemplo, la rueda \textit{CubeWheel} de CubeSpace, cuyo folleto declara un torque máximo de $0{,}23\,\mathrm{mN\,m}$, una masa de $60\,\mathrm{g}$ y un rango de velocidad de $\pm 8000\,\mathrm{rpm}$ \cite{cubewheel}. Estos órdenes de magnitud se usan en este trabajo como referencia para el dimensionamiento de los parámetros (Sección~\ref{sec:subsistemas}).
+
+\subsection{Relevancia en el contexto mecatrónico}
+\label{sec:relevancia}
+
+El sistema integra de forma explícita los dominios que caracterizan a un sistema mecatrónico:
+
+\begin{itemize}
+    \item \textbf{Mecánico:} dinámica rotacional del cuerpo del satélite y del rotor de la rueda, con fricción en los rodamientos.
+    \item \textbf{Eléctrico y electrónico:} motor eléctrico, electrónica de potencia (\textit{driver}) y fuentes de alimentación acotadas.
+    \item \textbf{Sensores y control:} medición de la actitud y de la velocidad de la rueda, y un computador de a bordo que ejecuta el lazo de control en tiempo discreto.
+\end{itemize}
+
+Además, el sistema presenta restricciones físicas que lo hacen un caso de estudio adecuado para modelación y simulación: el torque disponible y la velocidad de la rueda son limitados (saturación), existe fricción en los rodamientos y el momento angular almacenado en la rueda debe ser administrado a lo largo de la misión, lo que obliga a descargarlo periódicamente \cite{markley14,yang16}. Estas no linealidades se incorporan de forma progresiva en las entregas siguientes del proyecto.
+
+\subsection{Ilustración del sistema completo}
+
+La Figura~\ref{fig:sistema} presenta un esquema del sistema estudiado: un satélite con un eje de rotación libre, que alberga una rueda de reacción en su interior y está sometido a un torque de perturbación externo. Se indican las variables que se emplean en el resto del documento. El ángulo $\theta$ corresponde a la actitud del satélite respecto de una dirección inercial, $\omega_w$ a la velocidad de la rueda medida respecto del cuerpo del satélite, $\tau_w$ al torque que el motor aplica sobre la rueda y $\tau_d$ al torque de perturbación externo.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, line width=0.7pt]
+  % cuerpo del satélite
+  \draw[fill=grisclaro, draw=grisoscuro, rounded corners=2pt] (-2.2,-1.5) rectangle (2.2,1.5);
+  \node[font=\small, grisoscuro] at (0,1.2) {Cuerpo del satélite ($J_B$)};
+  % paneles solares
+  \draw[fill=usachverde!20, draw=grisoscuro] (-5.2,-0.6) rectangle (-2.4,0.6);
+  \draw[fill=usachverde!20, draw=grisoscuro] (2.4,-0.6) rectangle (5.2,0.6);
+  \draw[draw=grisoscuro] (-2.4,0) -- (-2.2,0);
+  \draw[draw=grisoscuro] (2.2,0) -- (2.4,0);
+  \foreach \x in {-4.6,-4.0,-3.4}{\draw[grisoscuro!60, line width=0.3pt] (\x,-0.6) -- (\x,0.6);}
+  \foreach \x in {3.4,4.0,4.6}{\draw[grisoscuro!60, line width=0.3pt] (\x,-0.6) -- (\x,0.6);}
+  \node[font=\footnotesize, grisoscuro] at (-3.8,-0.95) {Paneles solares};
+  \node[font=\footnotesize, grisoscuro] at (3.8,-0.95) {Paneles solares};
+  % rueda de reacción
+  \draw[fill=usachnaranjo!25, draw=usachnaranjo, line width=1pt] (0,-0.1) circle (0.75);
+  \draw[draw=usachnaranjo] (0,-0.1) circle (0.15);
+  \foreach \a in {0,90,180,270}{\draw[usachnaranjo] (0,-0.1) -- ++(\a:0.75);}
+  \node[font=\footnotesize, usachnaranjo!80!black] at (0,-1.25) {Rueda de reacción ($J_w$)};
+  % flecha giro de la rueda
+  \draw[->, usachnaranjo!80!black, line width=1pt] (0.95,0.3) arc (20:-60:1.0);
+  \node[font=\small, usachnaranjo!80!black] at (1.35,-0.35) {$\omega_w$};
+  % flecha giro del cuerpo (sentido contrario)
+  \draw[->, usachverde!70!black, line width=1pt] (-2.9,1.9) arc (150:30:1.05 and 0.55);
+  \node[font=\small, usachverde!70!black] at (-1.85,2.25) {$\theta$};
+  % torque de perturbación
+  \draw[->, red!60!black, line width=1pt] (3.6,1.7) arc (160:20:0.7 and 0.45);
+  \node[font=\small, red!60!black] at (4.1,2.45) {$\tau_d$};
+  % torque de rueda
+  \node[font=\small, grisoscuro] at (0,-1.75) {};
+\end{tikzpicture}
+\caption{Esquema del sistema: satélite de un eje con una rueda de reacción. Elaboración propia.}
+\label{fig:sistema}
+\end{figure}
+
+La Figura~\ref{fig:sistema} muestra la relación de reacción entre ambos giros: al acelerar la rueda en el sentido de $\omega_w$, el cuerpo del satélite recibe el torque opuesto y gira en sentido contrario. El torque de perturbación $\tau_d$ actúa de forma independiente y es el que el lazo de control debe rechazar.
+
+\subsection{Alcance adoptado para el proyecto}
+\label{sec:alcance}
+
+Para mantener la trazabilidad de las entregas, se adopta el siguiente alcance:
+
+\begin{itemize}
+    \item \textbf{Un eje y una rueda:} el satélite se modela como un cuerpo rígido que rota alrededor de un único eje. La extensión a tres ejes y a un arreglo de cuatro ruedas, habitual en misiones reales, se plantea solo como discusión.
+    \item \textbf{Variable controlada:} el ángulo de actitud $\theta$, con el torque de la rueda como variable de actuación. En el lazo interno se regula la velocidad o el torque de la rueda a través del motor.
+    \item \textbf{Fidelidad creciente:} esta entrega trabaja con un modelo lineal ideal; la fricción, la saturación y la descarga de momento angular se incorporan en el Avance~2.
+\end{itemize}

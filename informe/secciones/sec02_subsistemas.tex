@@ -1,0 +1,117 @@
+% =========================================================
+% 2. SUBSISTEMAS Y COMPONENTES PRINCIPALES   (T1.2)
+% =========================================================
+\section{Subsistemas y componentes principales}
+\label{sec:subsistemas}
+
+El sistema se descompone en seis subsistemas que intercambian energía y señales. La Tabla~\ref{tab:subsistemas} resume la función de cada uno y las variables que reciben y entregan; la Figura~\ref{fig:funcional} presenta el diagrama funcional del conjunto.
+
+\begin{table}[H]
+\centering
+\caption{Subsistemas del control de actitud con rueda de reacción.}
+\label{tab:subsistemas}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.2cm}|X|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{2.9cm}|}
+\hline
+\textbf{Subsistema} & \textbf{Función} & \textbf{Entradas} & \textbf{Salidas} \\
+\hline
+Computador de a bordo y controlador & Ejecuta el algoritmo de control en tiempo discreto y calcula la orden para la rueda. & Referencia $\theta_{ref}$, medición de $\theta$ y de $\omega_w$ & Orden de torque o de velocidad \\
+\hline
+Electrónica de potencia (\textit{driver}) & Convierte la orden en tensión y corriente para el motor. & Orden de control, tensión del bus & Tensión de armadura $V$ \\
+\hline
+Motor eléctrico & Convierte energía eléctrica en torque mecánico. & Tensión $V$ & Torque $\tau_m$ \\
+\hline
+Rueda de reacción (rotor y rodamientos) & Almacena momento angular y transmite el torque de reacción al cuerpo. & Torque $\tau_m$ & Velocidad $\omega_w$, torque de reacción $-\tau_w$ \\
+\hline
+Cuerpo del satélite & Rota por efecto del torque de reacción y de las perturbaciones. & Torque de reacción, $\tau_d$ & Actitud $\theta$ y velocidad angular $\dot{\theta}$ \\
+\hline
+Sensores & Miden actitud, velocidad angular y velocidad de la rueda. & $\theta$, $\dot{\theta}$, $\omega_w$ & Señales medidas \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Subsistema de control y procesamiento}
+
+El computador de a bordo recibe la referencia de actitud $\theta_{ref}$ y las mediciones, calcula el error de apuntamiento y entrega la orden al \textit{driver} con un periodo de muestreo $T_s$ fijo. En el proyecto este bloque es el lugar donde se implementan el PID de esta entrega y los controladores avanzados de las siguientes (Sección~\ref{sec:alcance}). Su salida es la entrada del subsistema de actuación.
+
+\subsection{Subsistema de actuación: \textit{driver} y motor}
+
+La electrónica de potencia traduce la orden de control en una tensión de armadura aplicada al motor, limitada por la tensión del bus de alimentación. El motor, normalmente de corriente continua sin escobillas (BLDC) en las ruedas comerciales, entrega un torque proporcional a la corriente y presenta una fuerza contraelectromotriz proporcional a la velocidad \cite{ogata10}. Este subsistema es el que impone, junto con el rotor, el límite de torque disponible.
+
+\subsection{Rueda de reacción}
+
+La rueda es un rotor de inercia $J_w$ montado sobre rodamientos. Acumula momento angular $H_w = J_w\,\omega_w$ y lo intercambia con el cuerpo del satélite mediante el torque del motor. Su velocidad máxima $\omega_{w,max}$ acota el momento angular almacenable, y los rodamientos introducen fricción viscosa y de Coulomb. La Tabla~\ref{tab:rw_ref} reúne los datos de referencia de una rueda de clase CubeSat que se utilizan para dimensionar el proyecto; los mismos valores se encuentran en el archivo \texttt{matlab/params\_rw.m}.
+
+\begin{table}[H]
+\centering
+\caption{Datos de referencia de una rueda de reacción clase CubeSat (CubeWheel Small).}
+\label{tab:rw_ref}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|c|l|}
+\hline
+\textbf{Parámetro} & \textbf{Símbolo} & \textbf{Valor} & \textbf{Unidad} & \textbf{Origen} \\
+\hline
+Torque máximo & $\tau_{w,max}$ & $0{,}23$ & $\mathrm{mN\,m}$ & \cite{cubewheel} \\
+\hline
+Momento angular máximo & $H_{w,max}$ & $1{,}7$ & $\mathrm{mN\,m\,s}$ & \cite{cubewheel} \\
+\hline
+Velocidad máxima & $\omega_{w,max}$ & $8000$ & $\mathrm{rpm}$ & \cite{cubewheel} \\
+\hline
+Velocidad máxima (equivalente) & $\omega_{w,max}$ & $837{,}7580$ & $\mathrm{rad/s}$ & conversión \\
+\hline
+Masa del conjunto & $m_w$ & $60$ & $\mathrm{g}$ & \cite{cubewheel} \\
+\hline
+Inercia del rotor & $J_w$ & $2{,}0292\times 10^{-6}$ & $\mathrm{kg\,m^2}$ & $J_w = H_{w,max}/\omega_{w,max}$ \\
+\hline
+\end{tabular}
+\end{table}
+
+La inercia del rotor no se declara de forma directa en la fuente citada, por lo que se estima a partir del cociente entre el momento angular máximo y la velocidad máxima. Se trata de una estimación de orden de magnitud, que se sustituirá por un valor medido o por datos de fabricante cuando estén disponibles.
+
+\subsection{Cuerpo del satélite y perturbaciones}
+
+El cuerpo del satélite se modela como un sólido rígido de inercia $J_B$ respecto del eje de rotación. Recibe el torque de reacción de la rueda y los torques de perturbación del entorno: gradiente de gravedad, presión de radiación solar, arrastre atmosférico residual y momento magnético residual del propio satélite \cite{wertz78,sidi97}. En una órbita baja, estas perturbaciones son pequeñas pero persistentes, y son la razón por la cual la rueda acumula momento angular con el tiempo.
+
+\subsection{Sensores y actuadores auxiliares}
+
+La actitud se mide con sensores como giróscopos, sensores solares, magnetómetros o seguidores de estrellas, y la velocidad de la rueda mediante sensores de efecto Hall o codificadores del propio motor \cite{markley14,nasasoa}. Para evitar la saturación de la rueda, los CubeSat incorporan además actuadores magnéticos (\textit{magnetorquers}) que aplican un torque externo y permiten descargar el momento angular acumulado \cite{yang16}. Los sistemas ADCS integrados disponibles comercialmente agrupan tres ruedas, magnetorquers y sensores de actitud en un mismo equipo \cite{nasasoa}.
+
+\subsection{Interacción entre subsistemas}
+
+La Figura~\ref{fig:funcional} muestra el flujo de señales y de energía. La cadena de actuación (controlador, \textit{driver}, motor y rueda) produce un torque sobre la rueda; el torque de reacción actúa sobre el cuerpo del satélite junto con la perturbación $\tau_d$; los sensores cierran el lazo de realimentación hacia el controlador. El lazo interno regula el motor y el lazo externo regula la actitud.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, node distance=7mm,
+  blk/.style={draw=grisoscuro, rounded corners=2pt, minimum height=11mm, minimum width=22mm, align=center, font=\footnotesize, fill=white},
+  sum/.style={draw=grisoscuro, circle, inner sep=1pt, font=\footnotesize, fill=white},
+  ext/.style={font=\footnotesize, align=center}]
+  \node[ext] (ref) {$\theta_{ref}$};
+  \node[sum, right=6mm of ref] (s1) {$\Sigma$};
+  \node[blk, fill=usachverde!15, right=7mm of s1] (ctl) {Controlador\\(computador a bordo)};
+  \node[blk, right=7mm of ctl] (drv) {\textit{Driver}\\de potencia};
+  \node[blk, right=7mm of drv] (mot) {Motor y\\rueda};
+  \node[sum, right=7mm of mot] (s2) {$\Sigma$};
+  \node[blk, fill=usachnaranjo!15, right=7mm of s2] (sat) {Cuerpo del\\satélite};
+  \node[ext, right=6mm of sat] (out) {$\theta$};
+  \node[blk, below=12mm of ctl, xshift=2.2cm] (sen) {Sensores};
+  \node[ext, above=7mm of s2] (dist) {Perturbación $\tau_d$};
+  \draw[->] (ref) -- (s1);
+  \draw[->] (s1) -- node[above, font=\scriptsize]{$e$} (ctl);
+  \draw[->] (ctl) -- (drv);
+  \draw[->] (drv) -- node[above, font=\scriptsize]{$V$} (mot);
+  \draw[->] (mot) -- node[above, font=\scriptsize]{$-\tau_w$} (s2);
+  \draw[->] (dist) -- (s2);
+  \draw[->] (s2) -- (sat);
+  \draw[->] (sat) -- (out);
+  \draw[->] ($(sat.east)+(4mm,0)$) |- (sen.east);
+  \draw[->] (sen.west) -| node[pos=0.25, below, font=\scriptsize]{medición} (s1.south);
+  \draw[->, dashed, grisoscuro] (mot.south) |- node[pos=0.8, below, font=\scriptsize, xshift=-6mm]{$\omega_w$} (sen.east);
+\end{tikzpicture}
+\caption{Diagrama funcional del sistema de control de actitud con rueda de reacción. Elaboración propia.}
+\label{fig:funcional}
+\end{figure}
+
+Del diagrama se desprende que el acoplamiento entre la dinámica de la rueda y la del cuerpo es de naturaleza bidireccional: el torque que acelera la rueda es el mismo que reacciona sobre el satélite. Esta propiedad se formaliza en la Sección~\ref{sec:principios}.

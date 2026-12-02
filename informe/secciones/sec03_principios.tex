@@ -1,0 +1,93 @@
+% =========================================================
+% 3. PRINCIPIOS FÍSICOS Y FUNDAMENTOS   (T1.2)
+% Las ecuaciones aquí son de fundamento; el modelo completo (EDOs,
+% espacio de estados, parámetros) se formaliza en T1.3 (sec04_modelo).
+% =========================================================
+\section{Principios físicos y fundamentos del funcionamiento}
+\label{sec:principios}
+
+\subsection{Conservación del momento angular}
+
+El principio que sustenta el sistema es la conservación del momento angular. En ausencia de torques externos, el momento angular total del conjunto formado por el cuerpo del satélite y la rueda se mantiene constante \cite{wie08,markley14}. Para un único eje de rotación, y definiendo $\omega_w$ como la velocidad de la rueda respecto del cuerpo, el momento angular total es
+\begin{equation}
+    H_{tot} = J_B\,\dot{\theta} + J_w\,(\dot{\theta} + \omega_w),
+    \label{eq:fis_Htot}
+\end{equation}
+donde $J_B$ es la inercia del cuerpo del satélite respecto del eje, $J_w$ la inercia del rotor, $\dot{\theta}$ la velocidad angular del satélite respecto de un marco inercial y $\dot{\theta}+\omega_w$ la velocidad absoluta de la rueda. Si el torque externo es nulo, $H_{tot}$ es constante y, al derivar la ecuación~\eqref{eq:fis_Htot}, se obtiene
+\begin{equation}
+    (J_B + J_w)\,\ddot{\theta} = -\,J_w\,\dot{\omega}_w.
+    \label{eq:fis_reaccion}
+\end{equation}
+La ecuación~\eqref{eq:fis_reaccion} expresa el efecto de reacción: una aceleración de la rueda ($\dot{\omega}_w > 0$) produce una aceleración angular del satélite de signo contrario. Al ser $J_w \ll J_B$ en un satélite, se requieren variaciones grandes de la velocidad de la rueda para obtener variaciones pequeñas de la actitud, lo que otorga resolución al control y limita el rango de maniobra. Cuando actúa un torque externo $\tau_d$, el segundo miembro de la dinámica del conjunto incorpora dicho torque \cite{sidi97}. El desarrollo completo de las ecuaciones de movimiento se presenta en la Sección~\ref{sec:modelo}.
+
+\subsection{Conversión electromecánica en el motor}
+
+El motor transforma energía eléctrica en energía mecánica mediante dos efectos acoplados. El torque que ejerce sobre la rueda es proporcional a la corriente de armadura $i$,
+\begin{equation}
+    \tau_m = K_t\, i,
+    \label{eq:fis_torque}
+\end{equation}
+y la rotación genera una fuerza contraelectromotriz proporcional a la velocidad,
+\begin{equation}
+    e_b = K_e\, \omega_w,
+    \label{eq:fis_fem}
+\end{equation}
+con $K_t$ la constante de torque y $K_e$ la constante de fuerza contraelectromotriz \cite{ogata10}. La corriente se determina a partir del balance de tensiones en el circuito de armadura, con resistencia $R$ e inductancia $L$, y su evolución en el tiempo define la dinámica eléctrica del actuador. Estos efectos hacen que la tensión necesaria para sostener una velocidad crezca con ella, de modo que a velocidades altas disminuye el torque disponible para una misma tensión de bus. En el modelo del Avance~1 se utiliza esta relación lineal; los límites de tensión y de corriente se tratan como saturación en el Avance~2.
+
+\subsection{Límite de momento angular y saturación}
+
+La rueda solo puede almacenar un momento angular acotado por su velocidad máxima,
+\begin{equation}
+    \left|H_w\right| = J_w\,\left|\omega_w\right| \leq H_{w,max} = J_w\,\omega_{w,max}.
+    \label{eq:fis_Hmax}
+\end{equation}
+Una vez alcanzado este límite, la rueda deja de poder absorber momento angular y el control de actitud se pierde en esa dirección. Con los datos de la Tabla~\ref{tab:rw_ref}, el momento angular máximo es del orden de $1{,}7\,\mathrm{mN\,m\,s}$. Una perturbación de torque con signo constante, como el de gradiente de gravedad o el de presión de radiación solar en una orientación fija, incrementa el momento angular de la rueda de forma sostenida, y por eso se requiere un mecanismo de descarga externo \cite{markley14,yang16}.
+
+\subsection{Origen físico de las perturbaciones}
+
+Los torques externos que actúan sobre el satélite tienen cuatro orígenes principales en órbita baja \cite{wertz78,sidi97}:
+
+\begin{itemize}
+    \item \textbf{Gradiente de gravedad:} la fuerza gravitacional varía con la distancia al centro de la Tierra, lo que genera un torque sobre cuerpos con inercia no esférica.
+    \item \textbf{Presión de radiación solar:} los fotones transfieren cantidad de movimiento a las superficies, con un torque que depende de la desalineación entre el centro de presión y el centro de masa.
+    \item \textbf{Arrastre aerodinámico residual:} la atmósfera tenue ejerce una fuerza sobre las superficies expuestas, relevante en las órbitas más bajas.
+    \item \textbf{Momento magnético residual:} los componentes eléctricos del satélite generan un dipolo que interactúa con el campo magnético terrestre.
+\end{itemize}
+
+En el modelo se representa su efecto agregado mediante un único torque $\tau_d$ de magnitud acotada, lo que corresponde a una hipótesis de modelación y no a la identificación de cada perturbación por separado.
+
+\subsection{Fricción y disipación en la rueda}
+
+Los rodamientos del rotor disipan energía mediante fricción viscosa, proporcional a la velocidad, y fricción de Coulomb, de signo opuesto al movimiento y magnitud aproximadamente constante. La potencia mecánica instantánea que entrega el motor a la rueda es
+\begin{equation}
+    P_m = \tau_m\,\omega_w,
+    \label{eq:fis_potencia}
+\end{equation}
+y parte de ella se disipa en los rodamientos y en la resistencia de armadura (efecto Joule), con la consecuente generación de calor en un entorno sin convección. Este efecto térmico no se modela en el proyecto y se declara como limitación en la Sección~\ref{sec:supuestos}. La fricción sí se incorpora al modelo avanzado del Avance~2.
+
+\subsection{Resumen de los fundamentos empleados}
+
+La Tabla~\ref{tab:fundamentos} resume los principios físicos presentes y el dominio al que pertenece cada uno.
+
+\begin{table}[H]
+\centering
+\caption{Principios físicos del sistema y su rol en el modelo.}
+\label{tab:fundamentos}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{2.6cm}|X|}
+\hline
+\textbf{Principio} & \textbf{Dominio} & \textbf{Rol en el modelo} \\
+\hline
+Conservación del momento angular & Mecánico & Acopla la dinámica de la rueda con la del cuerpo (ec.~\eqref{eq:fis_reaccion}). \\
+\hline
+Relación torque--corriente y fuerza contraelectromotriz & Electromecánico & Define el actuador y su dinámica eléctrica (ec.~\eqref{eq:fis_torque}, \eqref{eq:fis_fem}). \\
+\hline
+Límite de velocidad de la rueda & Energético / mecánico & Establece la saturación de momento angular (ec.~\eqref{eq:fis_Hmax}). \\
+\hline
+Torques ambientales & Mecánico / ambiental & Entrada de perturbación $\tau_d$. \\
+\hline
+Fricción y disipación & Mecánico / térmico & Pérdidas en la rueda; térmico queda fuera de alcance. \\
+\hline
+\end{tabularx}
+\end{table}
