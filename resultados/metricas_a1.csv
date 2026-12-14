@@ -1,0 +1,2 @@
+caso,tr_s,ts_s,Mp_pct,IAE,ISE,ITAE,MSE_ss,VRMS_V,w_max_rpm,i_max_A,exito
+"PID, theta0 = 5 grados",0.094,0.446,15.78907,0.0118,0.00042,0.00304,1e-05,2.3448,1162.97884,20.2897,True
