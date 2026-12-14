@@ -1,0 +1,76 @@
+# Fuentes del proyecto: cubo de reacción
+
+Material reunido el 14-dic-2026 desde el Drive del ramo (carpeta compartida por el profesor de laboratorio) y desde fuentes técnicas verificadas en línea. Todo lo que no está verificado se marca como PENDIENTE.
+
+## 1. Material del curso
+
+| Documento | Qué aporta | Enlace |
+|---|---|---|
+| Enunciado Avance 1, 2.º sem. 2026 | 8 ítems obligatorios, 10 a 12 páginas, al menos 6 referencias, PDF en LaTeX con portada institucional | [Drive](https://drive.google.com/file/d/1FRWWw5n2BYkaR9PSb2QYfBeCpneePqOd/view) |
+| Enunciado Avance 2, 2.º sem. 2026 | Estructura obligatoria, 12 a 15 páginas, al menos 12 referencias, bonificación por controlador avanzado, fecha 27-dic-2026 | [Drive](https://drive.google.com/file/d/1Worz31Gp0ztNKc2OwirTLKHiuON7ebTk/view) |
+| Enunciado Entrega Final, 1.er sem. 2026 | Informe refinado + defensa de 20 a 25 min con PPT USACH; .m y .slx reproducibles | [Drive](https://drive.google.com/file/d/16f36e5PfzEmxFu3U0Wk3Zlvs7XnIhitM/view) |
+| Rúbricas y notas, 2.º sem. 2026 | Rúbricas de A1, A2 y presentación final; comentarios del profesor a tareas anteriores | [Drive](https://drive.google.com/file/d/1DPUmaqu2RZc6T7BbMVny_8ukWpsfaKiA/view) |
+| Clase 5: no linealidades y linealización | Equilibrio, Jacobiano, variables de desviación, Hartman-Grobman, ejemplo del péndulo invertido con autovalores | [Drive](https://drive.google.com/file/d/1lEPK9QYTS7bFicdTzrbkx5wDbtA1durs/view) |
+| Clase 4: System ID y MPC | ARX, ARMAX, OE, NARX; validación cruzada; MPC con modelo identificado | [Drive](https://drive.google.com/file/d/16I6FXo8VqgyENhJMPRPPpENN9OXiIZNj/view) |
+| Grabación lab. 27-10-2026 | Criterios de estabilidad (Routh, Nyquist, Bode, polos); indicaciones orales sobre informes | [Drive](https://drive.google.com/file/d/1vAjdB9mREsDdAdJPoXCAQqpadEUw3Kv9/view) |
+| Grabación lab. 28-07-2026 (sem. anterior) | La bonificación premia un controlador avanzado que no se haya visto en el curso | [Drive](https://drive.google.com/file/d/1IV8B3J4B1uC3FFSac3xTN0Cby0sUyU9k/view) |
+| Ejemplo alumnos: robot balancín | Antecedente más cercano al cubo: péndulo invertido, Euler-Lagrange, PID, cascada, MPC, Monte Carlo | [Drive](https://drive.google.com/file/d/1n_WLn22bS-CVmiFCGfxethenUfX-0qex/view) |
+| Ejemplo alumnos: vehículo Mecanum | Mejor informe final: anexo de trazabilidad de observaciones, anexo de reproducción, Z-N no aplicable sin ganancia crítica | [Drive](https://drive.google.com/file/d/1LSkL3rEcNiHEzQYUmTycnf9a0u0_7NSF/view) |
+
+### Rúbricas (7,0 puntos cada una)
+
+- **Avance 1:** formato 0,5; cumplimiento de los 8 ítems 1,5; modelación y fundamentos 2,0; implementación del modelo y del PID preliminar 1,5; resultados y análisis 1,5.
+- **Avance 2:** formato 0,5; estructura completa (Introducción, Identificación de problemas, Objetivos, Modelación avanzada, Diseño de control, Simulación, Discusión, Conclusiones) 1,5; modelación no lineal con subsistemas y flujo de variables 2,0; controlador con sintonía justificada y diagramas Simulink 1,5 más bonificación; métricas ITAE, IAE, sobrepaso, VRMS y tasa de éxito, con gráficos y Monte Carlo 1,5.
+
+### Indicaciones y feedback del profesor que aplican al proyecto
+
+1. Aplicar al menos un criterio de estabilidad, idealmente dos, y clasificar el sistema como asintóticamente estable, marginalmente estable o inestable (lab. 27-10).
+2. No usar las preguntas del enunciado como títulos: escribir un informe con hilo conductor (HW2, lab. 27-10).
+3. Citar toda imagen ajena y usar figuras del sistema real (lab. 27-10).
+4. Elegir las ganancias con un criterio de diseño explícito; en HW2 se descontó por ganancias PD y PID elegidas sin criterio.
+5. Mantener coherencia entre secciones: misma planta y mismos parámetros en todo el informe (HW2, otro grupo).
+6. Revisar frases duplicadas antes de entregar (HW2 del equipo).
+7. Encabezado del código actualizado y comentarios que expliquen por qué se tomó cada decisión (Quiz 2 del equipo).
+8. Criterio estacionario explícito y código reproducible; distinguir error numérico, error de modelo y límites de generalización (Quiz 1).
+9. Avance 2: incorporar el feedback del Avance 1 y proponer validación SIL o HIL como trabajo futuro.
+
+## 2. Fuentes técnicas verificadas
+
+| Clave | Referencia | Uso en el proyecto |
+|---|---|---|
+| gajamohan12 | M. Gajamohan, M. Merz, I. Thommen, R. D'Andrea, "The Cubli: A cube that can jump up and balance", IEEE/RSJ IROS 2012, pp. 3722-3727. [DOI 10.1109/IROS.2012.6385896](https://doi.org/10.1109/IROS.2012.6385896) | Sistema de referencia; prototipo de un eje que balancea sobre una arista; corrección de sesgo de sensores |
+| gajamohan13 | M. Gajamohan, M. Muehlebach, T. Widmer, R. D'Andrea, "The Cubli: A reaction wheel based 3D inverted pendulum", ECC 2013, pp. 268-274. [DOI 10.23919/ECC.2013.6669562](https://doi.org/10.23919/ECC.2013.6669562) | Extensión a tres ejes (equilibrio sobre un vértice) |
+| muehlebach17 | M. Muehlebach, R. D'Andrea, "Nonlinear analysis and control of a reaction-wheel-based 3-D inverted pendulum", IEEE TCST 25(1):235-246, 2017. [DOI 10.1109/TCST.2016.2549266](https://doi.org/10.1109/TCST.2016.2549266) | Control no lineal del Cubli; trabajo futuro |
+| bobrow20 | F. Bobrow, B. A. Angelico, P. S. P. da Silva, "The Cubli: Modeling and nonlinear control utilizing unit complex numbers", arXiv:2009.14625, 2020. [DOI 10.48550/arXiv.2009.14625](https://arxiv.org/abs/2009.14625) | **Ecuaciones de movimiento de un eje (ec. 11), parámetros (Tab. I) y fricción (Tab. II, ec. 36)**; linealización por realimentación |
+| spong01 | M. W. Spong, P. Corke, R. Lozano, "Nonlinear control of the reaction wheel pendulum", Automatica 37(11):1845-1851, 2001. [DOI 10.1016/S0005-1098(01)00145-5](https://doi.org/10.1016/S0005-1098(01)00145-5) | Péndulo de rueda de reacción, antecedente directo |
+| block07 | D. J. Block, K. J. Åström, M. W. Spong, *The Reaction Wheel Pendulum*, Morgan & Claypool, 2007. [DOI 10.2200/S00085ED1V01Y200702CRM001](https://doi.org/10.2200/S00085ED1V01Y200702CRM001) | Modelado, estabilización y levantamiento del péndulo de rueda de reacción |
+| maxon10 | maxon motor, *EC 45 flat ∅45 mm, bürstenlos, 50 Watt*, catálogo abril 2010, p. 194. [PDF](https://www.mikrocontroller.net/attachment/127616/EC-45-flat-339285_10_DE_194_V1.pdf) | **Parámetros del motor (n.º 251601, 24 V)** |
+| ogata10 | K. Ogata, *Modern Control Engineering*, 5.ª ed., Prentice Hall, 2010 | PID, Routh, Nyquist, LQR |
+
+Fuentes de contexto que se pueden reutilizar del enfoque anterior (ruedas de reacción en satélites): Wie 2008, Markley y Crassidis 2014 (detalle en el historial de git, `docs/notas_biblio.md`).
+
+Candidatas para llegar a 12 referencias en el Avance 2 (PENDIENTE verificar): Frontiers in Control Engineering 2026 (péndulo de rueda de reacción, asignación de polos frente a LQR); Kybernetika 2015 (LQR, MPC lineal y no lineal en una bicicleta con rueda de reacción); PLOS ONE 2024 (comparación LQR, modos deslizantes y backstepping en péndulos); Åström y Murray, *Feedback Systems*; Franklin, Powell y Emami-Naeini, *Feedback Control of Dynamic Systems*.
+
+## 3. Parámetros del modelo
+
+| Símbolo | Valor | Unidad | Fuente |
+|---|---|---|---|
+| Lado del cubo $l$ | 0,15 | m | bobrow20 Tab. I |
+| Masa de la estructura $m_s$ | 0,70 | kg | bobrow20 Tab. I |
+| Masa de la rueda $m_w$ | 0,15 | kg | bobrow20 Tab. I |
+| Inercia de la estructura en su centro de masa $I_s$ | 3,75e-3 | kg m² | bobrow20 Tab. I |
+| Inercia de la rueda $I_w$ | 1,25e-4 | kg m² | bobrow20 Tab. I |
+| Fricción de Coulomb $\tau_c$ | 2,46e-3 | N m | bobrow20 Tab. II |
+| Fricción viscosa $b_w$ | 1,06e-5 | N m s/rad | bobrow20 Tab. II |
+| Arrastre aerodinámico $c_d$ | 1,70e-8 | N m s²/rad² | bobrow20 Tab. II |
+| Resistencia $R$ | 0,978 | Ω | maxon10, n.º 251601 |
+| Inductancia $L$ | 0,573 | mH | maxon10 |
+| Constante de torque $K_t$ (= $K_e$ en SI) | 33,5 | mN m/A | maxon10 |
+| Tensión nominal $V_{max}$ | 24 | V | maxon10 |
+| Corriente nominal (continua) | 2,36 | A | maxon10 |
+| Velocidad en vacío a 24 V | 6700 | rpm | maxon10 |
+| Inercia del rotor del motor | 135 | g cm² | maxon10 (no se suma: bobrow20 no aclara si $I_w$ la incluye) |
+
+Derivados: $d = l\sqrt2/2 = 0{,}106$ m; $m g d = 0{,}885$ N m; $\bar I = I_s + (m_s+m_w)d^2 = 1{,}331\times10^{-2}$ kg m².
+
+PENDIENTE: límite de corriente del driver (p. ej. ESCON 50/5) y fricción del pivote del cubo, que no aparecen en las fuentes leídas. Tampoco se pudo leer la tabla de parámetros del prototipo de un eje de gajamohan12 porque el servidor rechazó la conexión.
