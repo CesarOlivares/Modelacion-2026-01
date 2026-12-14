@@ -95,25 +95,25 @@ El Cubli es un cubo de 15~cm de lado con tres ruedas de reacción montadas en tr
 
 La Figura~\ref{fig:esquema} muestra el sistema y las variables del modelo. El cubo gira alrededor de la arista de apoyo, que actúa como pivote. El ángulo $\theta$ mide la inclinación de la diagonal que une la arista con el centro de masa respecto de la vertical; en $\theta = 0$ el centro de masa está justo sobre el pivote. La rueda gira con velocidad $\omega_w$ relativa al cuerpo, impulsada por un motor cuyo estator está fijo a la estructura.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[>=Stealth, scale=1.05]
   \draw[thick, gray!70] (-1.6,0) -- (3.2,0);
   \fill[gray!25] (-1.6,0) rectangle (3.2,-0.12);
-  \begin{scope}[rotate=33]
+  \begin{scope}[rotate=25]
     \draw[very thick, DarkBlue, fill=LightBlue!12] (0,0) rectangle (3,3);
     \coordinate (C) at (1.5,1.5);
-    \draw[thick, Orange, fill=Orange!10] (C) circle (0.95);
-    \draw[Orange] (C) -- ++(0.95,0);
-    \fill[DarkBlue] (C) circle (0.06);
-    \draw[->, thick, Orange] ([shift={(40:1.2)}]C) arc (40:140:1.2) node[midway, above, sloped] {\small $\omega_w$, $\tau_m$};
+    \draw[thick, Orange, fill=Orange!10] (C) circle (0.8);
+    \draw[Orange] (C) -- ++(0.8,0);
   \end{scope}
+  \fill[DarkBlue] (C) circle (0.06);
+  \draw[->, thick, Orange] ([shift={(-40:1.0)}]C) arc (-40:40:1.0) node[right] {\small $\omega_w$};
   \fill (0,0) circle (0.07) node[below left] {\small arista (pivote)};
-  \draw[dashed] (0,0) -- (0,3.2) node[above] {\small vertical};
-  \draw[thick] (0,0) -- (C) node[pos=0.55, right=1pt] {\small $d$};
-  \draw[->] (0,1.6) arc (90:78:1.6) node[above right=-2pt] {\small $\theta$};
-  \draw[->, very thick] (C) -- ++(0,-1.1) node[below] {\small $m g$};
-  \draw[->, thick, red!70!black] ([shift={(-0.55,0.25)}]C) arc (160:230:0.6) node[left] {\small $-\tau_m$};
+  \draw[dashed] (0,0) -- (0,3.9) node[above] {\small vertical};
+  \draw[thick] (0,0) -- (C) node[pos=0.3, right] {\small $d$};
+  \draw[->] (0,0.8) arc (90:70:0.8);
+  \node at (80:1.05) {\small $\theta$};
+  \draw[->, very thick] (C) -- ++(0,-1.0) node[below right=-2pt] {\small $m g$};
 \end{tikzpicture}
 \caption{Esquema del cubo de reacción sobre una arista (elaboración propia, a partir de la descripción de~\cite{gajamohan12,bobrow20}). El motor aplica $\tau_m$ a la rueda y la reacción $-\tau_m$ al cubo; la gravedad actúa en el centro de masa, a una distancia $d$ del pivote.}
 \label{fig:esquema}
@@ -125,7 +125,7 @@ El sistema tiene interés en tres frentes. Como plataforma de investigación, el
 
 El cubo se descompone en cinco subsistemas que intercambian señales eléctricas, torques y mediciones (Figura~\ref{fig:bloques}). El controlador digital lee el estado y entrega un voltaje; el motor lo convierte en corriente y torque; la rueda absorbe ese torque menos la fricción de sus rodamientos; la estructura recibe la reacción, la gravedad y las perturbaciones externas; y los sensores cierran el lazo.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[>=Stealth, node distance=0.55cm and 0.75cm,
     caja/.style={draw=DarkBlue, thick, fill=LightBlue!10, rounded corners=2pt, align=center, minimum height=1.05cm, minimum width=2.1cm, font=\small},
@@ -133,7 +133,7 @@ El cubo se descompone en cinco subsistemas que intercambian señales eléctricas
   \node[caja] (ctrl) {Controlador\\digital ($T_s$ = 2 ms)};
   \node[caja, right=of ctrl] (mot) {Driver y\\motor BLDC};
   \node[caja, right=of mot] (rue) {Rueda de\\reacción};
-  \node[caja, right=of rue] (est) {Estructura\\(péndulo)};
+  \node[caja, right=1.5cm of rue] (est) {Estructura\\(péndulo)};
   \node[caja, below=1.1cm of rue] (sen) {Sensores: IMU, Hall,\\corriente};
   \draw[flecha] (ctrl) -- (mot) node[etiqueta] {$u$};
   \draw[flecha] (mot) -- (rue) node[etiqueta] {$\tau_m$};
@@ -151,11 +151,11 @@ El cubo se descompone en cinco subsistemas que intercambian señales eléctricas
 
 La Tabla~\ref{tab:componentes} resume los componentes. Los valores de la estructura y de la rueda son los del prototipo publicado por Bobrow et al.~\cite{bobrow20}, que reproduce el Cubli de un eje. El motor es el maxon EC~45 flat de 50~W, la familia que usa el Cubli original~\cite{gajamohan12}; sus constantes eléctricas se tomaron del catálogo del fabricante para la versión de 24~V~\cite{maxon10}.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
 \caption{Componentes del cubo de reacción y su función.}
 \label{tab:componentes}
-\begin{tabularx}{\linewidth}{@{} l X l @{}}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}X l @{}}
 \toprule
 Componente & Función en el sistema & Referencia \\
 \midrule
@@ -207,7 +207,7 @@ Las ecuaciones~\eqref{eq:cubo} y~\eqref{eq:rueda} coinciden con el modelo de un 
 
 Con el estado $x = [\theta,\ \dot\theta,\ \omega_w,\ i]^\top$ y la entrada $u$ (voltaje), el modelo es un sistema no lineal de cuarto orden $\dot x = f(x, u, \tau_d)$. La Tabla~\ref{tab:parametros} reúne los parámetros y su origen.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
 \caption{Parámetros del modelo.}
 \label{tab:parametros}
@@ -242,16 +242,21 @@ A = \begin{bmatrix}
 \frac{mgd}{\bar I} & 0 & \frac{b_w}{\bar I} & -\frac{K_t}{\bar I} \\
 -\frac{mgd}{\bar I} & 0 & -b_w\!\left(\frac{1}{I_w} + \frac{1}{\bar I}\right) & K_t\!\left(\frac{1}{I_w} + \frac{1}{\bar I}\right) \\
 0 & 0 & -\frac{K_t}{L} & -\frac{R}{L}
-\end{bmatrix}
-= \begin{bmatrix}
+\end{bmatrix},
+\qquad
+B = \begin{bmatrix} 0 \\ 0 \\ 0 \\ 1/L \end{bmatrix},
+\label{eq:AB}
+\end{equation}
+que con los valores de la Tabla~\ref{tab:parametros} da
+\begin{equation}
+A = \begin{bmatrix}
 0 & 1 & 0 & 0 \\
 66{,}44 & 0 & 0{,}0008 & -2{,}516 \\
 -66{,}44 & 0 & -0{,}0856 & 270{,}5 \\
 0 & 0 & -58{,}46 & -1706{,}8
 \end{bmatrix},
-\quad
+\qquad
 B = \begin{bmatrix} 0 \\ 0 \\ 0 \\ 1745{,}2 \end{bmatrix}.
-\label{eq:AB}
 \end{equation}
 La función de transferencia del voltaje al ángulo es
 \begin{equation}
@@ -264,11 +269,11 @@ Cada factor tiene una lectura física. El polo en $-1697{,}5$~s$^{-1}$ es el cir
 
 La Tabla~\ref{tab:supuestos} lista los supuestos y cómo afectan la validez del modelo. Los dos que más pesan en la práctica son la corriente sin límite y los sensores ideales: el primero sobreestima la capacidad de corrección ante perturbaciones grandes, y el segundo oculta el problema del sesgo de la IMU, que el prototipo de ETH tuvo que resolver con un estimador dedicado~\cite{gajamohan12}.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
 \caption{Supuestos de modelación y sus consecuencias.}
 \label{tab:supuestos}
-\begin{tabularx}{\linewidth}{@{} X X @{}}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
 \toprule
 Supuesto & Consecuencia y validez \\
 \midrule
@@ -297,7 +302,7 @@ Con estos supuestos el modelo describe bien la dinámica de equilibrio, que es l
 \end{equation}
 Basta ver los coeficientes negativos para saber que el polinomio no es Hurwitz. La tabla de Routh precisa cuántas raíces están en el semiplano derecho:
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
 \caption{Primera columna de la tabla de Routh en lazo abierto.}
 \label{tab:routh_la}
@@ -312,9 +317,9 @@ $1$ & $1706{,}9$ & $15\,962$ & $-1054{,}8$ & $-1{,}051\times10^{6}$ \\
 
 La primera columna cambia de signo una vez, entre $s^2$ y $s^1$, lo que confirma exactamente un polo inestable. La Figura~\ref{fig:lazoabierto} muestra la consecuencia: liberado desde $1^\circ$ sin control, el cubo alcanza los $45^\circ$ en 0,55~s. Las curvas lineal y no lineal se superponen hasta unos $30^\circ$; desde ahí la lineal cae algo antes, porque el torque gravitacional real, proporcional a $\sin\theta$, crece más lento que el término lineal $m g d\,\theta$. La diferencia en el instante de llegada a $45^\circ$ es de unos 5~ms, de modo que el modelo linealizado es una buena base de diseño en todo el rango útil.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.72\linewidth]{fig_a1_lazo_abierto.png}
+\includegraphics[width=0.6\linewidth]{fig_a1_lazo_abierto.png}
 \caption{Caída libre desde $\theta_0 = 1^\circ$ sin control: modelo no lineal y linealizado.}
 \label{fig:lazoabierto}
 \end{figure}
@@ -323,11 +328,11 @@ La primera columna cambia de signo una vez, entre $s^2$ y $s^1$, lo que confirma
 
 El problema de control es regular $\theta$ a cero con un único actuador, el voltaje del motor, respetando $|u| \le 24$~V y sin dejar que la rueda se acerque a su velocidad máxima. La literatura del Cubli y del péndulo de rueda de reacción ofrece varias familias de controladores. La Tabla~\ref{tab:estrategias} las compara para este sistema.
 
-\begin{table}[H]
-\centering\small
+\begin{table}[!htbp]
+\centering\footnotesize
 \caption{Estrategias de control candidatas para el cubo de reacción.}
 \label{tab:estrategias}
-\begin{tabularx}{\linewidth}{@{} l X X @{}}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
 \toprule
 Estrategia & A favor & En contra \\
 \midrule
@@ -359,7 +364,7 @@ K_p = m g d + \bar I(\omega_n^2 + 2\zeta\omega_n p_3), \qquad K_i = \bar I p_3 \
 \end{equation}
 Los polos objetivo se eligieron así. $\omega_n = 20$~rad/s es unas 2,5 veces el polo inestable, para que el lazo reaccione antes de que la caída progrese, y queda dos órdenes de magnitud por debajo del polo eléctrico y de la frecuencia de muestreo, lo que justifica despreciarlos en el diseño. $\zeta = 0{,}7$ limita el sobrepaso del par dominante. El tercer polo, $p_3 = 5$~s$^{-1}$, es más lento para que la acción integral corrija el error permanente sin dominar la respuesta. El término $K_p$ incluye $m g d$: una parte de la ganancia solo compensa la gravedad. La Tabla~\ref{tab:ganancias} resume el resultado.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
 \caption{Ganancias del PID.}
 \label{tab:ganancias}
@@ -380,7 +385,7 @@ La implementación tiene tres detalles que la acercan a un controlador real. La 
 
 Sobre el modelo lineal completo de cuatro estados, más el integrador como quinto estado, los polos del lazo cerrado son $-1663{,}8$, $-19{,}84 \pm 4{,}98j$, $-3{,}39$ y $0$. Los tres polos lentos difieren de los objetivos ($-14 \pm 14{,}3j$ y $-5$) porque el modelo reducido ignora la fuerza contraelectromotriz, pero siguen en el semiplano izquierdo. El polo restante está exactamente en el origen. La tabla de Routh lo confirma:
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
 \caption{Primera columna de la tabla de Routh con PID.}
 \label{tab:routh_lc}
@@ -393,20 +398,12 @@ $1$ & $1706{,}9$ & $71\,680$ & $865\,399$ & $2{,}363\times10^{6}$ & $0$ \\
 \end{tabular}
 \end{table}
 
-No hay cambios de signo, de modo que no hay polos en el semiplano derecho, pero la última fila es cero, lo que indica una raíz en el origen. El lazo cerrado es por lo tanto \textbf{marginalmente estable}. El origen de ese polo es la cancelación entre el integrador del PID y el cero en el origen de $G(s)$ (ec.~\ref{eq:G}). Físicamente, el modo que queda libre es la velocidad de la rueda: el PID lleva $\theta$ a cero, pero la rueda puede quedar girando a cualquier velocidad constante, porque una rueda a velocidad constante no ejerce torque sobre el cubo y el controlador no tiene forma de verla. La Figura~\ref{fig:polos} muestra ambos conjuntos de polos.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.7\linewidth]{fig_a1_polos.png}
-\caption{Polos en lazo abierto y en lazo cerrado con PID (región cercana al origen; el polo eléctrico está fuera de escala).}
-\label{fig:polos}
-\end{figure}
-
+No hay cambios de signo, de modo que no hay polos en el semiplano derecho, pero la última fila es cero, lo que indica una raíz en el origen. El lazo cerrado es por lo tanto \textbf{marginalmente estable}. El origen de ese polo es la cancelación entre el integrador del PID y el cero en el origen de $G(s)$ (ec.~\ref{eq:G}). Físicamente, el modo que queda libre es la velocidad de la rueda: el PID lleva $\theta$ a cero, pero la rueda puede quedar girando a cualquier velocidad constante, porque una rueda a velocidad constante no ejerce torque sobre el cubo y el controlador no tiene forma de verla.
 \textbf{Criterio de Nyquist y márgenes.} El lazo abierto $L(s) = -C(s)G(s)$ tiene un polo en el semiplano derecho, el del péndulo, así que por el criterio de Nyquist la curva debe rodear una vez al punto $-1$ en sentido antihorario para que el lazo cerrado sea estable. La Figura~\ref{fig:frecuencia} muestra que lo hace. El margen de fase es $74{,}2^\circ$ a 33,0~rad/s, lo que equivale a tolerar un retardo adicional de 39~ms, veinte veces el período de muestreo. Como la planta es inestable, el margen de ganancia relevante es inferior: el lazo sigue estable mientras la ganancia no baje de 0,308 veces la nominal ($-10{,}2$~dB). En el modelo lineal no existe un límite superior; en la práctica lo impone la saturación de voltaje.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.95\linewidth]{fig_a1_frecuencia.png}
+\includegraphics[width=0.9\linewidth]{fig_a1_frecuencia.png}
 \caption{Diagramas de Bode (izquierda) y de Nyquist (derecha) de $L(s) = -C(s)G(s)$.}
 \label{fig:frecuencia}
 \end{figure}
@@ -415,16 +412,16 @@ No hay cambios de signo, de modo que no hay polos en el semiplano derecho, pero 
 
 El modelo no lineal completo se construyó en Simulink por script (\texttt{matlab/Cubo.m}) para que sea reproducible y se mantenga igual al código. La Figura~\ref{fig:simulink} muestra el nivel superior: la planta, el sensor con sesgo, ruido y retenedor de orden cero, los controladores PID y LQR (este último preparado para el Avance~2), un selector, la saturación de $\pm 24$~V y un golpe de torque sobre el cubo. La planta (Figura~\ref{fig:simulink_planta}) separa el motor, la fricción y la mecánica en subsistemas que siguen las ecuaciones~\eqref{eq:cubo} a~\eqref{eq:friccion}, y detiene la simulación si $|\theta|$ supera $45^\circ$. Se integra con Runge-Kutta de cuarto orden de paso fijo de 0,2~ms, un tercio de la constante eléctrica $L/R$.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{fig_simulink_cubo.png}
+\includegraphics[width=0.9\linewidth]{fig_simulink_cubo.png}
 \caption{Modelo Simulink del cubo de reacción, nivel superior.}
 \label{fig:simulink}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.85\linewidth]{fig_simulink_planta.png}
+\includegraphics[width=0.62\linewidth]{fig_simulink_planta.png}
 \caption{Subsistema de la planta: motor, fricción de la rueda y mecánica del cubo.}
 \label{fig:simulink_planta}
 \end{figure}
@@ -433,16 +430,16 @@ El modelo no lineal completo se construyó en Simulink por script (\texttt{matla
 
 La Figura~\ref{fig:pid} muestra la respuesta del modelo no lineal desde $\theta_0 = 5^\circ$, con un golpe de 0,5~N\,m durante 20~ms aplicado en $t = 1{,}5$~s. El cubo vuelve a la vertical con un tiempo de establecimiento de 0,45~s y un sobrepaso de 15,8~\%. El voltaje inicial es de 20,7~V, cerca del límite pero sin saturar. La corriente llega a 20,3~A durante unos milisegundos, muy por encima de la nominal continua del motor (2,36~A)~\cite{maxon10}; es un pico breve que un driver real recortaría, y por eso el límite de corriente es un supuesto a revisar.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.85\linewidth]{fig_a1_pid.png}
+\includegraphics[width=0.64\linewidth]{fig_a1_pid.png}
 \caption{Respuesta del cubo con PID desde $5^\circ$ y golpe en $t = 1{,}5$~s: ángulo, velocidad de la rueda, corriente y voltaje.}
 \label{fig:pid}
 \end{figure}
 
 La velocidad de la rueda confirma lo que anticipaba el polo en el origen. Después de la corrección inicial y del golpe, la rueda queda girando a unas 1100~rpm y no vuelve a cero. En esta prueba no es un problema, pero cada perturbación del mismo signo suma velocidad, y una rueda que se acerca a los 6700~rpm pierde la capacidad de generar torque. La Tabla~\ref{tab:metricas} reúne las métricas del tramo anterior al golpe; se calcularon sobre el modelo no lineal y servirán de referencia para comparar controladores en el Avance~2.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
 \caption{Métricas del PID desde $\theta_0 = 5^\circ$ (tramo $0 \le t < 1{,}5$~s, banda de establecimiento $\pm 0{,}5^\circ$).}
 \label{tab:metricas}
@@ -459,7 +456,7 @@ $t_r$ [s] & $t_s$ [s] & $M_p$ [\%] & IAE [rad\,s] & ISE [rad$^2$\,s] & ITAE [rad
 
 El modelo se implementó tres veces de forma independiente: en Python con integración RK4 propia, en MATLAB con el mismo algoritmo y en Simulink con bloques básicos. Se compararon cinco casos: el PID de esta sección, el PID y el LQR sobre el modelo con fricción completa, y ambos controladores con un sesgo de $1^\circ$ en la medición del ángulo. La Tabla~\ref{tab:validacion} muestra que las tres implementaciones coinciden hasta el error de redondeo. Además, la linealización que entrega Simulink Control Design sobre el modelo Simulink reproduce los polos del Jacobiano analítico, y la función \texttt{dlqr} de MATLAB entrega las mismas ganancias LQR que SciPy. Con esto, los errores que aparezcan más adelante se podrán atribuir al modelo o al controlador y no a la implementación numérica.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
 \caption{Diferencia máxima respecto de Python en los cinco casos de prueba.}
 \label{tab:validacion}
@@ -478,9 +475,9 @@ Polos de la linealización de Simulink frente al Jacobiano & & $4{,}0\times10^{-
 
 La Figura~\ref{fig:validacion} superpone dos de los casos. El de la derecha anticipa el problema central del Avance~2: con un sesgo de solo $1^\circ$ en la IMU, el PID interpreta que el cubo está inclinado y acelera la rueda de forma sostenida para corregirlo. La rueda llega a su velocidad máxima y el cubo cae a los 4,5~s. Las tres implementaciones predicen el mismo instante de caída.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.95\linewidth]{fig_validacion.png}
+\includegraphics[width=0.85\linewidth]{fig_validacion.png}
 \caption{Python, MATLAB y Simulink superpuestos. Izquierda: $\theta$ con LQR y golpe. Derecha: velocidad de la rueda con PID y sesgo de $1^\circ$ en la IMU.}
 \label{fig:validacion}
 \end{figure}
