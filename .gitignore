@@ -18,6 +18,8 @@ slprj/
 # Python
 __pycache__/
 .pytest_cache/
+# Trayectorias de validacion (se regeneran con python cubo.py)
+resultados/validacion_python.csv
 # OS
 Thumbs.db
 .DS_Store

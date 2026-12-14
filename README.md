@@ -5,12 +5,16 @@ Estabilización de un cubo sobre una arista con una rueda de reacción (Cubli de
 - `docs/PLAN.md`: reenfoque, modelo, argumento de control y tareas por entrega.
 - `docs/fuentes.md`: material del curso, feedback del profesor, referencias verificadas y tabla de parámetros.
 - `python/cubo.py`: modelo, linealización, PID, LQR, simulación, métricas y figuras. `python/test_cubo.py`: pruebas.
-- `matlab/`, `simulink/`: traducción a MATLAB y modelo Simulink (pendiente).
+- `matlab/Cubo.m`: la misma implementación en MATLAB, generador de `simulink/cubo.slx` y validación cruzada. `matlab/test_cubo.m`: pruebas. Requiere Control System Toolbox y Simulink Control Design.
 - `informe/`: informe LaTeX (plantilla Fancy Analysis Report, compilar con XeLaTeX dos veces).
-- `resultados/`: métricas en CSV generadas por los scripts.
+- `resultados/`: métricas y validación en CSV generadas por los scripts.
 
-Reproducir figuras y métricas:
+Reproducir figuras y métricas (Python primero, porque MATLAB compara contra sus trayectorias):
 
 ```powershell
 cd python; python cubo.py; python -m pytest test_cubo.py
+```
+
+```powershell
+cd matlab; matlab -batch "Cubo.validar(); runtests('test_cubo')"
 ```

@@ -45,25 +45,27 @@ Mejora prevista para el LQR en el A2: acción integral (LQI) o estimación del s
 |---|---|
 | `python/cubo.py` | Parámetros, modelo no lineal, linealización, Routh, PID, LQR, simulación por lotes (RK4 con control digital), métricas, figuras, `entrega1()` y `entrega2()` |
 | `python/test_cubo.py` | 9 pruebas: equilibrio, Jacobiano numérico frente al analítico, polo inestable, Routh, asignación de polos, LQR estable, discretización y simulaciones con y sin control |
-| `matlab/` | PENDIENTE: traducción a `.m` y modelo Simulink `cubo.slx` (lo exige la rúbrica del A2) |
-| `resultados/*.csv` | Métricas que alimentan las tablas del informe |
-| `informe/figuras/fig_a1_*.png`, `fig_a2_*.png` | Figuras generadas por script |
+| `matlab/Cubo.m` | Traducción a MATLAB (clase con métodos estáticos), `dlqr`, márgenes con Control System Toolbox, `linearize` con Simulink Control Design, generador de `simulink/cubo.slx` y `validar()` |
+| `matlab/test_cubo.m` | 10 pruebas, incluidas Simulink frente a MATLAB y `linearize` frente al Jacobiano |
+| `simulink/cubo.slx` | Generado por `Cubo.construirSimulink`; no se edita a mano |
+| `resultados/*.csv` | Métricas, márgenes (`margenes_matlab.csv`) y validación cruzada (`validacion.csv`) |
+| `informe/figuras/` | `fig_a1_*`, `fig_a2_*` (Python), `fig_validacion`, `fig_simulink_*` (MATLAB) |
 
-Ejecución: `cd python`, después `python cubo.py` (unos 40 s) y `python -m pytest test_cubo.py`.
+Ejecución: `cd python`, `python cubo.py` y `python -m pytest test_cubo.py`; después, en `matlab/`, `Cubo.validar()` y `runtests('test_cubo')`. Python, MATLAB y Simulink coinciden con errores de 1e-13 a 1e-9.
 
 ## 5. Tareas
 
-### Avance 1 (fecha a confirmar: la portada anterior dice 15-dic-2026)
+### Avance 1 (entrega 14-dic-2026)
 
 | ID | Tarea | Estado |
 |---|---|---|
 | A1.1 | Reunir fuentes y parámetros verificados | hecho (`docs/fuentes.md`) |
-| A1.2 | Modelo no lineal, linealización y análisis de estabilidad en lazo abierto (polos, Routh) | hecho en Python |
-| A1.3 | PID por asignación de polos; Routh, Bode y Nyquist del lazo; simulación con golpe | hecho en Python |
-| A1.4 | Traducir a MATLAB y montar Simulink | pendiente (MATLAB en instalación) |
-| A1.5 | Redactar secciones 1 a 8 sobre la plantilla LaTeX existente | pendiente |
-| A1.6 | Figura o fotografía citada del Cubli y diagrama de subsistemas | pendiente |
-| A1.7 | Compilar, revisar contra la rúbrica (10 a 12 páginas, al menos 6 referencias, sin preguntas como títulos) | pendiente |
+| A1.2 | Modelo no lineal, linealización y análisis de estabilidad en lazo abierto (polos, Routh) | hecho |
+| A1.3 | PID por asignación de polos; Routh, Bode, Nyquist y márgenes; simulación con golpe | hecho (MF 74,2° a 33 rad/s; ganancia mínima 0,308) |
+| A1.4 | Traducir a MATLAB y montar Simulink | hecho y validado contra Python |
+| A1.5 | Redactar el informe sobre la plantilla LaTeX | hecho en `informe/main.tex` |
+| A1.6 | Esquema del cubo y diagrama de subsistemas | hecho en TikZ; falta opcionalmente una foto citada del Cubli |
+| A1.7 | Compilar con XeLaTeX y revisar extensión | pendiente: no hay distribución LaTeX en el equipo |
 
 ### Avance 2 (27-dic-2026)
 
@@ -80,7 +82,6 @@ Ejecución: `cd python`, después `python cubo.py` (unos 40 s) y `python -m pyte
 
 ## 6. Preguntas abiertas
 
-- Fecha oficial del Avance 1 (el PDF dice 29-nov; la portada anterior, 15-dic).
 - ¿El profesor aprobó el cambio de sistema? Conviene avisarle del reenfoque.
 - Datos de portada: RUT y correo de cada integrante (Cesar Olivares Lavalovich, Daniel González Iturra, Simón García-Huidobro Vergara).
 - Límite de corriente del driver: definir un driver real o declararlo como supuesto.

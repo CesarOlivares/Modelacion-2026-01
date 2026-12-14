@@ -168,7 +168,7 @@ def simular(p, ctrl, x0, t_final, tau_d=lambda t: 0.0, sesgo=0.0, ruido_std=0.0,
         U[k] = u = np.clip(ctrl.voltaje(y), -p.V_max, p.V_max)
         caido = np.abs(x[:, 0]) > ANGULO_CAIDA
         for j in range(SUBPASOS):
-            f = lambda xx, s: derivadas(xx, u, p, tau_d(t[k] + s))
+            f = lambda xx, s: derivadas(xx, u, p, tau_d(t[k] + j * h + s))
             k1 = f(x, 0); k2 = f(x + h / 2 * k1, h / 2); k3 = f(x + h / 2 * k2, h / 2); k4 = f(x + h * k3, h)
             x = np.where(caido[:, None], x, x + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4))
         X[k + 1] = x
@@ -354,7 +354,30 @@ def entrega2(n_monte_carlo=200):
     return {"tabla": tabla, "montecarlo": resumen, "K_lqr": lqr.K}
 
 
+def exportar_validacion():
+    """Trayectorias sin ruido y valores lineales que matlab/Cubo.m (validar) repite en MATLAB y Simulink."""
+    p = Parametros()
+    p1 = p.sin_friccion_seca()
+    pid, lqr = PID.por_asignacion_de_polos(p1, 20.0, 0.7, 5.0), LQR(p1, [1 * DEG, 0.5, 300.0, 10.0])
+    x5, x0, nada = [5 * DEG, 0, 0, 0], [0, 0, 0, 0], lambda t: 0.0
+    casos = {"a1_pid": (p1, pid, x5, 3.0, patada(), 0.0), "a2_pid": (p, pid, x5, 3.0, patada(), 0.0),
+             "a2_lqr": (p, lqr, x5, 3.0, patada(), 0.0), "sesgo_pid": (p, pid, x0, 20.0, nada, DEG),
+             "sesgo_lqr": (p, lqr, x0, 20.0, nada, DEG)}
+    RESULTADOS.mkdir(exist_ok=True)
+    with open(RESULTADOS / "validacion_python.csv", "w", newline="") as f:
+        f.write("caso,t,theta,theta_dot,w,i,u\n")
+        for nombre, (pp, c, x, tf, td, sesgo) in casos.items():
+            t, X, U = simular(pp, c, x, tf, tau_d=td, sesgo=sesgo)
+            f.writelines(f"{nombre}," + ",".join(f"{v:.17g}" for v in (tk, *X[k, 0], U[k, 0])) + "\n"
+                         for k, tk in enumerate(t))
+    A, _ = linealizar(p1)
+    valores = {**{f"A{f + 1}{c + 1}": A[f, c] for f in range(4) for c in range(4)},
+               **{f"K{c + 1}": lqr.K[0, c] for c in range(4)}, "Kp": pid.Kp, "Ki": pid.Ki, "Kd": pid.Kd}
+    guardar_csv("lineal_python.csv", [{"magnitud": k, "valor": f"{v:.17g}"} for k, v in valores.items()])
+
+
 if __name__ == "__main__":
+    exportar_validacion()
     r1 = entrega1()
     print("Polos lazo abierto:", np.round(r1["polos_la"], 3))
     print("PID Kp, Ki, Kd [N m/rad, N m/(rad s), N m s/rad]:", round(r1["pid"].Kp, 4), round(r1["pid"].Ki, 4), round(r1["pid"].Kd, 4))
