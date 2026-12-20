@@ -2,9 +2,9 @@
 
 import numpy as np
 
-from modelo import TS, Parametros, derivadas, discretizar, friccion, linealizar, routh
+from modelo import TS, Parametros, actuador, derivadas, discretizar, friccion, linealizar, routh
 
-P = Parametros().sin_friccion_seca()
+P = Parametros().avance1()
 
 
 def jacobiano_analitico(p):
@@ -58,3 +58,31 @@ def test_friccion_al_invertir_el_giro():
     assert torque[0] == -torque[2] < 0
     assert torque[1] == 0
     assert abs(torque[2]) < 1e-8
+
+
+# Limites del ESCON 50/5 y balance estatico de torques.
+def test_driver_respeta_bus_y_corriente_en_ambos_sentidos():
+    # La fuerza contraelectromotriz desplaza la ventana de tension al invertir la rueda.
+    p = Parametros()
+    orden = np.array([40, -40, 40, -40, 2.0])
+    w = np.array([400, -400, -100, 100, 0])
+    limite = p.R * 15 - p.K_t * 100
+    np.testing.assert_allclose(actuador(orden, w, p), [23.52, -23.52, limite, -limite, 2])
+    np.testing.assert_allclose(actuador(orden, w, P), [24, -24, 24, -24, 2])
+
+
+def test_corriente_en_el_limite_no_crece():
+    # Una orden extrema no debe empujar la corriente fuera de la banda ni al frenar.
+    p = Parametros()
+    signos = np.array([-1, 1])
+    x = np.zeros((2, 4))
+    x[:, 2] = -200 * signos
+    x[:, 3] = signos * p.I_max_A
+    dx = derivadas(x, 100 * signos, p)
+    assert np.all(signos * dx[:, 3] <= 1e-10)
+
+
+def test_equilibrio_estatico_del_actuador():
+    # Detecta confusiones entre la corriente nominal del motor y el pico del driver.
+    p = Parametros()
+    assert np.isclose(p.M_grav * np.sin(p.theta_max_rad), p.K_t * 15)

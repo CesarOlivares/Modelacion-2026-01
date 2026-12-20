@@ -26,12 +26,13 @@ class PID:
         """Aisla la integral de cada corrida al reutilizar el controlador."""
         self.integral = np.zeros(n)
 
-    def voltaje(self, y):
-        """Evita acumular error mientras la orden excede la tension disponible."""
+    def voltaje(self, y, planta):
+        """Evita acumular error al saturar por corriente o voltaje."""
         theta, theta_dot = y[:, 0], y[:, 1]
         candidato = self.integral + theta * TS
         u = self._a_voltaje(self.Kp * theta + self.Ki * candidato + self.Kd * theta_dot)
-        self.integral = np.where(np.abs(u) < self.p.V_max, candidato, self.integral)
+        libre = (np.abs(u) < planta.V_max) & (np.abs(u - planta.K_t * y[:, 2]) < planta.R * planta.I_max_A)
+        self.integral = np.where(libre, candidato, self.integral)
         return u
 
     def _a_voltaje(self, tau):
@@ -59,6 +60,6 @@ class LQR:
     def reiniciar(self, n):
         """El LQR sin integrador no conserva memoria entre corridas."""
 
-    def voltaje(self, y):
+    def voltaje(self, y, planta):
         """Realimenta los estados medidos para incluir el giro de la rueda."""
         return -y @ self.K[0]

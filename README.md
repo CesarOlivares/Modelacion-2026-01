@@ -16,13 +16,19 @@ Python genera las figuras y los CSV de referencia. MATLAB necesita `resultados/l
 
 ## Modelo y ensayos
 
-El estado contiene la inclinación respecto de la vertical, la velocidad angular del cubo, la velocidad relativa de la rueda y la corriente. El Avance 1 usa fricción viscosa. Los ensayos preliminares del Avance 2 añaden fricción de Coulomb y arrastre. La tensión se limita a 24 V en ambos sentidos. Todavía no se impone un límite de corriente.
+El estado contiene la inclinación respecto de la vertical, la velocidad angular del cubo, la velocidad relativa de la rueda y la corriente. El Avance 1 usa fricción viscosa y una fuente ideal limitada a ±24 V. El Avance 2 añade fricción de Coulomb, arrastre y el ESCON 50/5 con salida de ±23,52 V y límite de pico de ±15 A. Ambos ensayos usan la misma sintonía de referencia para distinguir el efecto de la planta.
 
 - [Parámetros y fuentes](docs/fuentes.md) y [ecuaciones del modelo](docs/modelo.md#modelo).
 - [Planta y linealización](python/modelo.py), [PID y LQR](python/control.py), [escenarios, métricas y Monte Carlo](python/simulacion.py), [figuras](python/figuras.py) y [ejecución](python/entrega.py).
 - [Modelo y control en MATLAB](matlab/Cubo.m) y [generación y validación de Simulink](matlab/CuboSimulink.m).
 
-Las métricas del ensayo con golpe usan el tramo anterior al impacto. La columna `ts_s` conserva la convención del Avance 1 y registra la última muestra fuera de la banda de medio grado. Las medianas de Monte Carlo corresponden a las corridas exitosas. El ruido angular y el muestreo de parámetros de Monte Carlo se generan en Python. La comparación entre los tres simuladores usa trayectorias sin ruido aleatorio.
+Las métricas del ensayo con golpe usan el tramo anterior al impacto. La columna `ts_s` registra la última muestra fuera de ±0,5°. Para que una corrida tenga éxito, la inclinación debe permanecer por debajo de 45° en valor absoluto durante todo el ensayo y por debajo de 1° durante el último segundo.
+
+- [Actuador](resultados/actuador_a2.csv). El ángulo de igualdad de torques se calcula en reposo. La recuperación dinámica también depende del giro de la rueda.
+- [Métricas del Avance 2](resultados/metricas_a2.csv). La corriente RMS incluye las muestras hasta la primera caída. Se compara con los 2,36 A continuos del motor como referencia térmica.
+- [Monte Carlo](resultados/montecarlo_a2.csv). Cada ensayo dura 5 s. Las medianas se calculan sobre las corridas exitosas. El pico global de corriente y el conteo de corridas con RMS superior a la nominal incluyen todas las corridas.
+
+Python genera el ruido angular y el muestreo de parámetros. La comparación entre los tres simuladores usa trayectorias sin ruido aleatorio.
 
 En [margenes_matlab.csv](resultados/margenes_matlab.csv), `margen_ganancia_dB` expresa el límite **inferior** de ganancia del PID del Avance 1. La transferencia de lazo cancela el cero de la planta con el integrador del PID para evaluar el cruce en frecuencia cero. El análisis de polos del sistema completo conserva el modo libre de la rueda.
 

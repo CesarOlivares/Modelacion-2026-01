@@ -22,6 +22,7 @@ classdef CuboSimulink
             CuboSimulink.construirSensor(mdl, ts);
             CuboSimulink.construirPID(mdl, ts);
             CuboSimulink.construirLQR(mdl);
+            CuboSimulink.construirDriver(mdl);
             CuboSimulink.conectarModelo(mdl, ts);
             save_system(mdl, archivo);
         end
@@ -98,24 +99,30 @@ classdef CuboSimulink
         end
 
         function construirPID(mdl, ts)
-            % Suspende la integracion del error cuando la tension solicitada satura.
+            % Suspende la integracion al saturar por voltaje o por corriente.
             CuboSimulink.armar(CuboSimulink.subsistema(mdl, 'PID'), ...
-                {{'y','in'}, {'Separa','demux','Outputs','[1 1 2]'}, ...
+                {{'y','in'}, {'Separa','demux','Outputs','4'}, ...
                  {'Libre','term'}, {'Ts','gain','Gain','P.Ts'}, ...
                  {'Candidato','sum','Inputs','++'}, [{'Integral','delay','InitialCondition','0'}, ts], ...
                  {'Kp','gain','Gain','P.Kp'}, {'Ki','gain','Gain','P.Ki'}, {'Kd','gain','Gain','P.Kd'}, ...
                  {'Torque','sum','Inputs','+++'}, ...
                  {'AVoltaje','gain','Gain','P.R/P.K_t'}, {'u','out'}, {'AbsU','abs'}, ...
                  {'Vmax','cte','Value','P.V_max'}, {'NoSatura','rel','Operator','<'}, ...
+                 {'Ke','gain','Gain','P.K_t'}, {'Resistiva','sum','Inputs','+-'}, ...
+                 {'AbsR','abs'}, {'NoLimita','cmp','relop','<','const','P.R*P.I_max_A'}, ...
+                 {'LibreAmbos','logica','Operator','AND','Inputs','2'}, ...
                  {'ADouble','conv','OutDataTypeStr','double'}, ...
                  {'Habilita','prod'}, {'Nueva','sum','Inputs','++'}}, ...
-                {'y/1','Separa/1'; 'Separa/3','Libre/1'; 'Separa/1','Ts/1';
+                {'y/1','Separa/1'; 'Separa/4','Libre/1'; 'Separa/1','Ts/1';
                  'Ts/1','Candidato/1'; 'Integral/1','Candidato/2';
                  'Separa/1','Kp/1'; 'Candidato/1','Ki/1'; 'Separa/2','Kd/1';
                  'Kp/1','Torque/1'; 'Ki/1','Torque/2';
                  'Kd/1','Torque/3'; 'Torque/1','AVoltaje/1';
                  'AVoltaje/1','u/1'; 'AVoltaje/1','AbsU/1'; 'AbsU/1','NoSatura/1';
-                 'Vmax/1','NoSatura/2'; 'NoSatura/1','ADouble/1';
+                 'Vmax/1','NoSatura/2'; 'NoSatura/1','LibreAmbos/1';
+                 'Separa/3','Ke/1'; 'AVoltaje/1','Resistiva/1'; 'Ke/1','Resistiva/2';
+                 'Resistiva/1','AbsR/1'; 'AbsR/1','NoLimita/1'; 'NoLimita/1','LibreAmbos/2';
+                 'LibreAmbos/1','ADouble/1';
                  'ADouble/1','Habilita/1'; 'Ts/1','Habilita/2';
                  'Habilita/1','Nueva/1'; 'Integral/1','Nueva/2'; 'Nueva/1','Integral/1'});
         end
@@ -125,6 +132,22 @@ classdef CuboSimulink
             CuboSimulink.armar(CuboSimulink.subsistema(mdl, 'LQR'), ...
                 {{'y','in'}, {'K','gain','Gain','-P.K','Multiplication','Matrix(K*u)'}, {'u','out'}}, ...
                 {'y/1','K/1'; 'K/1','u/1'});
+        end
+
+        function construirDriver(mdl)
+            % La rueda cambia de velocidad entre muestras. El limite sigue su fem instantanea.
+            ruta = CuboSimulink.subsistema(mdl, 'Driver');
+            CuboSimulink.armar(ruta, ...
+                {{'Orden','in'}, {'Estado','in'}, {'Separa','demux','Outputs','[2 1 1]'}, ...
+                 {'Cubo','term'}, {'Corriente','term'}, {'Ke','gain','Gain','P.K_t'}, ...
+                 {'Resistiva','sum','Inputs','+-'}, ...
+                 {'LimiteI','sat','UpperLimit','P.R*P.I_max_A','LowerLimit','-P.R*P.I_max_A'}, ...
+                 {'Tension','sum','Inputs','++'}, {'u','out'}}, ...
+                {'Estado/1','Separa/1'; 'Separa/1','Cubo/1'; 'Separa/3','Corriente/1';
+                 'Separa/2','Ke/1'; 'Orden/1','Resistiva/1'; 'Ke/1','Resistiva/2';
+                 'Resistiva/1','LimiteI/1'; 'LimiteI/1','Tension/1'; 'Ke/1','Tension/2';
+                 'Tension/1','u/1'});
+            Simulink.Annotation(ruta, 'El puente limita la corriente antes de saturar el voltaje.');
         end
 
         function conectarModelo(mdl, ts)
@@ -140,7 +163,8 @@ classdef CuboSimulink
                  [{'RegistroU','tows','VariableName','u_sim','SaveFormat','Array'}, ts]}, ...
                 {'Planta/1','Sensor/1'; 'Sensor/1','PID/1'; 'Sensor/1','LQR/1'; 'Seleccion/1','Controlador/1';
                  'PID/1','Controlador/2'; 'LQR/1','Controlador/3';
-                 'Controlador/1','Saturacion/1'; 'Saturacion/1','Planta/1';
+                 'Controlador/1','Driver/1'; 'Planta/1','Driver/2';
+                 'Driver/1','Saturacion/1'; 'Saturacion/1','Planta/1';
                  'GolpeInicio/1','Golpe/1'; 'GolpeFin/1','Golpe/2';
                  'Golpe/1','Planta/2'; 'Planta/1','RegistroX/1';
                  'Saturacion/1','RegistroU/1'});
@@ -171,6 +195,7 @@ classdef CuboSimulink
                  'delay','simulink/Discrete/Unit Delay', 'sat','simulink/Discontinuities/Saturation', ...
                 'rel','simulink/Logic and Bit Operations/Relational Operator', ...
                  'cmp','simulink/Logic and Bit Operations/Compare To Constant', ...
+                'logica','simulink/Logic and Bit Operations/Logical Operator', ...
                 'conv','simulink/Signal Attributes/Data Type Conversion');
             for k = 1:numel(bloques)
                 b = bloques{k};
@@ -251,6 +276,9 @@ classdef CuboSimulink
                 for fuente = ["matlab", "simulink"]
                     [t, X, U] = CuboSimulink.simularCaso(cs, P, fuente, mdl);
                     n = min(numel(t), height(r)) - 1;
+                    if cs.completo
+                        CuboSimulink.verificarActuador(X, U, P);
+                    end
                     e = max(abs(X(1:n,:) - ref(1:n,:)), [], 1);
                     t_caida = caida(t, X);
                     % Simulink se detiene al cruzar los 45 grados.
@@ -278,6 +306,14 @@ classdef CuboSimulink
             CuboSimulink.exportarMargenes(res);
             CuboSimulink.figuraValidacion(tray, fullfile(raiz, 'informe', 'figuras', 'fig_validacion.png'));
             CuboSimulink.imagenesSimulink(mdl, fullfile(raiz, 'informe', 'figuras'));
+        end
+
+        function verificarActuador(X, U, P)
+            % Evita aceptar un modelo que omita la saturacion en una de las implementaciones.
+            tol = 1e-9;
+            if any(abs(X(:,4)) > P.I_max_A + tol) || any(abs(U) > P.V_max + tol)
+                error('Cubo:Actuador', 'La simulacion supera los limites del ESCON.');
+            end
         end
 
         function exportarMargenes(res)

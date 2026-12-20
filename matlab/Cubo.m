@@ -3,6 +3,10 @@ classdef Cubo
     % Estado [theta; theta_dot; w; i] y entrada de voltaje en unidades SI.
 
     properties (Constant)
+        % ESCON 50/5 y EC 45 flat 251601, ver docs/fuentes.md.
+        ALIMENTACION_V = 24
+        FACTOR_SALIDA_ESCON = 0.98
+        I_NOMINAL_MOTOR_A = 2.36   % Referencia termica para comparar la corriente RMS.
         G = 9.81
         TS = 2e-3              % periodo de muestreo del controlador [s]
         SUBPASOS = 10          % pasos RK4 por periodo: h = 0,2 ms, bajo L/R = 0,59 ms
@@ -26,8 +30,15 @@ classdef Cubo
             p = struct('lado', 0.15, 'm_cubo', 0.70, 'm_rueda', 0.15, 'I_cubo', 3.75e-3, ...
                 'I_rueda', 1.25e-4, ...
                 'tau_c', 2.46e-3, 'b_w', 1.06e-5, 'c_d', 1.70e-8, ...
-                'R', 0.978, 'L', 0.573e-3, 'K_t', 33.5e-3, 'V_max', 24);
-            if ~completo, p.tau_c = 0; p.c_d = 0; end
+                'R', 0.978, 'L', 0.573e-3, 'K_t', 33.5e-3, ...
+                'V_max', Cubo.FACTOR_SALIDA_ESCON*Cubo.ALIMENTACION_V);
+            p.I_max_A = 15;  % Pico durante menos de 20 s, ESCON 50/5, sec. 2.1.
+            if ~completo
+                p.tau_c = 0;
+                p.c_d = 0;
+                p.V_max = Cubo.ALIMENTACION_V;
+                p.I_max_A = Inf;
+            end
             p.d = p.lado*sqrt(2)/2;
             p.M_grav = (p.m_cubo + p.m_rueda)*Cubo.G*p.d;
             p.I_barra = p.I_cubo + (p.m_cubo + p.m_rueda)*p.d^2;
@@ -38,9 +49,31 @@ classdef Cubo
             tau = p.tau_c*tanh(w/Cubo.W_SUAVE) + p.b_w*w + p.c_d*w.*abs(w);
         end
 
+        function u = actuador(orden, w, p)
+            % Limita la caida resistiva antes de aplicar la tension disponible del puente.
+            fem = p.K_t*w;
+            margen = p.R*p.I_max_A;
+            u = min(max(orden, fem - margen), fem + margen);
+            u = min(max(u, -p.V_max), p.V_max);
+        end
+
+        function theta = anguloEstatico(p)
+            % Igualdad instantanea de torques en reposo, sin garantizar recuperacion dinamica.
+            corriente = min(p.I_max_A, p.V_max/p.R);
+            theta = asin(min(1, p.K_t*corriente/p.M_grav));
+        end
+
+        function rms_A = corrienteRMS(X)
+            % Incluye una sola muestra de caida para no repetir su corriente en la cola congelada.
+            fin = find(abs(X(:,1)) >= Cubo.ANGULO_CAIDA, 1);
+            if isempty(fin), fin = size(X, 1); end
+            rms_A = sqrt(mean(X(1:fin,4).^2));
+        end
+
         function dx = derivadas(x, u, p, tau_d)
             % Ecuaciones de Euler-Lagrange del cubo con rueda y motor. Cada columna es un estado.
             if nargin < 4, tau_d = 0; end
+            u = Cubo.actuador(u, x(3,:), p);
             tau_m = p.K_t*x(4,:); tau_f = Cubo.friccion(x(3,:), p);
             theta_dd = (p.M_grav*sin(x(1,:)) - tau_m + tau_f + tau_d)/p.I_barra;
             dx = [x(2,:); theta_dd; (tau_m - tau_f)/p.I_rueda - theta_dd;
@@ -118,11 +151,12 @@ classdef Cubo
             if strcmp(c.tipo, 'pid')
                 candidato = integral + y(1)*Cubo.TS;
                 u = p.R/p.K_t*(c.Kp*y(1) + c.Ki*candidato + c.Kd*y(2));
-                if abs(u) < p.V_max, integral = candidato; end
+                if abs(u) < p.V_max && abs(u - p.K_t*y(3)) < p.R*p.I_max_A
+                    integral = candidato;
+                end
             else
                 u = -c.K*y;
             end
-            u = min(max(u, -p.V_max), p.V_max);
         end
 
         function escenario = escenario(x0, duracion_s, op)
@@ -137,16 +171,17 @@ classdef Cubo
         end
 
         function [t, X, U] = simular(p, c, ensayo)
-            % Retiene el voltaje entre muestras y congela el estado al apoyar una cara.
+            % Retiene la orden entre muestras y congela el estado al apoyar una cara.
             Ts = Cubo.TS; h = Ts/Cubo.SUBPASOS; pasos = round(ensayo.duracion_s/Ts);
             t = (0:pasos)'*Ts; X = zeros(pasos + 1, 4); U = zeros(pasos + 1, 1);
             x = ensayo.x0; X(1,:) = x'; integral = 0;
             for k = 1:pasos
                 y = x; y(1) = y(1) + ensayo.sesgo;
-                [U(k), integral] = Cubo.ley(c, y, integral, p);
+                [orden, integral] = Cubo.ley(c, y, integral, p);
+                U(k) = Cubo.actuador(orden, x(3), p);
                 if abs(x(1)) <= Cubo.ANGULO_CAIDA
                     for j = 0:Cubo.SUBPASOS - 1
-                        f = @(xx, s) Cubo.derivadas(xx, U(k), p, ensayo.tau_d(t(k) + j*h + s));
+                        f = @(xx, s) Cubo.derivadas(xx, orden, p, ensayo.tau_d(t(k) + j*h + s));
                         k1 = f(x, 0);
                         k2 = f(x + h/2*k1, h/2);
                         k3 = f(x + h/2*k2, h/2);

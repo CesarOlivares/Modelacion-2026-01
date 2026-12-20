@@ -8,6 +8,10 @@ import numpy as np
 from scipy import linalg
 
 PIVOTE_ROUTH = 1e-12  # Epsilon positivo para evitar division por un pivote nulo.
+# ESCON 50/5 y EC 45 flat 251601, ver docs/fuentes.md, limites del actuador.
+ALIMENTACION_V = 24.0
+FACTOR_SALIDA_ESCON = 0.98
+I_NOMINAL_MOTOR_A = 2.36  # Referencia termica continua, distinta del pico del driver.
 G = 9.81
 TS = 2e-3             # periodo de muestreo del controlador [s]
 SUBPASOS = 10         # pasos RK4 por periodo: h = 0,2 ms, bajo la constante electrica L/R = 0,59 ms
@@ -30,7 +34,8 @@ class Parametros:
     R: float = 0.978              # ohm, fase a fase
     L: float = 0.573e-3           # H
     K_t: float = 33.5e-3          # N m/A, igual a K_e en unidades SI
-    V_max: float = 24.0           # V, tension nominal
+    V_max: float = FACTOR_SALIDA_ESCON * ALIMENTACION_V
+    I_max_A: float = 15.0         # Pico del ESCON durante menos de 20 s (referencia de hardware, sec. 2.1).
 
     @property
     def d(self):
@@ -47,9 +52,23 @@ class Parametros:
         """Inercia efectiva respecto de la arista, sin la rueda girando [kg m2]."""
         return self.I_cubo + (self.m_cubo + self.m_rueda) * self.d ** 2
 
-    def sin_friccion_seca(self):
-        """Variante del Avance 1: solo friccion viscosa."""
-        return replace(self, tau_c=0.0, c_d=0.0)
+    @property
+    def theta_max_rad(self):
+        """Igualdad instantanea de torques en reposo, sin garantizar recuperacion dinamica."""
+        corriente = np.minimum(self.I_max_A, self.V_max / self.R)
+        return np.arcsin(np.minimum(1, self.K_t * corriente / self.M_grav))
+
+    def avance1(self):
+        """Conserva la planta viscosa y la fuente ideal del A1 para verificar la referencia."""
+        return replace(self, tau_c=0.0, c_d=0.0, V_max=ALIMENTACION_V, I_max_A=np.inf)
+
+
+def actuador(orden_V, w, p):
+    """Acota u - K_e w a R I_max antes de aplicar el limite de salida del puente."""
+    fem = p.K_t * w
+    margen = p.R * p.I_max_A
+    u = np.minimum(np.maximum(orden_V, fem - margen), fem + margen)
+    return np.minimum(np.maximum(u, -p.V_max), p.V_max)
 
 
 def friccion(w, p):
@@ -63,7 +82,8 @@ def derivadas(x, u, p, tau_d=0.0):
     tau_m, tau_f = p.K_t * i, friccion(w, p)
     theta_dd = (p.M_grav * np.sin(theta) - tau_m + tau_f + tau_d) / p.I_barra
     w_dot = (tau_m - tau_f) / p.I_rueda - theta_dd
-    i_dot = (u - p.R * i - p.K_t * w) / p.L
+    # El puente responde al giro instantaneo incluso entre muestras del controlador.
+    i_dot = (actuador(u, w, p) - p.R * i - p.K_t * w) / p.L
     return np.stack([theta_dot, theta_dd, w_dot, i_dot], axis=-1)
 
 

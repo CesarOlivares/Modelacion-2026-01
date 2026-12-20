@@ -9,7 +9,7 @@ import numpy as np
 from control import LQR, PID
 from figuras import (graficar_caida, graficar_frecuencia, graficar_montecarlo,
                      graficar_polos, graficar_respuestas)
-from modelo import DEG, Parametros, linealizar, routh
+from modelo import DEG, I_NOMINAL_MOTOR_A, Parametros, linealizar, routh
 from simulacion import (INICIO_GOLPE_S, RUIDO_RAD, Escenario, lazo_abierto,
                         metricas, montecarlo, simular)
 
@@ -79,7 +79,10 @@ def entrega1(p, pid):
     analizar_estabilidad(p, pid)
     respuestas = {"PID": simular(p, pid, GOLPE)}
     graficar_respuestas("fig_a1_pid.png", respuestas)
-    guardar_csv("metricas_a1.csv", tabla_metricas(respuestas, GOLPE, ", theta0 = 5 grados"))
+    # Respeta el esquema del CSV entregado en el A1.
+    fila = tabla_metricas(respuestas, GOLPE, ", theta0 = 5 grados")[0]
+    fila.pop("i_rms_A")
+    guardar_csv("metricas_a1.csv", [fila])
     return respuestas["PID"]
 
 
@@ -91,6 +94,12 @@ def entrega2(p, controladores, sesgos):
     graficar_respuestas("fig_a2_sesgo.png", sesgos)
     tabla = tabla_metricas(respuestas, ensayo) + tabla_metricas(sesgos, SESGO, ", sesgo de 1 grado")
     guardar_csv("metricas_a2.csv", tabla)
+    guardar_csv("actuador_a2.csv", [{
+        "V_max_V": p.V_max,
+        "I_max_A": p.I_max_A,
+        "I_nominal_motor_A": I_NOMINAL_MOTOR_A,
+        "theta_max_deg": round(float(p.theta_max_rad / DEG), 5),
+    }])
     resumen, itae = montecarlo(p, controladores)
     guardar_csv("montecarlo_a2.csv", resumen)
     graficar_montecarlo(itae)
@@ -101,7 +110,7 @@ def entrega2(p, controladores, sesgos):
 def main():
     """Disena una vez sobre la planta viscosa y reutiliza las trayectorias sin ruido."""
     p = Parametros()
-    p1 = p.sin_friccion_seca()
+    p1 = p.avance1()
     pid, lqr = PID(p1), LQR(p1)
     controladores = {"PID": pid, "LQR": lqr}
     casos = {"a1_pid": entrega1(p1, pid)}

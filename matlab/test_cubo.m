@@ -81,7 +81,8 @@ function testLinearizeIgualJacobiano(tc)
 mdl = modeloTemporal(tc);
 sys = CuboSimulink.linealizarSimulink(mdl);
 A = Cubo.linealizar(Cubo.parametros(false));
-verifyEqual(tc, sort(eig(sys.A), 'ComparisonMethod', 'real'), sort(eig(A), 'ComparisonMethod', 'real'), 'RelTol', 1e-6);
+verifyEqual(tc, sort(eig(sys.A), 'ComparisonMethod', 'real'), ...
+    sort(eig(A), 'ComparisonMethod', 'real'), 'RelTol', 1e-6);
 end
 
 function testPIDRecuperaYSinControlCae(tc)
@@ -97,8 +98,12 @@ function testSimulinkIgualMatlab(tc)
 % La respuesta al golpe detecta un desfase entre los retenedores de Simulink y MATLAB.
 mdl = modeloTemporal(tc);
 cs = struct('t_final', 3); P = Cubo.paramSimulink(true, 2);
-[~, Xm] = CuboSimulink.simularCaso(cs, P, 'matlab', mdl); [~, Xs] = CuboSimulink.simularCaso(cs, P, 'simulink', mdl);
-verifyLessThan(tc, max(abs(Xs(:, 1) - Xm(:, 1))), 0.05*Cubo.DEG);
+[~, Xm, Um] = CuboSimulink.simularCaso(cs, P, 'matlab', mdl);
+[~, Xs, Us] = CuboSimulink.simularCaso(cs, P, 'simulink', mdl);
+verifyLessThan(tc, max(abs(Xs - Xm), [], 'all'), 1e-6);
+verifyLessThan(tc, max(abs(Us(1:end-1) - Um(1:end-1))), 1e-6);
+verifyLessThanOrEqual(tc, max(abs(Xs(:,4))), P.I_max_A + 1e-10);
+verifyLessThanOrEqual(tc, max(abs(Us)), P.V_max + 1e-10);
 end
 
 function mdl = modeloTemporal(tc)
@@ -120,4 +125,33 @@ columnas = {'caso','t','theta','theta_dot','w','i','u'};
 fila = table("a1_pid", 0, 0, 0, 0, 0, 0, 'VariableNames', columnas);
 writetable(fila, fullfile(carpeta, 'validacion_python.csv'));
 verifyError(tc, @() CuboSimulink.leerReferencias(carpeta), 'Cubo:Muestreo');
+end
+
+% Limites del ESCON y corriente nominal del motor.
+function testDriverEnAmbosSentidos(tc)
+% La fem debe desplazar la ventana al frenar sin reducir la fuente ideal del A1.
+p = Cubo.parametros();
+orden = [40 -40 40 -40 2];
+w = [400 -400 -100 100 0];
+limite = p.R*15 - p.K_t*100;
+verifyEqual(tc, Cubo.actuador(orden, w, p), [23.52 -23.52 limite -limite 2], 'AbsTol', 1e-12);
+verifyEqual(tc, Cubo.actuador(orden, w, Cubo.parametros(false)), [24 -24 24 -24 2]);
+verifyEqual(tc, p.M_grav*sin(Cubo.anguloEstatico(p)), p.K_t*15, 'AbsTol', 1e-12);
+end
+
+function testCorrienteAlFrenar(tc)
+% La corriente en el borde no puede crecer con la rueda girando contra la orden.
+p = Cubo.parametros();
+signos = [-1 1];
+x = [zeros(2,2); -200*signos; p.I_max_A*signos];
+dx = Cubo.derivadas(x, 100*signos, p);
+verifyLessThanOrEqual(tc, max(signos.*dx(4,:)), 1e-10);
+end
+
+function testRMSHastaLaCaida(tc)
+% Si se repite el estado tras apoyar una cara, el RMS no debe contar esa cola.
+X = zeros(4,4);
+X(2:end,1) = Cubo.ANGULO_CAIDA;
+X(2:end,4) = 4;
+verifyEqual(tc, Cubo.corrienteRMS(X), sqrt(8), 'AbsTol', 1e-12);
 end

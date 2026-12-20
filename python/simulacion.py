@@ -5,7 +5,7 @@ from dataclasses import dataclass, replace
 import numpy as np
 from scipy import linalg
 
-from modelo import ANGULO_CAIDA, DEG, RPM, SUBPASOS, TS, derivadas
+from modelo import ANGULO_CAIDA, DEG, RPM, SUBPASOS, TS, I_NOMINAL_MOTOR_A, actuador, derivadas
 
 # Pulso lateral de 0,01 N m s despues del transitorio inicial del A1.
 INICIO_GOLPE_S = 1.5
@@ -57,7 +57,7 @@ def paso_rk4(x, h, f):
 
 
 def simular(p, ctrl, escenario):
-    """Integra simultaneamente las corridas con voltaje retenido entre muestras."""
+    """Integra simultaneamente las corridas con orden retenida entre muestras."""
     x = np.atleast_2d(np.asarray(escenario.x0, float)).copy()
     n, pasos, h = len(x), round(escenario.duracion_s / TS), TS / SUBPASOS
     rng = np.random.default_rng(escenario.semilla)
@@ -69,13 +69,14 @@ def simular(p, ctrl, escenario):
     for k in range(pasos):
         y = x.copy()
         y[:, 0] += escenario.sesgo_rad + escenario.ruido_rad * rng.standard_normal(n)
-        U[k] = np.clip(ctrl.voltaje(y), -p.V_max, p.V_max)
+        orden = ctrl.voltaje(y, p)
+        U[k] = actuador(orden, x[:, 2], p)
 
         # Tras apoyar una cara se conserva la muestra de caida para medir el fracaso.
         caido = np.abs(x[:, 0]) > ANGULO_CAIDA
         for j in range(SUBPASOS):
             inicio = t[k] + j * h
-            siguiente = paso_rk4(x, h, lambda xx, s: derivadas(xx, U[k], p, escenario.torque(inicio + s)))
+            siguiente = paso_rk4(x, h, lambda xx, s: derivadas(xx, orden, p, escenario.torque(inicio + s)))
             x = np.where(caido[:, None], x, siguiente)
         X[k + 1] = x
     if pasos:
@@ -92,6 +93,13 @@ def lazo_abierto(p, A):
         estados.append(paso_rk4(estados[-1], t[1], lambda x, s: derivadas(x, 0, p)))
     lineal = np.array([linalg.expm(A * tk) @ x0 for tk in t])
     return t, np.array(estados), lineal
+
+
+def corriente_rms(x):
+    """Cuenta la primera muestra de caida una sola vez y descarta la cola congelada."""
+    activas = np.ones(x.shape[:2], dtype=bool)
+    activas[1:] = np.logical_and.accumulate(np.abs(x[:-1, :, 0]) < ANGULO_CAIDA, axis=0)
+    return np.sqrt(np.mean(x[..., 3] ** 2, axis=0, where=activas))
 
 
 def metricas(t, x, u):
@@ -115,6 +123,7 @@ def metricas(t, x, u):
         "MSE_ss": (theta[final] ** 2).mean(0),
         "VRMS_V": np.sqrt((u ** 2).mean(0)),
         "w_max_rpm": np.abs(x[..., 2]).max(0) / RPM,
+        "i_rms_A": corriente_rms(x),
         "i_max_A": np.abs(x[..., 3]).max(0),
         "exito": (a.max(0) < ANGULO_CAIDA) & (np.abs(theta[final]).max(0) < UMBRAL_EXITO_RAD),
     }
@@ -145,6 +154,12 @@ def montecarlo(p, controladores, n=200):
         itae[nombre] = m["ITAE"][exito]
         medianas = {f"{k}_mediana": round(float(np.median(v[exito])), 5) if exito.any() else np.nan
                     for k, v in m.items() if k != "exito"}
-        resumen.append({"controlador": nombre, "tasa_exito_pct": round(100 * float(exito.mean()), 1),
-                        **medianas})
+        # El chequeo termico y el pico incluyen tambien las corridas que terminaron en caida.
+        resumen.append({
+            "controlador": nombre,
+            "tasa_exito_pct": round(100 * float(exito.mean()), 1),
+            "pico_global_A": round(float(m["i_max_A"].max()), 8),
+            "corridas_sobre_nominal": int(np.count_nonzero(m["i_rms_A"] > I_NOMINAL_MOTOR_A)),
+            **medianas,
+        })
     return resumen, itae

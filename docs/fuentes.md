@@ -75,7 +75,7 @@ Derivados: $d = l\sqrt2/2 = 0{,}106$ m; $m g d = 0{,}885$ N m; $\bar I = I_s + (
 
 ### Límites del actuador para el Avance 2
 
-El controlador candidato es el [maxon ESCON 50/5, n.º 409510](https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510). Según la [referencia de hardware, sección 2.1, p. 7](https://www.maxongroup.com/medias/sys_master/root/9350561792030/409510-ESCON-50-5-Hardware-Reference-En.pdf#page=7), admite alimentación nominal de 10 a 50 V, entrega 5 A continuos y admite un pico de 15 A durante menos de 20 s. La tensión máxima de salida es $0{,}98 V_{CC}$, equivalente a 23,52 V con una fuente de 24 V.
+El controlador simulado es el [maxon ESCON 50/5, n.º 409510](https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510). Según la [referencia de hardware, sección 2.1, p. 7](https://www.maxongroup.com/medias/sys_master/root/9350561792030/409510-ESCON-50-5-Hardware-Reference-En.pdf#page=7), admite alimentación nominal de 10 a 50 V, entrega 5 A continuos y admite un pico de 15 A durante menos de 20 s. La tensión máxima de salida es $0{,}98 V_{CC}$, equivalente a 23,52 V con una fuente de 24 V.
 
 | Referencia de corriente | Corriente | Ángulo de igualdad de torques |
 |---|---:|---:|
@@ -85,4 +85,4 @@ El controlador candidato es el [maxon ESCON 50/5, n.º 409510](https://www.maxon
 
 Los ángulos se calculan con $\arcsin(K_t I/(m g d))$ para una rueda inicialmente en reposo, sin perturbación. Expresan el balance instantáneo entre gravedad y torque motor. La recuperación dinámica depende también de la velocidad de la rueda y de la tensión disponible. El pico del controlador por sí solo no determina la corriente admisible del motor.
 
-Las simulaciones de referencia conservan la saturación de tensión ideal de 24 V sin limitador de corriente. La fricción del pivote sigue sin caracterizar.
+El Avance 1 conserva la fuente ideal de 24 V sin límite de corriente. El Avance 2 aplica el límite de pico y registra la corriente RMS hasta la caída o el final del ensayo. La comparación con la corriente nominal del motor sirve como indicador de esfuerzo. El modelo omite la dinámica térmica, la protección por tiempo de sobrecarga y la fricción del pivote.
