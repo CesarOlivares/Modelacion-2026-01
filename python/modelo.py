@@ -1,0 +1,94 @@
+"""Modelo de referencia para contrastar la planta de MATLAB y Simulink.
+Estado [theta, theta_dot, w, i] en rad, rad/s, rad/s y A. Entrada en V.
+"""
+
+from dataclasses import dataclass, replace
+
+import numpy as np
+from scipy import linalg
+
+PIVOTE_ROUTH = 1e-12  # Epsilon positivo para evitar division por un pivote nulo.
+G = 9.81
+TS = 2e-3             # periodo de muestreo del controlador [s]
+SUBPASOS = 10         # pasos RK4 por periodo: h = 0,2 ms, bajo la constante electrica L/R = 0,59 ms
+ANGULO_CAIDA = np.pi / 4   # a 45 grados el cubo apoya una cara y el modelo deja de valer
+W_SUAVE = 0.1         # rad/s, ancho de la regularizacion tanh del signo en la friccion de Coulomb
+DEG, RPM = np.pi / 180, 2 * np.pi / 60
+
+
+@dataclass(frozen=True)
+class Parametros:
+    """Parametros fisicos. Cubo: Bobrow et al. 2020, Tab. I y II. Motor: maxon EC 45 flat 251601 (24 V)."""
+    lado: float = 0.15            # m
+    m_cubo: float = 0.70          # kg, estructura sin rueda
+    m_rueda: float = 0.15         # kg
+    I_cubo: float = 3.75e-3       # kg m2, estructura respecto de su centro de masa
+    I_rueda: float = 1.25e-4      # kg m2, rueda respecto de su eje
+    tau_c: float = 2.46e-3        # N m, friccion de Coulomb del rodamiento de la rueda
+    b_w: float = 1.06e-5          # N m s/rad, friccion viscosa
+    c_d: float = 1.70e-8          # N m s2/rad2, arrastre aerodinamico
+    R: float = 0.978              # ohm, fase a fase
+    L: float = 0.573e-3           # H
+    K_t: float = 33.5e-3          # N m/A, igual a K_e en unidades SI
+    V_max: float = 24.0           # V, tension nominal
+
+    @property
+    def d(self):
+        """Distancia de la arista de apoyo al centro de masa [m]."""
+        return self.lado * np.sqrt(2) / 2
+
+    @property
+    def M_grav(self):
+        """Coeficiente del torque gravitacional m g d [N m]."""
+        return (self.m_cubo + self.m_rueda) * G * self.d
+
+    @property
+    def I_barra(self):
+        """Inercia efectiva respecto de la arista, sin la rueda girando [kg m2]."""
+        return self.I_cubo + (self.m_cubo + self.m_rueda) * self.d ** 2
+
+    def sin_friccion_seca(self):
+        """Variante del Avance 1: solo friccion viscosa."""
+        return replace(self, tau_c=0.0, c_d=0.0)
+
+
+def friccion(w, p):
+    """Torque de friccion de la rueda: Coulomb regularizado + viscoso + arrastre (Bobrow, ec. 36)."""
+    return p.tau_c * np.tanh(w / W_SUAVE) + p.b_w * w + p.c_d * w * np.abs(w)
+
+
+def derivadas(x, u, p, tau_d=0.0):
+    """Ecuaciones de Euler-Lagrange del cubo con rueda y motor DC. x tiene forma (..., 4)."""
+    theta, theta_dot, w, i = np.moveaxis(x, -1, 0)
+    tau_m, tau_f = p.K_t * i, friccion(w, p)
+    theta_dd = (p.M_grav * np.sin(theta) - tau_m + tau_f + tau_d) / p.I_barra
+    w_dot = (tau_m - tau_f) / p.I_rueda - theta_dd
+    i_dot = (u - p.R * i - p.K_t * w) / p.L
+    return np.stack([theta_dot, theta_dd, w_dot, i_dot], axis=-1)
+
+
+def linealizar(p, eps=1e-6):
+    """Jacobianos A, B en el equilibrio vertical x = 0, u = 0, por diferencias centrales."""
+    columnas = lambda f, n: np.column_stack([(f(e * eps) - f(-e * eps)) / (2 * eps) for e in np.eye(n)])
+    A = columnas(lambda dx: derivadas(dx, 0.0, p), 4)
+    B = columnas(lambda du: derivadas(np.zeros(4), du[0], p), 1)
+    return A, B
+
+
+def discretizar(A, B, Ts=TS):
+    """Equivalente discreto con retenedor de orden cero (exponencial de la matriz aumentada)."""
+    n, m = B.shape
+    E = linalg.expm(np.block([[A, B], [np.zeros((m, n + m))]]) * Ts)
+    return E[:n, :n], E[:n, n:]
+
+
+def routh(coef):
+    """Primera columna de la tabla de Routh-Hurwitz del polinomio de coeficientes descendentes."""
+    coef = np.asarray(coef, float) / coef[0]
+    n = len(coef)
+    tabla = np.zeros((n, (n + 1) // 2))
+    tabla[0, :len(coef[::2])], tabla[1, :len(coef[1::2])] = coef[::2], coef[1::2]
+    for f in range(2, n):
+        piv = tabla[f - 1, 0] if tabla[f - 1, 0] != 0 else PIVOTE_ROUTH
+        tabla[f, :-1] = (piv * tabla[f - 2, 1:] - tabla[f - 2, 0] * tabla[f - 1, 1:]) / piv
+    return tabla[:, 0]

@@ -79,7 +79,7 @@ Simón García-Huidobro Vergara & 21.454.808-9 & simon.garcia-huidobro@usach.cl 
 
 % =========================================================
 % CUERPO
-% Cifras: python/cubo.py y matlab/Cubo.m (resultados/*.csv). Figuras fig_a1_*, fig_validacion y fig_simulink_* generadas por script.
+% Cifras: python/entrega.py y matlab/CuboSimulink.m (resultados/*.csv). Figuras fig_a1_*, fig_validacion y fig_simulink_* generadas por script.
 % =========================================================
 \section{Introducción}
 
@@ -410,7 +410,7 @@ No hay cambios de signo, de modo que no hay polos en el semiplano derecho, pero 
 
 \subsection{Implementación en Simulink}
 
-El modelo no lineal completo se construyó en Simulink por script (\texttt{matlab/Cubo.m}) para que sea reproducible y se mantenga igual al código. La Figura~\ref{fig:simulink} muestra el nivel superior: la planta, el sensor con sesgo, ruido y retenedor de orden cero, los controladores PID y LQR (este último preparado para el Avance~2), un selector, la saturación de $\pm 24$~V y un golpe de torque sobre el cubo. La planta (Figura~\ref{fig:simulink_planta}) separa el motor, la fricción y la mecánica en subsistemas que siguen las ecuaciones~\eqref{eq:cubo} a~\eqref{eq:friccion}, y detiene la simulación si $|\theta|$ supera $45^\circ$. Se integra con Runge-Kutta de cuarto orden de paso fijo de 0,2~ms, un tercio de la constante eléctrica $L/R$.
+El modelo no lineal completo se construyó en Simulink por script (\texttt{matlab/CuboSimulink.m}) para que sea reproducible y se mantenga igual al código. La Figura~\ref{fig:simulink} muestra el nivel superior: la planta, el sensor con sesgo, ruido y retenedor de orden cero, los controladores PID y LQR (este último preparado para el Avance~2), un selector, la saturación de $\pm 24$~V y un golpe de torque sobre el cubo. La planta (Figura~\ref{fig:simulink_planta}) separa el motor, la fricción y la mecánica en subsistemas que siguen las ecuaciones~\eqref{eq:cubo} a~\eqref{eq:friccion}, y detiene la simulación si $|\theta|$ supera $45^\circ$. Se integra con Runge-Kutta de cuarto orden de paso fijo de 0,2~ms, un tercio de la constante eléctrica $L/R$.
 
 \begin{figure}[!htbp]
 \centering
@@ -492,5 +492,28 @@ Ese resultado define el trabajo siguiente. El Avance~2 incorporará la fricción
 
 \clearpage
 \input{referencias}
+
+\clearpage
+\appendix
+\section*{Anexo A. Trazabilidad de las correcciones}
+\subsection*{Margen inferior de ganancia del PID}
+
+\textbf{Observación.} La tabla de márgenes del Avance 1 indicaba $+2{,}69$~dB.
+Ese valor contradecía el análisis de Nyquist, que identifica una pérdida de estabilidad
+al reducir la ganancia.
+
+\textbf{Corrección.} Para evaluar el lazo en frecuencia cero se canceló el factor
+común entre el cero de la planta y el integrador del PID en la función de transferencia.
+El modelo de estados conserva el modo libre de la rueda. La condición
+$1+kL(0)=0$ da el factor crítico $k=0{,}30776$ y, por tanto,
+\[
+  20\log_{10}(k)=-10{,}24~\mathrm{dB}.
+\]
+
+\textbf{Verificación.} La prueba \texttt{testMargenInferiorPID} evalúa los polos con
+ganancias un 1\,\% por debajo y por encima del límite. Al excluir el modo libre,
+el polo dominante pasa del semiplano derecho al izquierdo. La fila
+\texttt{margen\_ganancia\_dB} de \texttt{resultados/margenes\_matlab.csv}
+recoge el valor corregido, coherente con el informe.
 
 \end{document}

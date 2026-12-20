@@ -1,0 +1,150 @@
+"""Simulacion de referencia para contrastar MATLAB y Simulink con el mismo paso RK4."""
+
+from dataclasses import dataclass, replace
+
+import numpy as np
+from scipy import linalg
+
+from modelo import ANGULO_CAIDA, DEG, RPM, SUBPASOS, TS, derivadas
+
+# Pulso lateral de 0,01 N m s despues del transitorio inicial del A1.
+INICIO_GOLPE_S = 1.5
+DURACION_GOLPE_S = 0.02
+TORQUE_GOLPE_NM = 0.5
+RUIDO_RAD = 0.05 * DEG  # Desviacion supuesta para comparar controladores con la misma IMU.
+
+# El establecimiento exige mayor precision que el criterio de recuperacion.
+BANDA_ESTABLECIMIENTO_RAD = 0.5 * DEG
+UMBRAL_EXITO_RAD = 1.0 * DEG
+VENTANA_FINAL_S = 1.0  # Exige permanencia en la banda para descartar cruces fugaces.
+PISO_SOBREPASO_RAD = 1e-9  # Evita dividir por cero en ensayos que parten de la vertical.
+DURACION_MONTECARLO_S = 5.0  # Incluye el transitorio y permite observar caidas tardias por sesgo.
+
+# Hipotesis del ensayo de sensibilidad original, sin mediciones de un prototipo.
+DISPERSION_RELATIVA = {
+    "m_cubo": 0.10, "I_cubo": 0.10, "I_rueda": 0.10,
+    "K_t": 0.05, "R": 0.10, "tau_c": 0.50,
+}
+INCLINACION_MAX_GRADOS = 8.0
+SIGMA_SESGO_GRADOS = 0.5
+
+
+@dataclass(frozen=True)
+class Escenario:
+    """Agrupa las condiciones compartidas por los controladores de un ensayo."""
+
+    x0: tuple | list | np.ndarray
+    duracion_s: float
+    golpe: bool = False
+    sesgo_rad: float | np.ndarray = 0.0
+    ruido_rad: float = 0.0
+    semilla: int = 0
+
+    def torque(self, t):
+        """El intervalo semiabierto evita contar dos veces el extremo del golpe."""
+        if self.golpe and INICIO_GOLPE_S <= t < INICIO_GOLPE_S + DURACION_GOLPE_S:
+            return TORQUE_GOLPE_NM
+        return 0.0
+
+
+def paso_rk4(x, h, f):
+    """Usa el mismo esquema que ode4 de Simulink para comparar trayectorias."""
+    k1 = f(x, 0)
+    k2 = f(x + h / 2 * k1, h / 2)
+    k3 = f(x + h / 2 * k2, h / 2)
+    k4 = f(x + h * k3, h)
+    return x + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+
+
+def simular(p, ctrl, escenario):
+    """Integra simultaneamente las corridas con voltaje retenido entre muestras."""
+    x = np.atleast_2d(np.asarray(escenario.x0, float)).copy()
+    n, pasos, h = len(x), round(escenario.duracion_s / TS), TS / SUBPASOS
+    rng = np.random.default_rng(escenario.semilla)
+    t = np.arange(pasos + 1) * TS
+    X = np.empty((pasos + 1, n, 4))
+    U = np.zeros((pasos + 1, n))
+    X[0] = x
+    ctrl.reiniciar(n)
+    for k in range(pasos):
+        y = x.copy()
+        y[:, 0] += escenario.sesgo_rad + escenario.ruido_rad * rng.standard_normal(n)
+        U[k] = np.clip(ctrl.voltaje(y), -p.V_max, p.V_max)
+
+        # Tras apoyar una cara se conserva la muestra de caida para medir el fracaso.
+        caido = np.abs(x[:, 0]) > ANGULO_CAIDA
+        for j in range(SUBPASOS):
+            inicio = t[k] + j * h
+            siguiente = paso_rk4(x, h, lambda xx, s: derivadas(xx, U[k], p, escenario.torque(inicio + s)))
+            x = np.where(caido[:, None], x, siguiente)
+        X[k + 1] = x
+    if pasos:
+        U[-1] = U[-2]
+    return t, X, U
+
+
+def lazo_abierto(p, A):
+    """Compara la caida libre con la aproximacion lineal desde un grado."""
+    t = np.arange(0, 0.6, 1e-3)
+    x0 = np.array([DEG, 0, 0, 0])
+    estados = [x0]
+    for _ in t[1:]:
+        estados.append(paso_rk4(estados[-1], t[1], lambda x, s: derivadas(x, 0, p)))
+    lineal = np.array([linalg.expm(A * tk) @ x0 for tk in t])
+    return t, np.array(estados), lineal
+
+
+def metricas(t, x, u):
+    """Metricas de regulacion de theta hacia 0 para cada corrida: tiempos, sobrepaso, integrales y esfuerzo."""
+    theta, dt = x[..., 0], t[1] - t[0]
+    a = np.abs(theta)
+    fuera = a > BANDA_ESTABLECIMIENTO_RAD
+    # Convencion del A1: ultima muestra fuera de banda, cero si nunca salio.
+    ultima_fuera = len(t) - 1 - np.argmax(fuera[::-1], axis=0)
+    ts = np.where(fuera.any(axis=0), t[ultima_fuera], 0.0)
+    th0 = theta[0]
+    cruza = lambda frac: np.argmax(a <= frac * np.abs(th0), 0) * dt
+    final = t >= t[-1] - VENTANA_FINAL_S
+    return {
+        "tr_s": cruza(0.1) - cruza(0.9),
+        "ts_s": ts,
+        "Mp_pct": 100 * np.maximum(0, -np.sign(th0) * theta).max(0) / np.maximum(np.abs(th0), PISO_SOBREPASO_RAD),
+        "IAE": a.sum(0) * dt,
+        "ISE": (theta ** 2).sum(0) * dt,
+        "ITAE": (t[:, None] * a).sum(0) * dt,
+        "MSE_ss": (theta[final] ** 2).mean(0),
+        "VRMS_V": np.sqrt((u ** 2).mean(0)),
+        "w_max_rpm": np.abs(x[..., 2]).max(0) / RPM,
+        "i_max_A": np.abs(x[..., 3]).max(0),
+        "exito": (a.max(0) < ANGULO_CAIDA) & (np.abs(theta[final]).max(0) < UMBRAL_EXITO_RAD),
+    }
+
+
+def muestra_montecarlo(p, n):
+    """Conserva el orden de sorteos del A1 para comparar con los CSV originales."""
+    rng = np.random.default_rng(1)
+    parametros = {
+        nombre: getattr(p, nombre) * (1 + margen * rng.uniform(-1, 1, n))
+        for nombre, margen in DISPERSION_RELATIVA.items()
+    }
+    x0 = np.zeros((n, 4))
+    x0[:, 0] = rng.uniform(-INCLINACION_MAX_GRADOS, INCLINACION_MAX_GRADOS, n) * DEG
+    sesgo = rng.normal(0, SIGMA_SESGO_GRADOS, n) * DEG
+    return replace(p, **parametros), Escenario(
+        x0, DURACION_MONTECARLO_S, sesgo_rad=sesgo, ruido_rad=RUIDO_RAD, semilla=2
+    )
+
+
+def montecarlo(p, controladores, n=200):
+    """Compara la tasa de exito global y las medianas de las corridas recuperadas."""
+    plantas, escenario = muestra_montecarlo(p, n)
+    resumen, itae = [], {}
+    for nombre, ctrl in controladores.items():
+        m = metricas(*simular(plantas, ctrl, escenario))
+        exito = m["exito"]
+        itae[nombre] = m["ITAE"][exito]
+        medianas = {f"{k}_mediana": round(float(np.median(v[exito])), 5) if exito.any() else np.nan
+                    for k, v in m.items() if k != "exito"}
+        resumen.append({"controlador": nombre, "tasa_exito_pct": round(100 * float(exito.mean()), 1),
+                        **medianas})
+    return resumen, itae
