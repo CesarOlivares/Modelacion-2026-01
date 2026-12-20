@@ -1,0 +1,3 @@
+ensayo,N,Ts_s,offset_V,multiseno_V,binaria_V,f_min_Hz,f_max_Hz,nyquist_Hz,SNR_dB,N_ajuste,N_validacion,pico_A,cruces
+offset,30000,0.002,4.13609881791045,2.8,1.1,0.31,91.73,250,44.7575416596002,21000,9000,2.8795764076207,0
+cruces,30000,0.002,0,0.7,0.12,0.31,91.73,250,30.1346057908068,21000,9000,0.555330493365144,787

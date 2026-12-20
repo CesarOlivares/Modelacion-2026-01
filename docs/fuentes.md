@@ -86,3 +86,17 @@ El controlador simulado es el [maxon ESCON 50/5, n.º 409510](https://www.maxong
 Los ángulos se calculan con $\arcsin(K_t I/(m g d))$ para una rueda inicialmente en reposo, sin perturbación. Expresan el balance instantáneo entre gravedad y torque motor. La recuperación dinámica depende también de la velocidad de la rueda y de la tensión disponible. El pico del controlador por sí solo no determina la corriente admisible del motor.
 
 El Avance 1 conserva la fuente ideal de 24 V sin límite de corriente. El Avance 2 aplica el límite de pico y registra la corriente RMS hasta la caída o el final del ensayo. La comparación con la corriente nominal del motor sirve como indicador de esfuerzo. El modelo omite la dinámica térmica, la protección por tiempo de sobrecarga y la fricción del pivote.
+
+
+## Sensores y adquisición del Avance 2
+
+| Medición | Modelo a 500 Hz | Parámetro y procedencia |
+|---|---|---|
+| Inclinación estimada | Sesgo fijo más ruido gaussiano de 0,05° RMS | E3 impone +1°. La desviación es un supuesto de la estimación fusionada. Como escala, el [LSM6DSOX, tabla de características mecánicas](https://www.st.com/resource/en/datasheet/dm00557899.pdf#page=10) indica 70 µg/√Hz a ±2 g. En 100 Hz, cerca de la vertical, son unos 0,04° equivalentes. |
+| Velocidad angular del cubo | Sesgo residual de +0,05°/s y ruido gaussiano de 0,038°/s RMS | La misma ficha indica ±1°/s de nivel de cero típico y 3,8 mdps/√Hz. Se supone un 5 % residual después de calibrar y un ancho de banda equivalente de 100 Hz. |
+| Velocidad relativa | Ruido gaussiano de 0,05 rad/s RMS antes del redondeo a 0,3835 rad/s | [Encoder maxon MILE, 2048 impulsos/vuelta](https://www.maxongroup.com/medias/sys_master/root/8883954745374/EN-21-460-461.pdf#page=1), cuatro flancos por ciclo y conteo durante 2 ms. El ruido representa fluctuaciones del conteo y es supuesto. |
+| Corriente | Ruido gaussiano de 0,01 A RMS y redondeo a 7,32 mA | Se supone una lectura bipolar de ±15 A con resolución de 12 bits y ruido del orden de un paso. No se atribuyen estos valores al fabricante. |
+
+Las densidades de ruido se convierten a desviación estándar multiplicando por la raíz del ancho de banda equivalente. Las muestras son independientes entre canales e instantes. El modelo aproxima el conteo con una cuantización de la velocidad instantánea y el ADC con una resolución uniforme sin recorte adicional. El encoder es una referencia de resolución. El montaje mecánico y la calibración quedan pendientes de verificación experimental.
+
+Python genera las perturbaciones de E1, E2, E3 y E8 con semilla 42. MATLAB y Simulink leen el mismo registro y cuantizan las señales locales. El Monte Carlo usa semillas separadas para los parámetros y las mediciones. En E8 se evalúan 2 y 4 ms de latencia efectiva de cálculo y actualización del puente. La resolución de PWM y la zona muerta quedan fuera del modelo por falta de medidas.

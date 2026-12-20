@@ -1,17 +1,37 @@
 """Simulacion de referencia para contrastar MATLAB y Simulink con el mismo paso RK4."""
 
+from collections import deque
 from dataclasses import dataclass, replace
 
 import numpy as np
 from scipy import linalg
 
-from modelo import ANGULO_CAIDA, DEG, RPM, SUBPASOS, TS, I_NOMINAL_MOTOR_A, actuador, derivadas
+from modelo import ANGULO_CAIDA, DEG, RPM, SUBPASOS, TS, I_PICO_A, I_NOMINAL_MOTOR_A, actuador, derivadas
 
 # Pulso lateral de 0,01 N m s despues del transitorio inicial del A1.
 INICIO_GOLPE_S = 1.5
 DURACION_GOLPE_S = 0.02
 TORQUE_GOLPE_NM = 0.5
 RUIDO_RAD = 0.05 * DEG  # Desviacion supuesta para comparar controladores con la misma IMU.
+
+# Hipotesis y hojas de datos en docs/fuentes.md.
+SESGO_GIRO = 0.05 * DEG  # Residuo tras calibrar el cero.
+SIGMAS = np.array([RUIDO_RAD, 0.0038 * DEG * np.sqrt(100), 0.05, 0.01])
+PASOS_SENSOR = np.array([2 * np.pi / (4 * 2048 * TS), 2 * I_PICO_A / 4096])
+
+
+def errores_sensores(rng, n):
+    """El giroscopio conserva un sesgo aun cuando el angulo sea insesgado."""
+    return rng.normal(size=(n, 4)) * SIGMAS + [0, SESGO_GIRO, 0, 0]
+
+
+def medir(x, errores):
+    """Redondea encoder y ADC al mas proximo, con empates alejandose de cero como en MATLAB."""
+    y = x + errores
+    unidades = y[:, 2:] / PASOS_SENSOR
+    y[:, 2:] = np.sign(unidades) * np.floor(np.abs(unidades) + 0.5) * PASOS_SENSOR
+    return y
+
 
 # El establecimiento exige mayor precision que el criterio de recuperacion.
 BANDA_ESTABLECIMIENTO_RAD = 0.5 * DEG
@@ -37,7 +57,9 @@ class Escenario:
     duracion_s: float
     golpe: bool = False
     sesgo_rad: float | np.ndarray = 0.0
-    ruido_rad: float = 0.0
+    sensores: bool = False
+    errores: np.ndarray | None = None
+    retardo: int = 0
     semilla: int = 0
 
     def torque(self, t):
@@ -65,11 +87,16 @@ def simular(p, ctrl, escenario):
     X = np.empty((pasos + 1, n, 4))
     U = np.zeros((pasos + 1, n))
     X[0] = x
+    cola = deque(np.zeros(n) for _ in range(escenario.retardo))
     ctrl.reiniciar(n)
     for k in range(pasos):
         y = x.copy()
-        y[:, 0] += escenario.sesgo_rad + escenario.ruido_rad * rng.standard_normal(n)
-        orden = ctrl.voltaje(y, p)
+        y[:, 0] += escenario.sesgo_rad
+        if escenario.sensores:
+            ruido = escenario.errores[k] if escenario.errores is not None else errores_sensores(rng, n)
+            y = medir(y, ruido)
+        cola.append(ctrl.voltaje(y, p))
+        orden = cola.popleft()
         U[k] = actuador(orden, x[:, 2], p)
 
         # Tras apoyar una cara se conserva la muestra de caida para medir el fracaso.
@@ -103,7 +130,7 @@ def corriente_rms(x):
 
 
 def metricas(t, x, u):
-    """Metricas de regulacion de theta hacia 0 para cada corrida: tiempos, sobrepaso, integrales y esfuerzo."""
+    """Metricas de regulacion de theta por corrida, tiempos, sobrepaso, integrales y esfuerzo."""
     theta, dt = x[..., 0], t[1] - t[0]
     a = np.abs(theta)
     fuera = a > BANDA_ESTABLECIMIENTO_RAD
@@ -113,10 +140,11 @@ def metricas(t, x, u):
     th0 = theta[0]
     cruza = lambda frac: np.argmax(a <= frac * np.abs(th0), 0) * dt
     final = t >= t[-1] - VENTANA_FINAL_S
+    amplitud = np.maximum(np.abs(th0), PISO_SOBREPASO_RAD)
     return {
         "tr_s": cruza(0.1) - cruza(0.9),
         "ts_s": ts,
-        "Mp_pct": 100 * np.maximum(0, -np.sign(th0) * theta).max(0) / np.maximum(np.abs(th0), PISO_SOBREPASO_RAD),
+        "Mp_pct": 100 * np.maximum(0, -np.sign(th0) * theta).max(0) / amplitud,
         "IAE": a.sum(0) * dt,
         "ISE": (theta ** 2).sum(0) * dt,
         "ITAE": (t[:, None] * a).sum(0) * dt,
@@ -125,7 +153,7 @@ def metricas(t, x, u):
         "w_max_rpm": np.abs(x[..., 2]).max(0) / RPM,
         "i_rms_A": corriente_rms(x),
         "i_max_A": np.abs(x[..., 3]).max(0),
-        "exito": (a.max(0) < ANGULO_CAIDA) & (np.abs(theta[final]).max(0) < UMBRAL_EXITO_RAD),
+        "exito": (a.max(0) < ANGULO_CAIDA) & (a[final].max(0) < UMBRAL_EXITO_RAD),
     }
 
 
@@ -140,7 +168,7 @@ def muestra_montecarlo(p, n):
     x0[:, 0] = rng.uniform(-INCLINACION_MAX_GRADOS, INCLINACION_MAX_GRADOS, n) * DEG
     sesgo = rng.normal(0, SIGMA_SESGO_GRADOS, n) * DEG
     return replace(p, **parametros), Escenario(
-        x0, DURACION_MONTECARLO_S, sesgo_rad=sesgo, ruido_rad=RUIDO_RAD, semilla=2
+        x0, DURACION_MONTECARLO_S, sesgo_rad=sesgo, sensores=True, semilla=2
     )
 
 

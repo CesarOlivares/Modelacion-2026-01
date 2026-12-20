@@ -13,6 +13,7 @@
 # MATLAB / Simulink
 *.asv
 *.autosave
+*.bak
 slprj/
 *.slxc
 # Python

@@ -4,31 +4,36 @@ El proyecto estudia cómo estabilizar un cubo sobre una arista con una rueda de 
 
 ## Reproducción desde la raíz del repositorio
 
-Se usaron Python 3.12 y MATLAB R2025a con Simulink, Control System Toolbox y Simulink Control Design. Instala las dependencias de Python una vez con `python -m pip install -r python/requirements.txt`.
+Se usaron Python 3.12 y MATLAB R2025a con Simulink, Control System Toolbox, Simulink Control Design, System Identification Toolbox y Optimization Toolbox. Instala las dependencias de Python una vez con `python -m pip install -r python/requirements.txt`.
 
 ```powershell
 python -m pytest python -q
 python python/entrega.py
-matlab -batch "cd matlab; assertSuccess(runtests('test_cubo')); CuboSimulink.validar();"
+matlab -batch "cd matlab; CuboSimulink.validar(); Diseno.generar(); DisenoPID.generar(); Linealizacion.generar(); Identificacion.ejecutar(); assertSuccess(runtests({'test_cubo','test_linealizacion','test_identificacion','test_diseno'}));"
 ```
 
-Python genera las figuras y los CSV de referencia. MATLAB necesita `resultados/lineal_python.csv` y `resultados/validacion_python.csv`. Este último se regenera localmente y queda fuera de Git. La validación reconstruye `simulink/cubo.slx`, compara las trayectorias y guarda los errores en `resultados/validacion.csv`. Para abrir el diagrama directamente, incluye `matlab/` en la ruta de MATLAB.
+Python genera las figuras y los CSV de referencia. Las figuras nuevas se guardan en `resultados/`. MATLAB necesita `resultados/errores_sensores.csv`, `resultados/lineal_python.csv` y `resultados/validacion_python.csv`. Este último se regenera localmente y queda fuera de Git. La validación reconstruye `simulink/cubo.slx`, compara las trayectorias y guarda los errores en `resultados/validacion.csv`. Para abrir el diagrama directamente, incluye `matlab/` en la ruta de MATLAB.
 
 ## Modelo y ensayos
 
-El estado contiene la inclinación respecto de la vertical, la velocidad angular del cubo, la velocidad relativa de la rueda y la corriente. El Avance 1 usa fricción viscosa y una fuente ideal limitada a ±24 V. El Avance 2 añade fricción de Coulomb, arrastre y el ESCON 50/5 con salida de ±23,52 V y límite de pico de ±15 A. Ambos ensayos usan la misma sintonía de referencia para distinguir el efecto de la planta.
+El estado contiene la inclinación respecto de la vertical, la velocidad angular del cubo, la velocidad relativa de la rueda y la corriente. El Avance 1 usa fricción viscosa y una fuente ideal limitada a ±24 V. El Avance 2 añade fricción de Coulomb, arrastre y el ESCON 50/5 con salida de ±23,52 V y límite de pico de ±15 A. El PID por asignación de polos se conserva como referencia. El selector de Simulink ofrece PID (1), LQR (2), PID con lazo de rueda (3) y LQI (4).
 
 - [Parámetros y fuentes](docs/fuentes.md) y [ecuaciones del modelo](docs/modelo.md#modelo).
-- [Planta y linealización](python/modelo.py), [PID y LQR](python/control.py), [escenarios, métricas y Monte Carlo](python/simulacion.py), [figuras](python/figuras.py) y [ejecución](python/entrega.py).
+- [Planta y linealización](python/modelo.py), [Controladores](python/control.py), [escenarios, métricas y Monte Carlo](python/simulacion.py), [figuras](python/figuras.py) y [ejecución](python/entrega.py).
 - [Modelo y control en MATLAB](matlab/Cubo.m) y [generación y validación de Simulink](matlab/CuboSimulink.m).
 
-Las métricas del ensayo con golpe usan el tramo anterior al impacto. La columna `ts_s` registra la última muestra fuera de ±0,5°. Para que una corrida tenga éxito, la inclinación debe permanecer por debajo de 45° en valor absoluto durante todo el ensayo y por debajo de 1° durante el último segundo.
+En el Avance 1, las métricas del ensayo con golpe usan el tramo anterior al impacto. En el Avance 2, E1 mide la recuperación sin golpe y E2 incluye los tres segundos completos con el impacto. La columna `ts_s` registra la última muestra fuera de ±0,5°. Para que una corrida tenga éxito, la inclinación debe permanecer por debajo de 45° en valor absoluto durante todo el ensayo y por debajo de 1° durante el último segundo.
 
 - [Actuador](resultados/actuador_a2.csv). El ángulo de igualdad de torques se calcula en reposo. La recuperación dinámica también depende del giro de la rueda.
 - [Métricas del Avance 2](resultados/metricas_a2.csv). La corriente RMS incluye las muestras hasta la primera caída. Se compara con los 2,36 A continuos del motor como referencia térmica.
 - [Monte Carlo](resultados/montecarlo_a2.csv). Cada ensayo dura 5 s. Las medianas se calculan sobre las corridas exitosas. El pico global de corriente y el conteo de corridas con RMS superior a la nominal incluyen todas las corridas.
 
-Python genera el ruido angular y el muestreo de parámetros. La comparación entre los tres simuladores usa trayectorias sin ruido aleatorio.
+Python genera el muestreo de parámetros y las perturbaciones de los sensores. Los tres simuladores comparten el registro de perturbaciones del Avance 2 y aplican por separado la cuantización y el retardo. La [validación cruzada](matlab/Validacion.m) compara las cuatro componentes del estado y la tensión. La última orden retenida se compara hasta el último intervalo completo.
+
+- [Linealización y rango de validez](docs/linealizacion.md) con seis velocidades de equilibrio.
+- [Identificación del banco motor y rueda](docs/identificacion.md) con y sin inversión de giro.
+- [Diseño, optimización y márgenes](docs/control.md) de los cuatro controladores.
+- [Sensibilidad a Coulomb](resultados/sensibilidad_coulomb.csv) y [velocidad de vacío](resultados/velocidad_vacio.csv).
 
 En [margenes_matlab.csv](resultados/margenes_matlab.csv), `margen_ganancia_dB` expresa el límite **inferior** de ganancia del PID del Avance 1. La transferencia de lazo cancela el cero de la planta con el integrador del PID para evaluar el cruce en frecuencia cero. El análisis de polos del sistema completo conserva el modo libre de la rueda.
 

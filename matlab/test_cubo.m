@@ -34,7 +34,7 @@ end
 % Sintonia y estabilidad en lazo cerrado.
 function testAsignacionDePolos(tc)
 % El polinomio objetivo detecta ganancias intercambiadas en el modelo reducido.
-p = Cubo.parametros(false); c = Cubo.pidPolos(p);
+p = Cubo.parametros(); c = Cubo.pidPolos(p);
 r = sort(roots([p.I_barra, c.Kd, c.Kp - p.M_grav, c.Ki]));
 polos = Cubo.POLOS_PID;
 par = roots([1 2*polos(2)*polos(1) polos(1)^2]);
@@ -68,10 +68,10 @@ end
 
 function testLQRIgualPythonYEstable(tc)
 % Comparar con Python detecta pesos distintos y el radio espectral revela realimentacion inestable.
-[c, Ad, Bd] = Cubo.lqrDiscreto(Cubo.parametros(false));
+[c, Ad, Bd] = Cubo.lqrDiscreto(Cubo.parametros());
 res = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'resultados');
 lin = readtable(fullfile(res, 'lineal_python.csv'), 'TextType', 'string');
-verifyEqual(tc, c.K, lin.valor(ismember(lin.magnitud, "K" + (1:4)))', 'RelTol', 1e-6);
+verifyEqual(tc, c.K, lin.valor(ismember(lin.magnitud, "K" + (1:4)))', 'AbsTol', 1e-9);
 verifyLessThan(tc, max(abs(eig(Ad - Bd*c.K))), 1);
 end
 
@@ -98,8 +98,8 @@ function testSimulinkIgualMatlab(tc)
 % La respuesta al golpe detecta un desfase entre los retenedores de Simulink y MATLAB.
 mdl = modeloTemporal(tc);
 cs = struct('t_final', 3); P = Cubo.paramSimulink(true, 2);
-[~, Xm, Um] = CuboSimulink.simularCaso(cs, P, 'matlab', mdl);
-[~, Xs, Us] = CuboSimulink.simularCaso(cs, P, 'simulink', mdl);
+[~, Xm, Um] = Validacion.simularCaso(cs, P, 'matlab', mdl);
+[~, Xs, Us] = Validacion.simularCaso(cs, P, 'simulink', mdl);
 verifyLessThan(tc, max(abs(Xs - Xm), [], 'all'), 1e-6);
 verifyLessThan(tc, max(abs(Us(1:end-1) - Um(1:end-1))), 1e-6);
 verifyLessThanOrEqual(tc, max(abs(Xs(:,4))), P.I_max_A + 1e-10);
@@ -124,7 +124,7 @@ copyfile(fullfile(res, 'lineal_python.csv'), carpeta);
 columnas = {'caso','t','theta','theta_dot','w','i','u'};
 fila = table("a1_pid", 0, 0, 0, 0, 0, 0, 'VariableNames', columnas);
 writetable(fila, fullfile(carpeta, 'validacion_python.csv'));
-verifyError(tc, @() CuboSimulink.leerReferencias(carpeta), 'Cubo:Muestreo');
+verifyError(tc, @() Validacion.leerReferencias(carpeta), 'Cubo:Muestreo');
 end
 
 % Limites del ESCON y corriente nominal del motor.
@@ -133,10 +133,10 @@ function testDriverEnAmbosSentidos(tc)
 p = Cubo.parametros();
 orden = [40 -40 40 -40 2];
 w = [400 -400 -100 100 0];
-limite = p.R*15 - p.K_t*100;
-verifyEqual(tc, Cubo.actuador(orden, w, p), [23.52 -23.52 limite -limite 2], 'AbsTol', 1e-12);
+limite = p.R*p.I_max_A - p.K_t*100;
+verifyEqual(tc, Cubo.actuador(orden, w, p), [p.V_max -p.V_max limite -limite 2], 'AbsTol', 1e-12);
 verifyEqual(tc, Cubo.actuador(orden, w, Cubo.parametros(false)), [24 -24 24 -24 2]);
-verifyEqual(tc, p.M_grav*sin(Cubo.anguloEstatico(p)), p.K_t*15, 'AbsTol', 1e-12);
+verifyEqual(tc, p.M_grav*sin(Cubo.anguloEstatico(p)), p.K_t*p.I_max_A, 'AbsTol', 1e-12);
 end
 
 function testCorrienteAlFrenar(tc)
@@ -154,4 +154,52 @@ X = zeros(4,4);
 X(2:end,1) = Cubo.ANGULO_CAIDA;
 X(2:end,4) = 4;
 verifyEqual(tc, Cubo.corrienteRMS(X), sqrt(8), 'AbsTol', 1e-12);
+end
+
+function testVelocidadEnVacio(tc)
+% La velocidad a tension nominal verifica la fem y las unidades del catalogo.
+p = Cubo.parametros();
+for tension = [p.V_max Cubo.ALIMENTACION_V]
+    p.V_max = tension;
+    w = Cubo.velocidadVacio(p);
+    verifyLessThan(tc, abs(w/Cubo.RPM/6700 - 1), 0.03);
+    verifyLessThan(tc, w, p.V_max/p.K_t);
+end
+end
+
+function testCoulombEnReposo(tc)
+% La pendiente alrededor del cero detecta una regularizacion con unidades equivocadas.
+p = Cubo.parametros();
+h = 1e-7;
+pendiente = (Cubo.friccion(h,p) - Cubo.friccion(-h,p))/(2*h);
+verifyEqual(tc, pendiente, p.b_w + p.tau_c/p.w_suave, 'RelTol', 1e-8);
+end
+
+function testSesgoYCuantizacion(tc)
+% El giro sesgado no debe confundirse con el angulo ni con la velocidad del encoder.
+sesgo = 0.05*Cubo.DEG;
+y = Sensores.medir(zeros(4,1), [0;sesgo;0.6*Sensores.PASO_W;-0.6*Sensores.PASO_I]);
+verifyEqual(tc, y, [0;sesgo;Sensores.PASO_W;-Sensores.PASO_I]);
+end
+
+function testRetardoDeUnPeriodo(tc)
+% El puente queda sin orden en la primera muestra y el LQI debe recuperar la vertical.
+p = Cubo.parametros();
+e = Cubo.escenario([Cubo.INCLINACION_RAD;0;0;0], Cubo.DURACION_S, retardo=1);
+[~, X, U] = Cubo.simular(p,Cubo.lqiDiscreto(p),e);
+verifyEqual(tc, U(1),0);
+verifyGreaterThan(tc, U(2),0);
+verifyLessThan(tc, max(abs(X(end-round(1/Cubo.TS):end,1))), Cubo.DEG);
+end
+
+function testLQIDisenoYSesgo(tc)
+% La prueba de sesgo distingue la integral de giro de una integral de inclinacion.
+p = Cubo.parametros();
+[c, A, B] = Cubo.lqiDiscreto(p);
+verifyLessThan(tc, max(abs(eig(A-B*c.K))),1);
+e = Cubo.escenario(zeros(4,1), 20, sesgo=Cubo.DEG);
+[~, X, U] = Cubo.simular(p,c,e);
+verifyLessThan(tc, abs(X(end,3))/Cubo.RPM,100);
+verifyLessThan(tc, abs(U(end)),1);
+verifyLessThan(tc, max(abs(X(:,1))),Cubo.ANGULO_CAIDA);
 end

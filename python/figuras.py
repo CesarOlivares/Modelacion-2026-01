@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 
 from modelo import DEG, RPM
 
-FIGURAS = Path(__file__).resolve().parents[1] / "informe" / "figuras"
+FIGURAS = Path(__file__).resolve().parents[1] / "resultados" / "figuras"
 
 
 def figura(nombre, fig):

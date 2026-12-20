@@ -16,7 +16,13 @@ classdef Cubo
         RPM = 2*pi/60
         PIVOTE_ROUTH = 1e-12   % epsilon positivo para sustituir el pivote cero
         POLOS_PID = [20 0.7 5] % frecuencia natural, amortiguamiento y rapidez del polo real del A1
-        MAXIMOS_ESTADO = [pi/180 0.5 300 10] % escalas de Bryson de theta, theta_dot, w e i
+        INCLINACION_RAD = 5*pi/180   % Condicion inicial comun a E1 y E2.
+        DURACION_S = 3               % Incluye recuperacion tras el golpe.
+        I_PICO_A = 15                % ESCON, limite de pico de hardware.
+        MAXIMO_INTEGRAL_RAD = 30     % Un segundo de giro residual a 30 rad/s.
+        W_DISENO = 1                 % Pendiente efectiva de Coulomb en la banda de giro lento.
+        KW = 1.5e-4                  % Lazo de rueda de aproximadamente 1 rad/s.
+        MAXIMOS_ESTADO = [pi/180 0.5 300 Cubo.I_PICO_A] % escalas de Bryson de theta, theta_dot, w e i
         TORQUE_GOLPE_NM = 0.5  % impulso lateral de 0,01 N m s tras la recuperacion inicial
         INICIO_GOLPE_S = 1.5
         DURACION_GOLPE_S = 0.02
@@ -32,7 +38,8 @@ classdef Cubo
                 'tau_c', 2.46e-3, 'b_w', 1.06e-5, 'c_d', 1.70e-8, ...
                 'R', 0.978, 'L', 0.573e-3, 'K_t', 33.5e-3, ...
                 'V_max', Cubo.FACTOR_SALIDA_ESCON*Cubo.ALIMENTACION_V);
-            p.I_max_A = 15;  % Pico durante menos de 20 s, ESCON 50/5, sec. 2.1.
+            p.w_suave = Cubo.W_SUAVE;
+            p.I_max_A = Cubo.I_PICO_A;  % Pico durante menos de 20 s, ESCON 50/5, sec. 2.1.
             if ~completo
                 p.tau_c = 0;
                 p.c_d = 0;
@@ -46,7 +53,7 @@ classdef Cubo
 
         function tau = friccion(w, p)
             % Friccion de la rueda: Coulomb regularizado + viscoso + arrastre (Bobrow, ec. 36).
-            tau = p.tau_c*tanh(w/Cubo.W_SUAVE) + p.b_w*w + p.c_d*w.*abs(w);
+            tau = p.tau_c*tanh(w/p.w_suave) + p.b_w*w + p.c_d*w.*abs(w);
         end
 
         function u = actuador(orden, w, p)
@@ -55,6 +62,14 @@ classdef Cubo
             margen = p.R*p.I_max_A;
             u = min(max(orden, fem - margen), fem + margen);
             u = min(max(u, -p.V_max), p.V_max);
+        end
+
+        function w = velocidadVacio(p)
+            % Con el cuerpo bloqueado el motor acelera solo la inercia de la rueda.
+            motor = @(t,x) [(p.K_t*x(2)-Cubo.friccion(x(1),p))/p.I_rueda; ...
+                (Cubo.actuador(p.V_max,x(1),p)-p.R*x(2)-p.K_t*x(1))/p.L];
+            [~, estados] = ode15s(motor,[0 2],[0;0],odeset('RelTol',1e-9,'AbsTol',1e-11));
+            w = estados(end,1);
         end
 
         function theta = anguloEstatico(p)
@@ -115,6 +130,13 @@ classdef Cubo
                 'Ki', I*p3*wn^2, 'Kd', I*(p3 + 2*zeta*wn));
         end
 
+        function c = pidRueda(p)
+            % Inclina la referencia contra el giro para descargar momento con la gravedad.
+            c = Cubo.pidPolos(p);
+            c.tipo = 'rueda';
+            c.Kw = Cubo.KW;
+        end
+
         function Acl = lazoCerradoPID(A, B, c, p)
             % Lazo cerrado lineal con la integral de theta como quinto estado; u = (R/K_t) tau.
             k = p.R/p.K_t;
@@ -125,8 +147,18 @@ classdef Cubo
             % LQR discreto (dlqr) con pesos de Bryson: Q = diag(1/x_max^2), R = 1/V_max^2.
             if nargin < 2, maximos = Cubo.MAXIMOS_ESTADO; end
             if nargin < 3, Ts = Cubo.TS; end
+            p.w_suave = Cubo.W_DISENO;
             [A, B] = Cubo.linealizar(p); [Ad, Bd] = Cubo.discretizar(A, B, Ts);
             c = struct('tipo', 'lqr', 'K', dlqr(Ad, Bd, diag(1./maximos(:).^2), 1/p.V_max^2));
+        end
+
+        function [c, Aa, Ba] = lqiDiscreto(p)
+            % Integra giro, no inclinacion: un sesgo de IMU no debe imponer una inclinacion real.
+            [~, Ad, Bd] = Cubo.lqrDiscreto(p);
+            Aa = [Ad zeros(4,1); 0 0 Cubo.TS 0 1];
+            Ba = [Bd;0];
+            escalas = [Cubo.MAXIMOS_ESTADO Cubo.MAXIMO_INTEGRAL_RAD];
+            c = struct('tipo','lqi','K',dlqr(Aa, Ba, diag(1./escalas.^2), 1/p.V_max^2));
         end
 
         function r = estabilidad(p, c)
@@ -148,12 +180,17 @@ classdef Cubo
 
         function [u, integral] = ley(c, y, integral, p)
             % PID con derivada del giroscopio e integracion condicional (antienrollamiento).
-            if strcmp(c.tipo, 'pid')
-                candidato = integral + y(1)*Cubo.TS;
-                u = p.R/p.K_t*(c.Kp*y(1) + c.Ki*candidato + c.Kd*y(2));
+            if strcmp(c.tipo, 'pid') || strcmp(c.tipo, 'rueda')
+                error = y(1);
+                if strcmp(c.tipo, 'rueda'), error = error + c.Kw*y(3); end
+                candidato = integral + error*Cubo.TS;
+                u = p.R/p.K_t*(c.Kp*error + c.Ki*candidato + c.Kd*y(2));
                 if abs(u) < p.V_max && abs(u - p.K_t*y(3)) < p.R*p.I_max_A
                     integral = candidato;
                 end
+            elseif strcmp(c.tipo, 'lqi')
+                u = -c.K*[y; integral];
+                integral = integral + Cubo.TS*y(3);
             else
                 u = -c.K*y;
             end
@@ -166,18 +203,29 @@ classdef Cubo
                 duracion_s
                 op.tau_d = @(t) 0
                 op.sesgo = 0
+                op.errores = []
+                op.retardo = 0
             end
-            escenario = struct('x0', x0(:), 'duracion_s', duracion_s, 'tau_d', op.tau_d, 'sesgo', op.sesgo);
+            escenario = struct('x0', x0(:), 'duracion_s', duracion_s, 'tau_d', op.tau_d, ...
+                'sesgo', op.sesgo, 'errores', op.errores, 'retardo', op.retardo);
         end
 
         function [t, X, U] = simular(p, c, ensayo)
             % Retiene la orden entre muestras y congela el estado al apoyar una cara.
             Ts = Cubo.TS; h = Ts/Cubo.SUBPASOS; pasos = round(ensayo.duracion_s/Ts);
             t = (0:pasos)'*Ts; X = zeros(pasos + 1, 4); U = zeros(pasos + 1, 1);
+            cola = zeros(ensayo.retardo+1,1);
             x = ensayo.x0; X(1,:) = x'; integral = 0;
             for k = 1:pasos
                 y = x; y(1) = y(1) + ensayo.sesgo;
+                if ~isempty(ensayo.errores)
+                    y = Sensores.medir(y, ensayo.errores(k,:)');
+                end
                 [orden, integral] = Cubo.ley(c, y, integral, p);
+                if ensayo.retardo > 0
+                    cola = [cola(2:end); orden];
+                    orden = cola(1);
+                end
                 U(k) = Cubo.actuador(orden, x(3), p);
                 if abs(x(1)) <= Cubo.ANGULO_CAIDA
                     for j = 0:Cubo.SUBPASOS - 1
@@ -195,18 +243,22 @@ classdef Cubo
         end
 
         function P = paramSimulink(completo, controlador, x0, op)
-            % Los bloques de cubo.slx usan reguladores disenados sobre la planta viscosa.
+            % El modelo comparte ganancias con las simulaciones directas de MATLAB.
             arguments
-                completo = true; controlador = 1; x0 = [5*Cubo.DEG; 0; 0; 0]
-                op.sesgo = 0; op.ruido_std = 0; op.tau_patada = Cubo.TORQUE_GOLPE_NM
+                completo = true; controlador = 1; x0 = [Cubo.INCLINACION_RAD; 0; 0; 0]
+                op.sesgo = 0; op.retardo = 0; op.sensores = false
+                op.errores = [0 zeros(1,4); Cubo.TS zeros(1,4)]
+                op.tau_patada = Cubo.TORQUE_GOLPE_NM
                 op.t_patada = Cubo.INICIO_GOLPE_S; op.dur_patada = Cubo.DURACION_GOLPE_S
             end
             pd = Cubo.parametros(false);
             pid = Cubo.pidPolos(pd);
-            lqr = Cubo.lqrDiscreto(pd);
+            lqr = Cubo.lqrDiscreto(Cubo.parametros());
+            lqi = Cubo.lqiDiscreto(Cubo.parametros());
             P = Cubo.parametros(completo);
-            extra = {'Ts', Cubo.TS; 'w_suave', Cubo.W_SUAVE; 'angulo_caida', Cubo.ANGULO_CAIDA; 'x0', x0(:);
-                'controlador', controlador; 'Kp', pid.Kp; 'Ki', pid.Ki; 'Kd', pid.Kd; 'K', lqr.K};
+            extra = {'Ts', Cubo.TS; 'angulo_caida', Cubo.ANGULO_CAIDA; 'x0', x0(:);
+                'controlador', controlador; 'Kp', pid.Kp; 'Ki', pid.Ki; 'Kd', pid.Kd; 'K', lqr.K;
+                'K_lqi', lqi.K; 'Kw', Cubo.KW; 'paso_w', Sensores.PASO_W; 'paso_i', Sensores.PASO_I};
             for f = [extra; fieldnames(op), struct2cell(op)]', P.(f{1}) = f{2}; end
         end
     end

@@ -12,6 +12,7 @@ PIVOTE_ROUTH = 1e-12  # Epsilon positivo para evitar division por un pivote nulo
 ALIMENTACION_V = 24.0
 FACTOR_SALIDA_ESCON = 0.98
 I_NOMINAL_MOTOR_A = 2.36  # Referencia termica continua, distinta del pico del driver.
+I_PICO_A = 15.0
 G = 9.81
 TS = 2e-3             # periodo de muestreo del controlador [s]
 SUBPASOS = 10         # pasos RK4 por periodo: h = 0,2 ms, bajo la constante electrica L/R = 0,59 ms
@@ -35,7 +36,8 @@ class Parametros:
     L: float = 0.573e-3           # H
     K_t: float = 33.5e-3          # N m/A, igual a K_e en unidades SI
     V_max: float = FACTOR_SALIDA_ESCON * ALIMENTACION_V
-    I_max_A: float = 15.0         # Pico del ESCON durante menos de 20 s (referencia de hardware, sec. 2.1).
+    w_suave: float = W_SUAVE
+    I_max_A: float = I_PICO_A         # Pico del ESCON durante menos de 20 s (docs/fuentes.md).
 
     @property
     def d(self):
@@ -73,7 +75,7 @@ def actuador(orden_V, w, p):
 
 def friccion(w, p):
     """Torque de friccion de la rueda: Coulomb regularizado + viscoso + arrastre (Bobrow, ec. 36)."""
-    return p.tau_c * np.tanh(w / W_SUAVE) + p.b_w * w + p.c_d * w * np.abs(w)
+    return p.tau_c * np.tanh(w / p.w_suave) + p.b_w * w + p.c_d * w * np.abs(w)
 
 
 def derivadas(x, u, p, tau_d=0.0):
@@ -112,3 +114,19 @@ def routh(coef):
         piv = tabla[f - 1, 0] if tabla[f - 1, 0] != 0 else PIVOTE_ROUTH
         tabla[f, :-1] = (piv * tabla[f - 2, 1:] - tabla[f - 2, 0] * tabla[f - 1, 1:]) / piv
     return tabla[:, 0]
+
+
+def velocidad_vacio(p):
+    """Integra el motor con cubo bloqueado hasta que la fuerza contraelectromotriz compensa al puente."""
+    from scipy.integrate import solve_ivp
+
+    def motor(t, estado):
+        """El bloqueo elimina la aceleracion de la base del balance de la rueda."""
+        w, i = estado
+        u = actuador(p.V_max, w, p)
+        return [(p.K_t * i - friccion(w, p)) / p.I_rueda, (u - p.R * i - p.K_t * w) / p.L]
+
+    ensayo = solve_ivp(motor, (0, 2), [0, 0], method="Radau", rtol=1e-9, atol=1e-11)
+    if not ensayo.success:
+        raise RuntimeError(ensayo.message)
+    return ensayo.y[0, -1]

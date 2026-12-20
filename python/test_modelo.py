@@ -2,7 +2,8 @@
 
 import numpy as np
 
-from modelo import TS, Parametros, actuador, derivadas, discretizar, friccion, linealizar, routh
+from modelo import (ALIMENTACION_V, RPM, TS, Parametros, actuador, derivadas,
+                    discretizar, friccion, linealizar, routh, velocidad_vacio)
 
 P = Parametros().avance1()
 
@@ -66,8 +67,8 @@ def test_driver_respeta_bus_y_corriente_en_ambos_sentidos():
     p = Parametros()
     orden = np.array([40, -40, 40, -40, 2.0])
     w = np.array([400, -400, -100, 100, 0])
-    limite = p.R * 15 - p.K_t * 100
-    np.testing.assert_allclose(actuador(orden, w, p), [23.52, -23.52, limite, -limite, 2])
+    limite = p.R * p.I_max_A - p.K_t * 100
+    np.testing.assert_allclose(actuador(orden, w, p), [p.V_max, -p.V_max, limite, -limite, 2])
     np.testing.assert_allclose(actuador(orden, w, P), [24, -24, 24, -24, 2])
 
 
@@ -85,4 +86,21 @@ def test_corriente_en_el_limite_no_crece():
 def test_equilibrio_estatico_del_actuador():
     # Detecta confusiones entre la corriente nominal del motor y el pico del driver.
     p = Parametros()
-    assert np.isclose(p.M_grav * np.sin(p.theta_max_rad), p.K_t * 15)
+    assert np.isclose(p.M_grav * np.sin(p.theta_max_rad), p.K_t * p.I_max_A)
+
+
+def test_motor_bloqueado_en_vacio():
+    # La cifra de catalogo a 24 V detecta errores de rpm o de fuerza contraelectromotriz.
+    for p in (Parametros(V_max=ALIMENTACION_V), Parametros()):
+        w = velocidad_vacio(p)
+        assert w < p.V_max / p.K_t
+        assert abs(w / RPM / 6700 - 1) < 0.03
+
+
+def test_equilibrio_con_giro_en_ambos_sentidos():
+    # La corriente de equilibrio debe compensar todas las perdidas sin acelerar el cubo.
+    p = Parametros()
+    for w in (-1000 * RPM, 1000 * RPM):
+        i = friccion(w, p) / p.K_t
+        u = p.R * i + p.K_t * w
+        np.testing.assert_allclose(derivadas(np.array([0, 0, w, i]), u, p), 0, atol=1e-10)

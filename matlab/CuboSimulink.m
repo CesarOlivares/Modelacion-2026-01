@@ -20,8 +20,8 @@ classdef CuboSimulink
             ts = {'SampleTime', 'P.Ts'};
             CuboSimulink.construirPlanta(mdl);
             CuboSimulink.construirSensor(mdl, ts);
-            CuboSimulink.construirPID(mdl, ts);
-            CuboSimulink.construirLQR(mdl);
+            CuboSimulink.construirControlador(mdl, ts);
+            CuboSimulink.construirRetardo(mdl, ts);
             CuboSimulink.construirDriver(mdl);
             CuboSimulink.conectarModelo(mdl, ts);
             save_system(mdl, archivo);
@@ -88,20 +88,66 @@ classdef CuboSimulink
         end
 
         function construirSensor(mdl, ts)
-            % Muestrea el estado y permite estudiar errores de la IMU en la inclinacion.
-            CuboSimulink.armar(CuboSimulink.subsistema(mdl, 'Sensor'), ...
-                {{'x','in'}, {'Sesgo','cte','Value','[P.sesgo;0;0;0]'}, ...
-                 [{'Ruido','rand','Mean','0','Variance','1','Seed','0'}, ts], ...
-                 {'Escala','gain','Gain','[P.ruido_std;0;0;0]'}, ...
-                 {'Suma','sum','Inputs','+++'}, [{'Muestreo','zoh'}, ts], {'y','out'}}, ...
-                {'x/1','Suma/1'; 'Sesgo/1','Suma/2'; 'Ruido/1','Escala/1';
-                 'Escala/1','Suma/3'; 'Suma/1','Muestreo/1'; 'Muestreo/1','y/1'});
+            % Comparte errores muestreados y cuantiza solo la rueda y la corriente.
+            ruta = CuboSimulink.subsistema(mdl, 'Sensores');
+            CuboSimulink.armar(ruta, ...
+                {{'x','in'}, [{'Muestreo','zoh'}, ts], {'Sesgo','cte','Value','[P.sesgo;0;0;0]'}, ...
+                 [{'Ruido','datos','VariableName','P.errores','Interpolate','off', ...
+                   'OutputAfterFinalValue','Holding final value'}, ts], ...
+                 {'Suma','sum','Inputs','++'}, {'Medida','sum','Inputs','++'}, ...
+                 {'Separa','demux','Outputs','[2 1 1]'}, {'Junta','mux','Inputs','3'}, ...
+                 {'Encoder','cuant','QuantizationInterval','P.paso_w'}, ...
+                 {'ADC','cuant','QuantizationInterval','P.paso_i'}, ...
+                 {'Modo','cte','Value','1+double(P.sensores)'}, ...
+                 {'Elegir','mport','Inputs','2'}, {'y','out'}}, ...
+                {'x/1','Muestreo/1'; 'Muestreo/1','Suma/1'; 'Sesgo/1','Suma/2';
+                 'Suma/1','Medida/1'; 'Ruido/1','Medida/2'; 'Medida/1','Separa/1';
+                 'Separa/1','Junta/1'; 'Separa/2','Encoder/1'; 'Separa/3','ADC/1';
+                 'Encoder/1','Junta/2'; 'ADC/1','Junta/3'; 'Modo/1','Elegir/1';
+                 'Suma/1','Elegir/2'; 'Junta/1','Elegir/3'; 'Elegir/1','y/1'});
         end
 
-        function construirPID(mdl, ts)
+        function construirRetardo(mdl, ts)
+            % El ensayo E8 retiene la orden uno o dos periodos antes de entregarla al puente.
+            CuboSimulink.armar(CuboSimulink.subsistema(mdl, 'Retardo'), ...
+                {{'Orden','in'}, [{'Uno','delay'}, ts], [{'Dos','delay'}, ts], ...
+                 {'Modo','cte','Value','1+P.retardo'}, {'Elegir','mport','Inputs','3'}, {'u','out'}}, ...
+                {'Orden/1','Uno/1'; 'Uno/1','Dos/1'; 'Modo/1','Elegir/1';
+                 'Orden/1','Elegir/2'; 'Uno/1','Elegir/3'; 'Dos/1','Elegir/4'; 'Elegir/1','u/1'});
+        end
+
+        function construirControlador(mdl, ts)
+            % Cada controlador recibe la misma muestra sin compartir su memoria.
+            ruta = CuboSimulink.subsistema(mdl, 'Controlador');
+            CuboSimulink.construirPID(ruta, ts, 'PID', '0');
+            CuboSimulink.construirPID(ruta, ts, 'PIDrueda', 'P.Kw');
+            CuboSimulink.construirLQR(ruta);
+            CuboSimulink.construirLQI(ruta, ts);
+            CuboSimulink.armar(ruta, ...
+                {{'y','in'}, {'Modo','cte','Value','P.controlador'}, ...
+                 {'Elegir','mport','Inputs','4'}, {'Orden','out'}}, ...
+                {'y/1','PID/1'; 'y/1','PIDrueda/1'; 'y/1','LQR/1'; 'y/1','LQI/1';
+                 'Modo/1','Elegir/1'; 'PID/1','Elegir/2'; 'LQR/1','Elegir/3';
+                 'PIDrueda/1','Elegir/4'; 'LQI/1','Elegir/5'; 'Elegir/1','Orden/1'});
+        end
+
+        function construirLQI(mdl, ts)
+            % Integra la velocidad para compensar el sesgo sin pedir una inclinacion permanente.
+            CuboSimulink.armar(CuboSimulink.subsistema(mdl, 'LQI'), ...
+                {{'y','in'}, {'Giro','gain','Gain','[0 0 P.Ts 0]','Multiplication','Matrix(K*u)'}, ...
+                 {'Acumula','sum','Inputs','++'}, [{'Integral','delay'}, ts], ...
+                 {'Estado','mux','Inputs','2'}, ...
+                 {'K','gain','Gain','-P.K_lqi','Multiplication','Matrix(K*u)'}, {'u','out'}}, ...
+                {'y/1','Giro/1'; 'Giro/1','Acumula/1'; 'Acumula/1','Integral/1';
+                 'Integral/1','Acumula/2'; 'Integral/1','Estado/2'; 'y/1','Estado/1';
+                 'Estado/1','K/1'; 'K/1','u/1'});
+        end
+
+        function construirPID(mdl, ts, nombre, kw)
             % Suspende la integracion al saturar por voltaje o por corriente.
-            CuboSimulink.armar(CuboSimulink.subsistema(mdl, 'PID'), ...
+            CuboSimulink.armar(CuboSimulink.subsistema(mdl, nombre), ...
                 {{'y','in'}, {'Separa','demux','Outputs','4'}, ...
+                 {'Kw','gain','Gain',kw}, {'Error','sum','Inputs','++'}, ...
                  {'Libre','term'}, {'Ts','gain','Gain','P.Ts'}, ...
                  {'Candidato','sum','Inputs','++'}, [{'Integral','delay','InitialCondition','0'}, ts], ...
                  {'Kp','gain','Gain','P.Kp'}, {'Ki','gain','Gain','P.Ki'}, {'Kd','gain','Gain','P.Kd'}, ...
@@ -113,9 +159,10 @@ classdef CuboSimulink
                  {'LibreAmbos','logica','Operator','AND','Inputs','2'}, ...
                  {'ADouble','conv','OutDataTypeStr','double'}, ...
                  {'Habilita','prod'}, {'Nueva','sum','Inputs','++'}}, ...
-                {'y/1','Separa/1'; 'Separa/4','Libre/1'; 'Separa/1','Ts/1';
+                {'y/1','Separa/1'; 'Separa/4','Libre/1'; 'Separa/1','Error/1';
+                 'Separa/3','Kw/1'; 'Kw/1','Error/2'; 'Error/1','Ts/1';
                  'Ts/1','Candidato/1'; 'Integral/1','Candidato/2';
-                 'Separa/1','Kp/1'; 'Candidato/1','Ki/1'; 'Separa/2','Kd/1';
+                 'Error/1','Kp/1'; 'Candidato/1','Ki/1'; 'Separa/2','Kd/1';
                  'Kp/1','Torque/1'; 'Ki/1','Torque/2';
                  'Kd/1','Torque/3'; 'Torque/1','AVoltaje/1';
                  'AVoltaje/1','u/1'; 'AVoltaje/1','AbsU/1'; 'AbsU/1','NoSatura/1';
@@ -147,23 +194,20 @@ classdef CuboSimulink
                  'Separa/2','Ke/1'; 'Orden/1','Resistiva/1'; 'Ke/1','Resistiva/2';
                  'Resistiva/1','LimiteI/1'; 'LimiteI/1','Tension/1'; 'Ke/1','Tension/2';
                  'Tension/1','u/1'});
-            Simulink.Annotation(ruta, 'El puente limita la corriente antes de saturar el voltaje.');
         end
 
         function conectarModelo(mdl, ts)
             % Selecciona el regulador y registra la respuesta al mismo golpe en ambos casos.
             CuboSimulink.armar(mdl, ...
-                {{'Seleccion','cte','Value','P.controlador'}, {'Controlador','mport','Inputs','2'}, ...
-                 {'Saturacion','sat','UpperLimit','P.V_max','LowerLimit','-P.V_max'}, ...
+                {{'Saturacion','sat','UpperLimit','P.V_max','LowerLimit','-P.V_max'}, ...
                  {'GolpeInicio','step','Time','P.t_patada','Before','0','After','P.tau_patada'}, ...
                  {'GolpeFin','step','Time','P.t_patada + P.dur_patada', ...
                   'Before','0','After','-P.tau_patada'}, ...
                  {'Golpe','sum','Inputs','++'}, ...
                  [{'RegistroX','tows','VariableName','x_sim','SaveFormat','Array'}, ts], ...
                  [{'RegistroU','tows','VariableName','u_sim','SaveFormat','Array'}, ts]}, ...
-                {'Planta/1','Sensor/1'; 'Sensor/1','PID/1'; 'Sensor/1','LQR/1'; 'Seleccion/1','Controlador/1';
-                 'PID/1','Controlador/2'; 'LQR/1','Controlador/3';
-                 'Controlador/1','Driver/1'; 'Planta/1','Driver/2';
+                {'Planta/1','Sensores/1'; 'Sensores/1','Controlador/1';
+                 'Controlador/1','Retardo/1'; 'Retardo/1','Driver/1'; 'Planta/1','Driver/2';
                  'Driver/1','Saturacion/1'; 'Saturacion/1','Planta/1';
                  'GolpeInicio/1','Golpe/1'; 'GolpeFin/1','Golpe/2';
                  'Golpe/1','Planta/2'; 'Planta/1','RegistroX/1';
@@ -188,7 +232,8 @@ classdef CuboSimulink
                 'mux','simulink/Signal Routing/Mux', 'demux','simulink/Signal Routing/Demux', ...
                  'mport','simulink/Signal Routing/Multiport Switch', ...
                 'cte','simulink/Sources/Constant', 'step','simulink/Sources/Step', ...
-                 'rand','simulink/Sources/Random Number', ...
+                 'datos','simulink/Sources/From Workspace', ...
+                'cuant','simulink/Discontinuities/Quantizer', ...
                 'tows','simulink/Sinks/To Workspace', ...
                  'stop','simulink/Sinks/Stop Simulation', 'term','simulink/Sinks/Terminator', ...
                 'zoh','simulink/Discrete/Zero-Order Hold', ...
@@ -203,150 +248,38 @@ classdef CuboSimulink
             end
             for k = 1:size(lineas, 1), add_line(ruta, lineas{k,1}, lineas{k,2}, 'autorouting', 'smart'); end
             Simulink.BlockDiagram.arrangeSystem(ruta);
+            if contains(ruta, '/'), CuboSimulink.anotar(ruta); end
         end
 
-        function c = casos()
-            % Repite los casos sin ruido exportados por Python (1 PID, 2 LQR).
-            c = cell2struct({'a1_pid' false 1 5 3 true 0;
-                            'a2_pid' true 1 5 3 true 0; 'a2_lqr' true 2 5 3 true 0;
-                'sesgo_pid' true 1 0 20 false 1; 'sesgo_lqr' true 2 0 20 false 1}, ...
-                {'nombre', 'completo', 'ctrl', 'theta0', 't_final', 'golpe', 'sesgo'}, 2);
-        end
-
-        function [t, X, U] = simularCaso(cs, P, fuente, mdl)
-            % Mantiene las mismas condiciones iniciales y perturbaciones en ambos simuladores.
-            if strcmp(fuente, 'simulink')
-                in = Simulink.SimulationInput(mdl).setVariable('P', P);
-                in = in.setModelParameter('StopTime', num2str(cs.t_final));
-                out = sim(in);
-                X = out.x_sim; U = out.u_sim; t = (0:size(X, 1) - 1)'*P.Ts;
-                return
-            end
-            if P.controlador == 1, c = struct('tipo', 'pid', 'Kp', P.Kp, 'Ki', P.Ki, 'Kd', P.Kd);
-            else, c = struct('tipo', 'lqr', 'K', P.K); end
-            golpe = @(t) P.tau_patada*(t >= P.t_patada && t < P.t_patada + P.dur_patada);
-            ensayo = Cubo.escenario(P.x0, cs.t_final, tau_d=golpe, sesgo=P.sesgo);
-            [t, X, U] = Cubo.simular(P, c, ensayo);
-        end
-
-        function [py, lin] = leerReferencias(res)
-            % Impide comparar con archivos truncados o con columnas de otra version.
-            ruta = fullfile(res, 'validacion_python.csv');
-            rutaLin = fullfile(res, 'lineal_python.csv');
-            ayuda = 'Regenera los CSV desde la raiz con python python/entrega.py.';
-            if ~isfile(ruta) || ~isfile(rutaLin)
-                error('Cubo:SinReferencia', 'Falta la referencia de Python. %s', ayuda);
-            end
-            py = readtable(ruta, 'TextType', 'string');
-            lin = readtable(rutaLin, 'TextType', 'string');
-            columnas = {'caso','t','theta','theta_dot','w','i','u'};
-            if ~isequal(py.Properties.VariableNames, columnas) || ~isstring(py.caso) || ...
-                    ~all(varfun(@isnumeric, py(:,2:end), 'OutputFormat','uniform')) || ...
-                    ~all(isfinite(py{:,2:end}), 'all')
-                error('Cubo:Trayectorias', 'Columnas o muestras de trayectoria invalidas. %s', ayuda);
-            end
-            for cs = CuboSimulink.casos()'
-                t = py.t(py.caso == cs.nombre);
-                esperado = (0:round(cs.t_final/Cubo.TS))'*Cubo.TS;
-                if ~isequal(size(t), size(esperado)) || any(abs(t - esperado) > 1e-10)
-                    error('Cubo:Muestreo', 'Muestreo incompleto o desordenado en %s. %s', cs.nombre, ayuda);
-                end
-            end
-            nombres = ["A" + repelem(1:4,4) + repmat(1:4,1,4), "K" + (1:4), "Kp", "Ki", "Kd"];
-            if ~isequal(lin.Properties.VariableNames, {'magnitud','valor'}) || ...
-                    ~isequal(lin.magnitud, nombres') || ~isnumeric(lin.valor) || ~all(isfinite(lin.valor))
-                error('Cubo:Lineal', 'Jacobiano o ganancias incompletos o desordenados. %s', ayuda);
-            end
+        function anotar(ruta)
+            % Situa el proposito sobre el diagrama ya ordenado, fuera del cableado.
+            leyenda = struct( ...
+                'Planta','Acopla la rueda al cubo y detiene el ensayo al apoyar una cara.', ...
+                'Motor','Convierte voltaje en corriente y torque con fuerza contraelectromotriz.', ...
+                'Mecanica','Calcula el balance de torques sobre la arista y el giro relativo.', ...
+                'Friccion','Suma Coulomb regularizado, perdidas viscosas y arrastre.', ...
+                'Sensores','Muestrea la IMU y cuantiza encoder y corriente cuando se habilita el ruido.', ...
+                'Retardo','Emula cero, uno o dos periodos de computo antes del puente.', ...
+                'Driver','Limita la corriente siguiendo la velocidad instantanea del motor.', ...
+                'Controlador','Selecciona 1 PID, 2 LQR, 3 PID con rueda o 4 LQI.', ...
+                'PID','Regula la inclinacion y suspende la integral al saturar.', ...
+                'PIDrueda','Corrige la referencia angular para descargar el giro de rueda.', ...
+                'LQR','Realimenta los cuatro estados medidos.', ...
+                'LQI','Integra la velocidad de rueda para compensar el sesgo de la IMU.');
+            bloques = find_system(ruta,'SearchDepth',1,'Type','Block');
+            pos = get_param(bloques(2:end),'Position');
+            limites = min(vertcat(pos{:}),[],1);
+            nota = Simulink.Annotation(ruta, leyenda.(get_param(ruta,'Name')));
+            nota.HorizontalAlignment = 'left';
+            nota.Position = limites(1:2) - [0 50];
         end
 
         function T = validar()
-            % Contrasta las trayectorias y el diseno lineal con las referencias de Python.
+            % La limpieza tambien se ejecuta si falla una prueba de equivalencia.
             raiz = fileparts(fileparts(mfilename('fullpath')));
-            res = fullfile(raiz, 'resultados');
-            [py, lin] = CuboSimulink.leerReferencias(res);
             mdl = CuboSimulink.construirSimulink(fullfile(raiz, 'simulink', 'cubo.slx'));
-            filas = {}; tray = struct();
-            for cs = CuboSimulink.casos()'
-                P = Cubo.paramSimulink(cs.completo, cs.ctrl, [cs.theta0*Cubo.DEG; 0; 0; 0], ...
-                    sesgo=cs.sesgo*Cubo.DEG, tau_patada=Cubo.TORQUE_GOLPE_NM*cs.golpe);
-                r = py(py.caso == cs.nombre, :);
-                ref = [r.theta r.theta_dot r.w r.i];
-                caida = @(t, X) min([t(abs(X(:,1)) > Cubo.ANGULO_CAIDA); NaN]);
-                filas(end+1,:) = {cs.nombre, "python", 0, 0, 0, 0, caida(r.t, ref)}; %#ok<AGROW>
-                for fuente = ["matlab", "simulink"]
-                    [t, X, U] = CuboSimulink.simularCaso(cs, P, fuente, mdl);
-                    n = min(numel(t), height(r)) - 1;
-                    if cs.completo
-                        CuboSimulink.verificarActuador(X, U, P);
-                    end
-                    e = max(abs(X(1:n,:) - ref(1:n,:)), [], 1);
-                    t_caida = caida(t, X);
-                    % Simulink se detiene al cruzar los 45 grados.
-                    if t(end) < cs.t_final - P.Ts, t_caida = t(end); end
-                    filas(end+1,:) = {cs.nombre, fuente, e(1)/Cubo.DEG, e(3)/Cubo.RPM, e(4), ...
-                        max(abs(U(1:n) - r.u(1:n))), t_caida}; %#ok<AGROW>
-                    tray.(cs.nombre).(fuente) = {t, X};
-                end
-                tray.(cs.nombre).python = {r.t, ref};
-            end
-            T = cell2table(filas, 'VariableNames', ...
-                {'caso', 'fuente', 'err_theta_deg', 'err_w_rpm', 'err_i_A', 'err_u_V', 't_caida_s'});
-            T.fuente = string(T.fuente); T.caso = string(T.caso);
-            p1 = Cubo.parametros(false); [A, ~] = Cubo.linealizar(p1); P = Cubo.paramSimulink(false);
-            mat = [reshape(A', 1, []), P.K, P.Kp, P.Ki, P.Kd]';
-            discrepancia = abs(mat - lin.valor)./max(abs(lin.valor), 1e-12);
-            if any(~isfinite(discrepancia) | discrepancia > 1e-6)
-                error('Cubo:Diseno', 'El Jacobiano o las ganancias difieren de Python. Revisa la sintonia.');
-            end
-            sys = CuboSimulink.linealizarSimulink(mdl); polos = @(M) sortrows([real(M) imag(M)]);
-            err_polos = @(M) max(abs(polos(eig(M)) - polos(eig(A))), [], 'all')/max(abs(eig(A)));
-            T = [T; {"lineal", "matlab", max(discrepancia), NaN, NaN, NaN, NaN};
-                {"linearize", "simulink", err_polos(sys.A), NaN, NaN, NaN, NaN}];
-            writetable(T, fullfile(res, 'validacion.csv'));
-            CuboSimulink.exportarMargenes(res);
-            CuboSimulink.figuraValidacion(tray, fullfile(raiz, 'informe', 'figuras', 'fig_validacion.png'));
-            CuboSimulink.imagenesSimulink(mdl, fullfile(raiz, 'informe', 'figuras'));
-        end
-
-        function verificarActuador(X, U, P)
-            % Evita aceptar un modelo que omita la saturacion en una de las implementaciones.
-            tol = 1e-9;
-            if any(abs(X(:,4)) > P.I_max_A + tol) || any(abs(U) > P.V_max + tol)
-                error('Cubo:Actuador', 'La simulacion supera los limites del ESCON.');
-            end
-        end
-
-        function exportarMargenes(res)
-            % Registra el limite inferior del PID continuo sobre la planta viscosa del A1.
-            p1 = Cubo.parametros(false);
-            e = Cubo.estabilidad(p1, Cubo.pidPolos(p1));
-            writetable(table(["margen_ganancia_dB"; "margen_fase_deg"; "cruce_ganancia_rad_s"], ...
-                [e.Gm_dB; e.Pm_deg; e.Wcp], ...
-                'VariableNames', {'magnitud', 'valor'}), fullfile(res, 'margenes_matlab.csv'));
-        end
-
-        function figuraValidacion(tray, archivo)
-            % Superpone theta (LQR con golpe) y velocidad de rueda (PID con sesgo) en cada entorno.
-            f = figure('Visible', 'off', 'Position', [0 0 900 330]); theme(f, 'light');
-            paneles = {'a2_lqr', 1, 1/Cubo.DEG, '\theta [°]'; 'sesgo_pid', 3, 1/Cubo.RPM, '\omega_w [rpm]'};
-            estilos = {'python', '-', 'Python'; 'matlab', '--', 'MATLAB'; 'simulink', ':', 'Simulink'};
-            for k = 1:2
-                subplot(1, 2, k); hold on; grid on;
-                for s = estilos'
-                    d = tray.(paneles{k,1}).(s{1});
-                    plot(d{1}, d{2}(:, paneles{k,2})*paneles{k,3}, s{2}, ...
-                        'LineWidth', 1.3, 'DisplayName', s{3});
-                end
-                xlabel('Tiempo [s]'); ylabel(paneles{k,4}); legend('Location', 'best');
-            end
-            exportgraphics(f, archivo, 'Resolution', 200); close(f);
-        end
-
-        function imagenesSimulink(mdl, carpeta)
-            % Exporta el nivel superior y la planta del modelo Simulink como PNG para el informe.
-            for s = {mdl, 'fig_simulink_cubo'; [mdl '/Planta'], 'fig_simulink_planta'}'
-                print(['-s' s{1}], '-dpng', '-r200', fullfile(carpeta, [s{2} '.png']));
-            end
+            cierre = onCleanup(@() close_system(mdl, 0));
+            T = Validacion.comparar(mdl, fullfile(raiz, 'resultados'));
         end
     end
 end
