@@ -61,11 +61,15 @@ class Escenario:
     errores: np.ndarray | None = None
     retardo: int = 0
     semilla: int = 0
+    pulsos_s: tuple[float, ...] = ()
+    par_pulso_Nm: float | np.ndarray = TORQUE_GOLPE_NM
 
     def torque(self, t):
         """El intervalo semiabierto evita contar dos veces el extremo del golpe."""
         if self.golpe and INICIO_GOLPE_S <= t < INICIO_GOLPE_S + DURACION_GOLPE_S:
             return TORQUE_GOLPE_NM
+        if any(inicio <= t < inicio + DURACION_GOLPE_S for inicio in self.pulsos_s):
+            return self.par_pulso_Nm
         return 0.0
 
 
@@ -78,10 +82,10 @@ def paso_rk4(x, h, f):
     return x + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
 
 
-def simular(p, ctrl, escenario):
+def simular(p, ctrl, escenario, *, subpasos=SUBPASOS):
     """Integra simultaneamente las corridas con orden retenida entre muestras."""
     x = np.atleast_2d(np.asarray(escenario.x0, float)).copy()
-    n, pasos, h = len(x), round(escenario.duracion_s / TS), TS / SUBPASOS
+    n, pasos, h = len(x), round(escenario.duracion_s / TS), TS / subpasos
     rng = np.random.default_rng(escenario.semilla)
     t = np.arange(pasos + 1) * TS
     X = np.empty((pasos + 1, n, 4))
@@ -101,7 +105,7 @@ def simular(p, ctrl, escenario):
 
         # Tras apoyar una cara se conserva la muestra de caida para medir el fracaso.
         caido = np.abs(x[:, 0]) > ANGULO_CAIDA
-        for j in range(SUBPASOS):
+        for j in range(subpasos):
             inicio = t[k] + j * h
             siguiente = paso_rk4(x, h, lambda xx, s: derivadas(xx, orden, p, escenario.torque(inicio + s)))
             x = np.where(caido[:, None], x, siguiente)
