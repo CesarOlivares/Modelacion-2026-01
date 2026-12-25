@@ -26,3 +26,9 @@ Thumbs.db
 .DS_Store
 # Entradas regenerables del cotejo integrado en MATLAB/Simulink.
 resultados/avance2/validacion_entrada/
+
+# Copias regenerables de figuras canónicas del informe de partida.
+resultados/figuras/fig_a1_frecuencia.png
+resultados/figuras/fig_a1_lazo_abierto.png
+resultados/figuras/fig_a1_pid.png
+resultados/figuras/fig_a1_polos.png

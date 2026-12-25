@@ -2,7 +2,39 @@
 
 El proyecto estudia cómo estabilizar un cubo sobre una arista con una rueda de reacción. Python sirve de referencia independiente para comprobar el modelo de MATLAB y el diagrama de Simulink. La validación se limita a simulaciones. El sistema no se ha probado en un prototipo físico.
 
-## Reproducción desde la raíz del repositorio
+## Avance 2 integrado
+
+El [resumen de resultados](resultados/avance2/README.md) reúne las conclusiones, las condiciones de simulación y las tablas para Overleaf. La comparación principal usa 5 A y conserva el Avance 1 como referencia histórica.
+
+| Carpeta | Contenido |
+| --- | --- |
+| [python](python/) | Planta, reguladores, escenarios, métricas y generación de resultados. |
+| [matlab](matlab/) y [simulink](simulink/) | Modelo MATLAB, generador del diagrama y verificación de trayectorias. |
+| [resultados/avance2](resultados/avance2/) | CSV, gráficos y tablas LaTeX del protocolo integrado. |
+| [docs](docs/) | Modelo, diseño de control, identificación, fuentes y [plan del Avance 2](docs/plan-avance2.md). |
+| [informe](informe/) | Informe y figuras de la rama de partida, conservados como referencia. |
+
+### Reproducir la entrega integrada
+
+Verificado con Python 3.11 y MATLAB R2024a Update 3 con Simulink. Ejecuta estos comandos desde la raíz del repositorio. Los escenarios y semillas figuran en [avance2.py](python/avance2.py).
+
+~~~powershell
+python -m pip install -r python/requirements.txt
+python -m pytest python -q
+python python/avance2.py
+python python/figuras_avance2.py
+python python/tablas_avance2.py
+python python/validar_avance2.py
+matlab -batch "addpath('matlab'); validarAvance2()"
+~~~
+
+Para repetir solo algunos escenarios, usa por ejemplo `python python/avance2.py --grupo repetidos`. El verificador reconstruye el modelo, exporta su diagrama y escribe la [validación integrada](resultados/avance2/validacion.csv).
+
+## Ensayos de la rama de partida
+
+La documentación siguiente conserva los procedimientos y archivos de la rama de César, incluidos ensayos con otros límites, duraciones y criterios. El directorio `resultados/avance2/` contiene las cifras de la comparación integrada.
+
+### Reproducción desde la raíz del repositorio
 
 Se usaron Python 3.12 y MATLAB R2025a con Simulink, Control System Toolbox, Simulink Control Design, System Identification Toolbox y Optimization Toolbox. Instala las dependencias de Python una vez con `python -m pip install -r python/requirements.txt`.
 
@@ -14,7 +46,7 @@ matlab -batch "cd matlab; CuboSimulink.validar(); Diseno.generar(); DisenoPID.ge
 
 Python genera las figuras y los CSV de referencia. Las figuras nuevas se guardan en `resultados/`. MATLAB necesita `resultados/errores_sensores.csv`, `resultados/lineal_python.csv` y `resultados/validacion_python.csv`. Este último se regenera localmente y queda fuera de Git. La validación reconstruye `simulink/cubo.slx`, compara las trayectorias y guarda los errores en `resultados/validacion.csv`. Para abrir el diagrama directamente, incluye `matlab/` en la ruta de MATLAB.
 
-## Modelo y ensayos
+### Modelo y ensayos
 
 El estado contiene la inclinación respecto de la vertical, la velocidad angular del cubo, la velocidad relativa de la rueda y la corriente. El Avance 1 usa fricción viscosa y una fuente ideal limitada a ±24 V. El Avance 2 añade fricción de Coulomb, arrastre y el ESCON 50/5 con salida de ±23,52 V y límite de pico de ±15 A. El PID por asignación de polos se conserva como referencia. El selector de Simulink ofrece PID (1), LQR (2), PID con lazo de rueda (3) y LQI (4).
 

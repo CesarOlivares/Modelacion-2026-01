@@ -1,5 +1,7 @@
 # Plan entrega 2: cubo de reacción (Avance N°2)
 
+> Plan histórico de la rama de partida. Los ensayos terminados y materiales para el informe están en el [resumen del Avance 2 integrado](../resultados/avance2/README.md).
+
 **Proyecto:** estabilización de un cubo sobre una arista con rueda de reacción (Cubli de un eje).
 **Equipo:** César Olivares Lavalovich (C), Daniel González Iturra (D), Simón García-Huidobro Vergara (S).
 **Fuentes del plan:** enunciado del Avance 2 y planilla de notas y rúbricas (Drive del ramo), `docs/PLAN.md`, `docs/fuentes.md`, `informe/main.tex`, `python/cubo.py`, `matlab/Cubo.m`, `resultados/*.csv`, el historial de git y una pasada del script de revisión de la skill de código limpio sobre el repo.

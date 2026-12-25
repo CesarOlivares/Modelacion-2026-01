@@ -71,6 +71,8 @@ Candidatas para llegar a 12 referencias en el Avance 2 (PENDIENTE verificar): Fr
 | Velocidad en vacío a 24 V | 6700 | rpm | maxon10 |
 | Inercia del rotor del motor | 135 | g cm² | maxon10 (no se suma: bobrow20 no aclara si $I_w$ la incluye) |
 
+El modelo conserva los parámetros del catálogo maxon de 2010 que se usaron en el Avance 1. La ficha publicada para la referencia 251601 indica 2,33 A continuos, frente a los 2,36 A del catálogo de 2010. Para interpretar el Avance 2, 2,36 A corresponde a la condición histórica simulada y 5 A corresponde al límite continuo del driver. [Ficha maxon 251601](https://www.maxongroup.com/maxon/view/product/251601) · [Catálogo de 2010](https://www.mikrocontroller.net/attachment/127616/EC-45-flat-339285_10_DE_194_V1.pdf)
+
 Derivados: $d = l\sqrt2/2 = 0{,}106$ m; $m g d = 0{,}885$ N m; $\bar I = I_s + (m_s+m_w)d^2 = 1{,}331\times10^{-2}$ kg m².
 
 ### Límites del actuador para el Avance 2

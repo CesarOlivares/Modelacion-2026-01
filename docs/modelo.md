@@ -16,6 +16,10 @@ $$\tau_f(\omega_w) = \tau_c \tanh(\omega_w/\omega_s) + b_w \omega_w + c_d\,\omeg
 
 Aquí $K_e=K_t$ en unidades SI. El Avance 1 conserva solo la fricción viscosa y limita $|u|$ a 24 V. El modelo completo incluye el arrastre y regulariza la fricción de Coulomb con $\omega_s=0{,}1$ rad/s para evitar saltos al invertir el giro. Al alcanzar 45° el cubo apoya una cara y deja de valer el modelo sobre la arista.
 
+## Desplazamiento del centro de masa
+
+El protocolo de robustez agrega un desplazamiento transversal $\delta$ medido desde la diagonal nominal, con la convención de signo de la ecuación de gravedad. La contribución gravitatoria pasa a $mg(d\sin\theta+\delta\cos\theta)$ y la inercia respecto de la arista usa la distancia cuadrática $d^2+\delta^2$. El equilibrio cercano a la vertical queda en $\theta_e=-\arctan(\delta/d)$. El criterio de recuperación usa esta referencia física, y también se registra por separado la permanencia alrededor de $\theta=0$. [Ensayos de sensibilidad](../resultados/avance2/sensibilidad.csv)
+
 ## Actuador del Avance 2
 
 El controlador entrega una orden $u_c$ cada 2 ms. El puente limita la tensión en función de la fuerza contraelectromotriz instantánea $e=K_e\omega_w$. Si $S_a(v)=\max(-a,\min(v,a))$, la tensión aplicada al motor es
