@@ -68,7 +68,9 @@ class Escenario:
         """El intervalo semiabierto evita contar dos veces el extremo del golpe."""
         if self.golpe and INICIO_GOLPE_S <= t < INICIO_GOLPE_S + DURACION_GOLPE_S:
             return TORQUE_GOLPE_NM
-        if any(inicio <= t < inicio + DURACION_GOLPE_S for inicio in self.pulsos_s):
+        # Asigna cada extremo a una sola fase aunque RK4 lo represente con redondeos distintos.
+        t_pulso = t + 1e-12
+        if any(inicio <= t_pulso < inicio + DURACION_GOLPE_S for inicio in self.pulsos_s):
             return self.par_pulso_Nm
         return 0.0
 

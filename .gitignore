@@ -24,3 +24,5 @@ resultados/validacion_python.csv
 # OS
 Thumbs.db
 .DS_Store
+# Entradas regenerables del cotejo integrado en MATLAB/Simulink.
+resultados/avance2/validacion_entrada/
