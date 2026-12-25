@@ -1,0 +1,2281 @@
+controlador,tope_A,variable,valor,recupera
+PID,2.36,angulo_deg,0.0,1
+PID,2.36,angulo_deg,0.5,1
+PID,2.36,angulo_deg,1.0,1
+PID,2.36,angulo_deg,1.5,1
+PID,2.36,angulo_deg,2.0,1
+PID,2.36,angulo_deg,2.5,1
+PID,2.36,angulo_deg,3.0,1
+PID,2.36,angulo_deg,3.5,1
+PID,2.36,angulo_deg,4.0,1
+PID,2.36,angulo_deg,4.5,1
+PID,2.36,angulo_deg,4.55,1
+PID,2.36,angulo_deg,4.6,1
+PID,2.36,angulo_deg,4.6499999999999995,1
+PID,2.36,angulo_deg,4.699999999999999,1
+PID,2.36,angulo_deg,4.749999999999999,1
+PID,2.36,angulo_deg,4.799999999999999,1
+PID,2.36,angulo_deg,4.849999999999999,1
+PID,2.36,angulo_deg,4.899999999999999,0
+PID,2.36,angulo_deg,4.949999999999998,0
+PID,2.36,angulo_deg,5.0,0
+PID,2.36,angulo_deg,5.5,0
+PID,2.36,angulo_deg,6.0,0
+PID,2.36,angulo_deg,6.5,0
+PID,2.36,angulo_deg,7.0,0
+PID,2.36,angulo_deg,7.5,0
+PID,2.36,angulo_deg,8.0,0
+PID,2.36,angulo_deg,8.5,0
+PID,2.36,angulo_deg,9.0,0
+PID,2.36,angulo_deg,9.5,0
+PID,2.36,angulo_deg,10.0,0
+PID,2.36,angulo_deg,10.5,0
+PID,2.36,angulo_deg,11.0,0
+PID,2.36,angulo_deg,11.5,0
+PID,2.36,angulo_deg,12.0,0
+PID,2.36,angulo_deg,12.5,0
+PID,2.36,angulo_deg,13.0,0
+PID,2.36,angulo_deg,13.5,0
+PID,2.36,angulo_deg,14.0,0
+PID,2.36,angulo_deg,14.5,0
+PID,2.36,angulo_deg,15.0,0
+PID,2.36,angulo_deg,15.5,0
+PID,2.36,angulo_deg,16.0,0
+PID,2.36,angulo_deg,16.5,0
+PID,2.36,angulo_deg,17.0,0
+PID,2.36,angulo_deg,17.5,0
+PID,2.36,angulo_deg,18.0,0
+PID,2.36,angulo_deg,18.5,0
+PID,2.36,angulo_deg,19.0,0
+PID,2.36,angulo_deg,19.5,0
+PID,2.36,angulo_deg,20.0,0
+PID,2.36,angulo_deg,20.5,0
+PID,2.36,angulo_deg,21.0,0
+PID,2.36,angulo_deg,21.5,0
+PID,2.36,angulo_deg,22.0,0
+PID,2.36,angulo_deg,22.5,0
+PID,2.36,angulo_deg,23.0,0
+PID,2.36,angulo_deg,23.5,0
+PID,2.36,angulo_deg,24.0,0
+PID,2.36,angulo_deg,24.5,0
+PID,2.36,angulo_deg,25.0,0
+PID,2.36,angulo_deg,25.5,0
+PID,2.36,angulo_deg,26.0,0
+PID,2.36,angulo_deg,26.5,0
+PID,2.36,angulo_deg,27.0,0
+PID,2.36,angulo_deg,27.5,0
+PID,2.36,angulo_deg,28.0,0
+PID,2.36,angulo_deg,28.5,0
+PID,2.36,angulo_deg,29.0,0
+PID,2.36,angulo_deg,29.5,0
+PID,2.36,angulo_deg,30.0,0
+PID,2.36,angulo_deg,30.5,0
+PID,2.36,angulo_deg,31.0,0
+PID,2.36,angulo_deg,31.5,0
+PID,2.36,angulo_deg,32.0,0
+PID,2.36,angulo_deg,32.5,0
+PID,2.36,angulo_deg,33.0,0
+PID,2.36,angulo_deg,33.5,0
+PID,2.36,angulo_deg,34.0,0
+PID,2.36,angulo_deg,34.5,0
+PID,2.36,angulo_deg,35.0,0
+PID,2.36,angulo_deg,35.5,0
+PID,2.36,angulo_deg,36.0,0
+PID,2.36,angulo_deg,36.5,0
+PID,2.36,angulo_deg,37.0,0
+PID,2.36,angulo_deg,37.5,0
+PID,2.36,angulo_deg,38.0,0
+PID,2.36,angulo_deg,38.5,0
+PID,2.36,angulo_deg,39.0,0
+PID,2.36,angulo_deg,39.5,0
+PID,2.36,angulo_deg,40.0,0
+PID,2.36,angulo_deg,40.5,0
+PID,2.36,angulo_deg,41.0,0
+PID,2.36,angulo_deg,41.5,0
+PID,2.36,angulo_deg,42.0,0
+PID,2.36,angulo_deg,42.5,0
+PID,2.36,angulo_deg,43.0,0
+PID,2.36,angulo_deg,43.5,0
+PID,2.36,angulo_deg,44.0,0
+PID,2.36,angulo_deg,44.5,0
+PID,2.36,impulso_Nms,0.0,1
+PID,2.36,impulso_Nms,0.002,1
+PID,2.36,impulso_Nms,0.004,1
+PID,2.36,impulso_Nms,0.006,1
+PID,2.36,impulso_Nms,0.008,1
+PID,2.36,impulso_Nms,0.00825,1
+PID,2.36,impulso_Nms,0.0085,1
+PID,2.36,impulso_Nms,0.00875,1
+PID,2.36,impulso_Nms,0.009000000000000001,1
+PID,2.36,impulso_Nms,0.009250000000000001,1
+PID,2.36,impulso_Nms,0.009500000000000001,1
+PID,2.36,impulso_Nms,0.009750000000000002,0
+PID,2.36,impulso_Nms,0.01,0
+PID,2.36,impulso_Nms,0.012,0
+PID,2.36,impulso_Nms,0.014,0
+PID,2.36,impulso_Nms,0.016,0
+PID,2.36,impulso_Nms,0.018000000000000002,0
+PID,2.36,impulso_Nms,0.02,0
+PID,2.36,impulso_Nms,0.022,0
+PID,2.36,impulso_Nms,0.024,0
+PID,2.36,impulso_Nms,0.026000000000000002,0
+PID,2.36,impulso_Nms,0.028,0
+PID,2.36,impulso_Nms,0.03,0
+PID,2.36,impulso_Nms,0.032,0
+PID,2.36,impulso_Nms,0.034,0
+PID,2.36,impulso_Nms,0.036000000000000004,0
+PID,2.36,impulso_Nms,0.038,0
+PID,2.36,impulso_Nms,0.04,0
+PID,2.36,impulso_Nms,0.042,0
+PID,2.36,impulso_Nms,0.044,0
+PID,2.36,impulso_Nms,0.046,0
+PID,2.36,impulso_Nms,0.048,0
+PID,2.36,impulso_Nms,0.05,0
+PID,2.36,impulso_Nms,0.052000000000000005,0
+PID,2.36,impulso_Nms,0.054,0
+PID,2.36,impulso_Nms,0.056,0
+PID,2.36,impulso_Nms,0.058,0
+PID,2.36,impulso_Nms,0.06,0
+PID,2.36,impulso_Nms,0.062,0
+PID,2.36,impulso_Nms,0.064,0
+PID,2.36,impulso_Nms,0.066,0
+PID,2.36,impulso_Nms,0.068,0
+PID,2.36,impulso_Nms,0.07,0
+PID,2.36,impulso_Nms,0.07200000000000001,0
+PID,2.36,impulso_Nms,0.074,0
+PID,2.36,impulso_Nms,0.076,0
+PID,2.36,impulso_Nms,0.078,0
+PID,2.36,impulso_Nms,0.08,0
+PID,2.36,impulso_Nms,0.082,0
+PID,2.36,impulso_Nms,0.084,0
+PID,2.36,impulso_Nms,0.08600000000000001,0
+PID,2.36,impulso_Nms,0.088,0
+PID,2.36,impulso_Nms,0.09,0
+PID,2.36,impulso_Nms,0.092,0
+PID,2.36,impulso_Nms,0.094,0
+PID,2.36,impulso_Nms,0.096,0
+PID,2.36,impulso_Nms,0.098,0
+PID,2.36,impulso_Nms,0.1,0
+PID-rueda,2.36,angulo_deg,0.0,1
+PID-rueda,2.36,angulo_deg,0.5,1
+PID-rueda,2.36,angulo_deg,1.0,1
+PID-rueda,2.36,angulo_deg,1.5,1
+PID-rueda,2.36,angulo_deg,2.0,1
+PID-rueda,2.36,angulo_deg,2.5,1
+PID-rueda,2.36,angulo_deg,3.0,1
+PID-rueda,2.36,angulo_deg,3.5,1
+PID-rueda,2.36,angulo_deg,4.0,1
+PID-rueda,2.36,angulo_deg,4.5,1
+PID-rueda,2.36,angulo_deg,4.55,1
+PID-rueda,2.36,angulo_deg,4.6,1
+PID-rueda,2.36,angulo_deg,4.6499999999999995,1
+PID-rueda,2.36,angulo_deg,4.699999999999999,1
+PID-rueda,2.36,angulo_deg,4.749999999999999,1
+PID-rueda,2.36,angulo_deg,4.799999999999999,1
+PID-rueda,2.36,angulo_deg,4.849999999999999,1
+PID-rueda,2.36,angulo_deg,4.899999999999999,0
+PID-rueda,2.36,angulo_deg,4.949999999999998,0
+PID-rueda,2.36,angulo_deg,5.0,0
+PID-rueda,2.36,angulo_deg,5.5,0
+PID-rueda,2.36,angulo_deg,6.0,0
+PID-rueda,2.36,angulo_deg,6.5,0
+PID-rueda,2.36,angulo_deg,7.0,0
+PID-rueda,2.36,angulo_deg,7.5,0
+PID-rueda,2.36,angulo_deg,8.0,0
+PID-rueda,2.36,angulo_deg,8.5,0
+PID-rueda,2.36,angulo_deg,9.0,0
+PID-rueda,2.36,angulo_deg,9.5,0
+PID-rueda,2.36,angulo_deg,10.0,0
+PID-rueda,2.36,angulo_deg,10.5,0
+PID-rueda,2.36,angulo_deg,11.0,0
+PID-rueda,2.36,angulo_deg,11.5,0
+PID-rueda,2.36,angulo_deg,12.0,0
+PID-rueda,2.36,angulo_deg,12.5,0
+PID-rueda,2.36,angulo_deg,13.0,0
+PID-rueda,2.36,angulo_deg,13.5,0
+PID-rueda,2.36,angulo_deg,14.0,0
+PID-rueda,2.36,angulo_deg,14.5,0
+PID-rueda,2.36,angulo_deg,15.0,0
+PID-rueda,2.36,angulo_deg,15.5,0
+PID-rueda,2.36,angulo_deg,16.0,0
+PID-rueda,2.36,angulo_deg,16.5,0
+PID-rueda,2.36,angulo_deg,17.0,0
+PID-rueda,2.36,angulo_deg,17.5,0
+PID-rueda,2.36,angulo_deg,18.0,0
+PID-rueda,2.36,angulo_deg,18.5,0
+PID-rueda,2.36,angulo_deg,19.0,0
+PID-rueda,2.36,angulo_deg,19.5,0
+PID-rueda,2.36,angulo_deg,20.0,0
+PID-rueda,2.36,angulo_deg,20.5,0
+PID-rueda,2.36,angulo_deg,21.0,0
+PID-rueda,2.36,angulo_deg,21.5,0
+PID-rueda,2.36,angulo_deg,22.0,0
+PID-rueda,2.36,angulo_deg,22.5,0
+PID-rueda,2.36,angulo_deg,23.0,0
+PID-rueda,2.36,angulo_deg,23.5,0
+PID-rueda,2.36,angulo_deg,24.0,0
+PID-rueda,2.36,angulo_deg,24.5,0
+PID-rueda,2.36,angulo_deg,25.0,0
+PID-rueda,2.36,angulo_deg,25.5,0
+PID-rueda,2.36,angulo_deg,26.0,0
+PID-rueda,2.36,angulo_deg,26.5,0
+PID-rueda,2.36,angulo_deg,27.0,0
+PID-rueda,2.36,angulo_deg,27.5,0
+PID-rueda,2.36,angulo_deg,28.0,0
+PID-rueda,2.36,angulo_deg,28.5,0
+PID-rueda,2.36,angulo_deg,29.0,0
+PID-rueda,2.36,angulo_deg,29.5,0
+PID-rueda,2.36,angulo_deg,30.0,0
+PID-rueda,2.36,angulo_deg,30.5,0
+PID-rueda,2.36,angulo_deg,31.0,0
+PID-rueda,2.36,angulo_deg,31.5,0
+PID-rueda,2.36,angulo_deg,32.0,0
+PID-rueda,2.36,angulo_deg,32.5,0
+PID-rueda,2.36,angulo_deg,33.0,0
+PID-rueda,2.36,angulo_deg,33.5,0
+PID-rueda,2.36,angulo_deg,34.0,0
+PID-rueda,2.36,angulo_deg,34.5,0
+PID-rueda,2.36,angulo_deg,35.0,0
+PID-rueda,2.36,angulo_deg,35.5,0
+PID-rueda,2.36,angulo_deg,36.0,0
+PID-rueda,2.36,angulo_deg,36.5,0
+PID-rueda,2.36,angulo_deg,37.0,0
+PID-rueda,2.36,angulo_deg,37.5,0
+PID-rueda,2.36,angulo_deg,38.0,0
+PID-rueda,2.36,angulo_deg,38.5,0
+PID-rueda,2.36,angulo_deg,39.0,0
+PID-rueda,2.36,angulo_deg,39.5,0
+PID-rueda,2.36,angulo_deg,40.0,0
+PID-rueda,2.36,angulo_deg,40.5,0
+PID-rueda,2.36,angulo_deg,41.0,0
+PID-rueda,2.36,angulo_deg,41.5,0
+PID-rueda,2.36,angulo_deg,42.0,0
+PID-rueda,2.36,angulo_deg,42.5,0
+PID-rueda,2.36,angulo_deg,43.0,0
+PID-rueda,2.36,angulo_deg,43.5,0
+PID-rueda,2.36,angulo_deg,44.0,0
+PID-rueda,2.36,angulo_deg,44.5,0
+PID-rueda,2.36,impulso_Nms,0.0,1
+PID-rueda,2.36,impulso_Nms,0.002,1
+PID-rueda,2.36,impulso_Nms,0.004,1
+PID-rueda,2.36,impulso_Nms,0.006,1
+PID-rueda,2.36,impulso_Nms,0.008,1
+PID-rueda,2.36,impulso_Nms,0.00825,1
+PID-rueda,2.36,impulso_Nms,0.0085,1
+PID-rueda,2.36,impulso_Nms,0.00875,1
+PID-rueda,2.36,impulso_Nms,0.009000000000000001,1
+PID-rueda,2.36,impulso_Nms,0.009250000000000001,1
+PID-rueda,2.36,impulso_Nms,0.009500000000000001,1
+PID-rueda,2.36,impulso_Nms,0.009750000000000002,0
+PID-rueda,2.36,impulso_Nms,0.01,0
+PID-rueda,2.36,impulso_Nms,0.012,0
+PID-rueda,2.36,impulso_Nms,0.014,0
+PID-rueda,2.36,impulso_Nms,0.016,0
+PID-rueda,2.36,impulso_Nms,0.018000000000000002,0
+PID-rueda,2.36,impulso_Nms,0.02,0
+PID-rueda,2.36,impulso_Nms,0.022,0
+PID-rueda,2.36,impulso_Nms,0.024,0
+PID-rueda,2.36,impulso_Nms,0.026000000000000002,0
+PID-rueda,2.36,impulso_Nms,0.028,0
+PID-rueda,2.36,impulso_Nms,0.03,0
+PID-rueda,2.36,impulso_Nms,0.032,0
+PID-rueda,2.36,impulso_Nms,0.034,0
+PID-rueda,2.36,impulso_Nms,0.036000000000000004,0
+PID-rueda,2.36,impulso_Nms,0.038,0
+PID-rueda,2.36,impulso_Nms,0.04,0
+PID-rueda,2.36,impulso_Nms,0.042,0
+PID-rueda,2.36,impulso_Nms,0.044,0
+PID-rueda,2.36,impulso_Nms,0.046,0
+PID-rueda,2.36,impulso_Nms,0.048,0
+PID-rueda,2.36,impulso_Nms,0.05,0
+PID-rueda,2.36,impulso_Nms,0.052000000000000005,0
+PID-rueda,2.36,impulso_Nms,0.054,0
+PID-rueda,2.36,impulso_Nms,0.056,0
+PID-rueda,2.36,impulso_Nms,0.058,0
+PID-rueda,2.36,impulso_Nms,0.06,0
+PID-rueda,2.36,impulso_Nms,0.062,0
+PID-rueda,2.36,impulso_Nms,0.064,0
+PID-rueda,2.36,impulso_Nms,0.066,0
+PID-rueda,2.36,impulso_Nms,0.068,0
+PID-rueda,2.36,impulso_Nms,0.07,0
+PID-rueda,2.36,impulso_Nms,0.07200000000000001,0
+PID-rueda,2.36,impulso_Nms,0.074,0
+PID-rueda,2.36,impulso_Nms,0.076,0
+PID-rueda,2.36,impulso_Nms,0.078,0
+PID-rueda,2.36,impulso_Nms,0.08,0
+PID-rueda,2.36,impulso_Nms,0.082,0
+PID-rueda,2.36,impulso_Nms,0.084,0
+PID-rueda,2.36,impulso_Nms,0.08600000000000001,0
+PID-rueda,2.36,impulso_Nms,0.088,0
+PID-rueda,2.36,impulso_Nms,0.09,0
+PID-rueda,2.36,impulso_Nms,0.092,0
+PID-rueda,2.36,impulso_Nms,0.094,0
+PID-rueda,2.36,impulso_Nms,0.096,0
+PID-rueda,2.36,impulso_Nms,0.098,0
+PID-rueda,2.36,impulso_Nms,0.1,0
+LQR,2.36,angulo_deg,0.0,1
+LQR,2.36,angulo_deg,0.5,1
+LQR,2.36,angulo_deg,1.0,1
+LQR,2.36,angulo_deg,1.5,1
+LQR,2.36,angulo_deg,2.0,1
+LQR,2.36,angulo_deg,2.5,1
+LQR,2.36,angulo_deg,3.0,1
+LQR,2.36,angulo_deg,3.5,1
+LQR,2.36,angulo_deg,4.0,1
+LQR,2.36,angulo_deg,4.05,1
+LQR,2.36,angulo_deg,4.1,1
+LQR,2.36,angulo_deg,4.1499999999999995,1
+LQR,2.36,angulo_deg,4.199999999999999,1
+LQR,2.36,angulo_deg,4.249999999999999,1
+LQR,2.36,angulo_deg,4.299999999999999,1
+LQR,2.36,angulo_deg,4.349999999999999,0
+LQR,2.36,angulo_deg,4.399999999999999,0
+LQR,2.36,angulo_deg,4.449999999999998,0
+LQR,2.36,angulo_deg,4.5,0
+LQR,2.36,angulo_deg,5.0,0
+LQR,2.36,angulo_deg,5.5,0
+LQR,2.36,angulo_deg,6.0,0
+LQR,2.36,angulo_deg,6.5,0
+LQR,2.36,angulo_deg,7.0,0
+LQR,2.36,angulo_deg,7.5,0
+LQR,2.36,angulo_deg,8.0,0
+LQR,2.36,angulo_deg,8.5,0
+LQR,2.36,angulo_deg,9.0,0
+LQR,2.36,angulo_deg,9.5,0
+LQR,2.36,angulo_deg,10.0,0
+LQR,2.36,angulo_deg,10.5,0
+LQR,2.36,angulo_deg,11.0,0
+LQR,2.36,angulo_deg,11.5,0
+LQR,2.36,angulo_deg,12.0,0
+LQR,2.36,angulo_deg,12.5,0
+LQR,2.36,angulo_deg,13.0,0
+LQR,2.36,angulo_deg,13.5,0
+LQR,2.36,angulo_deg,14.0,0
+LQR,2.36,angulo_deg,14.5,0
+LQR,2.36,angulo_deg,15.0,0
+LQR,2.36,angulo_deg,15.5,0
+LQR,2.36,angulo_deg,16.0,0
+LQR,2.36,angulo_deg,16.5,0
+LQR,2.36,angulo_deg,17.0,0
+LQR,2.36,angulo_deg,17.5,0
+LQR,2.36,angulo_deg,18.0,0
+LQR,2.36,angulo_deg,18.5,0
+LQR,2.36,angulo_deg,19.0,0
+LQR,2.36,angulo_deg,19.5,0
+LQR,2.36,angulo_deg,20.0,0
+LQR,2.36,angulo_deg,20.5,0
+LQR,2.36,angulo_deg,21.0,0
+LQR,2.36,angulo_deg,21.5,0
+LQR,2.36,angulo_deg,22.0,0
+LQR,2.36,angulo_deg,22.5,0
+LQR,2.36,angulo_deg,23.0,0
+LQR,2.36,angulo_deg,23.5,0
+LQR,2.36,angulo_deg,24.0,0
+LQR,2.36,angulo_deg,24.5,0
+LQR,2.36,angulo_deg,25.0,0
+LQR,2.36,angulo_deg,25.5,0
+LQR,2.36,angulo_deg,26.0,0
+LQR,2.36,angulo_deg,26.5,0
+LQR,2.36,angulo_deg,27.0,0
+LQR,2.36,angulo_deg,27.5,0
+LQR,2.36,angulo_deg,28.0,0
+LQR,2.36,angulo_deg,28.5,0
+LQR,2.36,angulo_deg,29.0,0
+LQR,2.36,angulo_deg,29.5,0
+LQR,2.36,angulo_deg,30.0,0
+LQR,2.36,angulo_deg,30.5,0
+LQR,2.36,angulo_deg,31.0,0
+LQR,2.36,angulo_deg,31.5,0
+LQR,2.36,angulo_deg,32.0,0
+LQR,2.36,angulo_deg,32.5,0
+LQR,2.36,angulo_deg,33.0,0
+LQR,2.36,angulo_deg,33.5,0
+LQR,2.36,angulo_deg,34.0,0
+LQR,2.36,angulo_deg,34.5,0
+LQR,2.36,angulo_deg,35.0,0
+LQR,2.36,angulo_deg,35.5,0
+LQR,2.36,angulo_deg,36.0,0
+LQR,2.36,angulo_deg,36.5,0
+LQR,2.36,angulo_deg,37.0,0
+LQR,2.36,angulo_deg,37.5,0
+LQR,2.36,angulo_deg,38.0,0
+LQR,2.36,angulo_deg,38.5,0
+LQR,2.36,angulo_deg,39.0,0
+LQR,2.36,angulo_deg,39.5,0
+LQR,2.36,angulo_deg,40.0,0
+LQR,2.36,angulo_deg,40.5,0
+LQR,2.36,angulo_deg,41.0,0
+LQR,2.36,angulo_deg,41.5,0
+LQR,2.36,angulo_deg,42.0,0
+LQR,2.36,angulo_deg,42.5,0
+LQR,2.36,angulo_deg,43.0,0
+LQR,2.36,angulo_deg,43.5,0
+LQR,2.36,angulo_deg,44.0,0
+LQR,2.36,angulo_deg,44.5,0
+LQR,2.36,impulso_Nms,0.0,1
+LQR,2.36,impulso_Nms,0.002,1
+LQR,2.36,impulso_Nms,0.004,1
+LQR,2.36,impulso_Nms,0.006,1
+LQR,2.36,impulso_Nms,0.008,1
+LQR,2.36,impulso_Nms,0.00825,1
+LQR,2.36,impulso_Nms,0.0085,1
+LQR,2.36,impulso_Nms,0.00875,1
+LQR,2.36,impulso_Nms,0.009000000000000001,0
+LQR,2.36,impulso_Nms,0.009250000000000001,0
+LQR,2.36,impulso_Nms,0.009500000000000001,0
+LQR,2.36,impulso_Nms,0.009750000000000002,0
+LQR,2.36,impulso_Nms,0.01,0
+LQR,2.36,impulso_Nms,0.012,0
+LQR,2.36,impulso_Nms,0.014,0
+LQR,2.36,impulso_Nms,0.016,0
+LQR,2.36,impulso_Nms,0.018000000000000002,0
+LQR,2.36,impulso_Nms,0.02,0
+LQR,2.36,impulso_Nms,0.022,0
+LQR,2.36,impulso_Nms,0.024,0
+LQR,2.36,impulso_Nms,0.026000000000000002,0
+LQR,2.36,impulso_Nms,0.028,0
+LQR,2.36,impulso_Nms,0.03,0
+LQR,2.36,impulso_Nms,0.032,0
+LQR,2.36,impulso_Nms,0.034,0
+LQR,2.36,impulso_Nms,0.036000000000000004,0
+LQR,2.36,impulso_Nms,0.038,0
+LQR,2.36,impulso_Nms,0.04,0
+LQR,2.36,impulso_Nms,0.042,0
+LQR,2.36,impulso_Nms,0.044,0
+LQR,2.36,impulso_Nms,0.046,0
+LQR,2.36,impulso_Nms,0.048,0
+LQR,2.36,impulso_Nms,0.05,0
+LQR,2.36,impulso_Nms,0.052000000000000005,0
+LQR,2.36,impulso_Nms,0.054,0
+LQR,2.36,impulso_Nms,0.056,0
+LQR,2.36,impulso_Nms,0.058,0
+LQR,2.36,impulso_Nms,0.06,0
+LQR,2.36,impulso_Nms,0.062,0
+LQR,2.36,impulso_Nms,0.064,0
+LQR,2.36,impulso_Nms,0.066,0
+LQR,2.36,impulso_Nms,0.068,0
+LQR,2.36,impulso_Nms,0.07,0
+LQR,2.36,impulso_Nms,0.07200000000000001,0
+LQR,2.36,impulso_Nms,0.074,0
+LQR,2.36,impulso_Nms,0.076,0
+LQR,2.36,impulso_Nms,0.078,0
+LQR,2.36,impulso_Nms,0.08,0
+LQR,2.36,impulso_Nms,0.082,0
+LQR,2.36,impulso_Nms,0.084,0
+LQR,2.36,impulso_Nms,0.08600000000000001,0
+LQR,2.36,impulso_Nms,0.088,0
+LQR,2.36,impulso_Nms,0.09,0
+LQR,2.36,impulso_Nms,0.092,0
+LQR,2.36,impulso_Nms,0.094,0
+LQR,2.36,impulso_Nms,0.096,0
+LQR,2.36,impulso_Nms,0.098,0
+LQR,2.36,impulso_Nms,0.1,0
+LQI,2.36,angulo_deg,0.0,1
+LQI,2.36,angulo_deg,0.5,1
+LQI,2.36,angulo_deg,1.0,1
+LQI,2.36,angulo_deg,1.5,1
+LQI,2.36,angulo_deg,2.0,1
+LQI,2.36,angulo_deg,2.5,1
+LQI,2.36,angulo_deg,2.55,1
+LQI,2.36,angulo_deg,2.5999999999999996,1
+LQI,2.36,angulo_deg,2.6499999999999995,1
+LQI,2.36,angulo_deg,2.6999999999999993,1
+LQI,2.36,angulo_deg,2.749999999999999,0
+LQI,2.36,angulo_deg,2.799999999999999,0
+LQI,2.36,angulo_deg,2.8499999999999988,0
+LQI,2.36,angulo_deg,2.8999999999999986,0
+LQI,2.36,angulo_deg,2.9499999999999984,0
+LQI,2.36,angulo_deg,3.0,0
+LQI,2.36,angulo_deg,3.5,0
+LQI,2.36,angulo_deg,4.0,0
+LQI,2.36,angulo_deg,4.5,0
+LQI,2.36,angulo_deg,5.0,0
+LQI,2.36,angulo_deg,5.5,0
+LQI,2.36,angulo_deg,6.0,0
+LQI,2.36,angulo_deg,6.5,0
+LQI,2.36,angulo_deg,7.0,0
+LQI,2.36,angulo_deg,7.5,0
+LQI,2.36,angulo_deg,8.0,0
+LQI,2.36,angulo_deg,8.5,0
+LQI,2.36,angulo_deg,9.0,0
+LQI,2.36,angulo_deg,9.5,0
+LQI,2.36,angulo_deg,10.0,0
+LQI,2.36,angulo_deg,10.5,0
+LQI,2.36,angulo_deg,11.0,0
+LQI,2.36,angulo_deg,11.5,0
+LQI,2.36,angulo_deg,12.0,0
+LQI,2.36,angulo_deg,12.5,0
+LQI,2.36,angulo_deg,13.0,0
+LQI,2.36,angulo_deg,13.5,0
+LQI,2.36,angulo_deg,14.0,0
+LQI,2.36,angulo_deg,14.5,0
+LQI,2.36,angulo_deg,15.0,0
+LQI,2.36,angulo_deg,15.5,0
+LQI,2.36,angulo_deg,16.0,0
+LQI,2.36,angulo_deg,16.5,0
+LQI,2.36,angulo_deg,17.0,0
+LQI,2.36,angulo_deg,17.5,0
+LQI,2.36,angulo_deg,18.0,0
+LQI,2.36,angulo_deg,18.5,0
+LQI,2.36,angulo_deg,19.0,0
+LQI,2.36,angulo_deg,19.5,0
+LQI,2.36,angulo_deg,20.0,0
+LQI,2.36,angulo_deg,20.5,0
+LQI,2.36,angulo_deg,21.0,0
+LQI,2.36,angulo_deg,21.5,0
+LQI,2.36,angulo_deg,22.0,0
+LQI,2.36,angulo_deg,22.5,0
+LQI,2.36,angulo_deg,23.0,0
+LQI,2.36,angulo_deg,23.5,0
+LQI,2.36,angulo_deg,24.0,0
+LQI,2.36,angulo_deg,24.5,0
+LQI,2.36,angulo_deg,25.0,0
+LQI,2.36,angulo_deg,25.5,0
+LQI,2.36,angulo_deg,26.0,0
+LQI,2.36,angulo_deg,26.5,0
+LQI,2.36,angulo_deg,27.0,0
+LQI,2.36,angulo_deg,27.5,0
+LQI,2.36,angulo_deg,28.0,0
+LQI,2.36,angulo_deg,28.5,0
+LQI,2.36,angulo_deg,29.0,0
+LQI,2.36,angulo_deg,29.5,0
+LQI,2.36,angulo_deg,30.0,0
+LQI,2.36,angulo_deg,30.5,0
+LQI,2.36,angulo_deg,31.0,0
+LQI,2.36,angulo_deg,31.5,0
+LQI,2.36,angulo_deg,32.0,0
+LQI,2.36,angulo_deg,32.5,0
+LQI,2.36,angulo_deg,33.0,0
+LQI,2.36,angulo_deg,33.5,0
+LQI,2.36,angulo_deg,34.0,0
+LQI,2.36,angulo_deg,34.5,0
+LQI,2.36,angulo_deg,35.0,0
+LQI,2.36,angulo_deg,35.5,0
+LQI,2.36,angulo_deg,36.0,0
+LQI,2.36,angulo_deg,36.5,0
+LQI,2.36,angulo_deg,37.0,0
+LQI,2.36,angulo_deg,37.5,0
+LQI,2.36,angulo_deg,38.0,0
+LQI,2.36,angulo_deg,38.5,0
+LQI,2.36,angulo_deg,39.0,0
+LQI,2.36,angulo_deg,39.5,0
+LQI,2.36,angulo_deg,40.0,0
+LQI,2.36,angulo_deg,40.5,0
+LQI,2.36,angulo_deg,41.0,0
+LQI,2.36,angulo_deg,41.5,0
+LQI,2.36,angulo_deg,42.0,0
+LQI,2.36,angulo_deg,42.5,0
+LQI,2.36,angulo_deg,43.0,0
+LQI,2.36,angulo_deg,43.5,0
+LQI,2.36,angulo_deg,44.0,0
+LQI,2.36,angulo_deg,44.5,0
+LQI,2.36,impulso_Nms,0.0,1
+LQI,2.36,impulso_Nms,0.002,1
+LQI,2.36,impulso_Nms,0.004,1
+LQI,2.36,impulso_Nms,0.00425,1
+LQI,2.36,impulso_Nms,0.0045000000000000005,1
+LQI,2.36,impulso_Nms,0.004750000000000001,1
+LQI,2.36,impulso_Nms,0.005000000000000001,1
+LQI,2.36,impulso_Nms,0.005250000000000001,1
+LQI,2.36,impulso_Nms,0.005500000000000001,1
+LQI,2.36,impulso_Nms,0.005750000000000002,1
+LQI,2.36,impulso_Nms,0.006,0
+LQI,2.36,impulso_Nms,0.008,0
+LQI,2.36,impulso_Nms,0.01,0
+LQI,2.36,impulso_Nms,0.012,0
+LQI,2.36,impulso_Nms,0.014,0
+LQI,2.36,impulso_Nms,0.016,0
+LQI,2.36,impulso_Nms,0.018000000000000002,0
+LQI,2.36,impulso_Nms,0.02,0
+LQI,2.36,impulso_Nms,0.022,0
+LQI,2.36,impulso_Nms,0.024,0
+LQI,2.36,impulso_Nms,0.026000000000000002,0
+LQI,2.36,impulso_Nms,0.028,0
+LQI,2.36,impulso_Nms,0.03,0
+LQI,2.36,impulso_Nms,0.032,0
+LQI,2.36,impulso_Nms,0.034,0
+LQI,2.36,impulso_Nms,0.036000000000000004,0
+LQI,2.36,impulso_Nms,0.038,0
+LQI,2.36,impulso_Nms,0.04,0
+LQI,2.36,impulso_Nms,0.042,0
+LQI,2.36,impulso_Nms,0.044,0
+LQI,2.36,impulso_Nms,0.046,0
+LQI,2.36,impulso_Nms,0.048,0
+LQI,2.36,impulso_Nms,0.05,0
+LQI,2.36,impulso_Nms,0.052000000000000005,0
+LQI,2.36,impulso_Nms,0.054,0
+LQI,2.36,impulso_Nms,0.056,0
+LQI,2.36,impulso_Nms,0.058,0
+LQI,2.36,impulso_Nms,0.06,0
+LQI,2.36,impulso_Nms,0.062,0
+LQI,2.36,impulso_Nms,0.064,0
+LQI,2.36,impulso_Nms,0.066,0
+LQI,2.36,impulso_Nms,0.068,0
+LQI,2.36,impulso_Nms,0.07,0
+LQI,2.36,impulso_Nms,0.07200000000000001,0
+LQI,2.36,impulso_Nms,0.074,0
+LQI,2.36,impulso_Nms,0.076,0
+LQI,2.36,impulso_Nms,0.078,0
+LQI,2.36,impulso_Nms,0.08,0
+LQI,2.36,impulso_Nms,0.082,0
+LQI,2.36,impulso_Nms,0.084,0
+LQI,2.36,impulso_Nms,0.08600000000000001,0
+LQI,2.36,impulso_Nms,0.088,0
+LQI,2.36,impulso_Nms,0.09,0
+LQI,2.36,impulso_Nms,0.092,0
+LQI,2.36,impulso_Nms,0.094,0
+LQI,2.36,impulso_Nms,0.096,0
+LQI,2.36,impulso_Nms,0.098,0
+LQI,2.36,impulso_Nms,0.1,0
+PID,5.0,angulo_deg,0.0,1
+PID,5.0,angulo_deg,0.5,1
+PID,5.0,angulo_deg,1.0,1
+PID,5.0,angulo_deg,1.5,1
+PID,5.0,angulo_deg,2.0,1
+PID,5.0,angulo_deg,2.5,1
+PID,5.0,angulo_deg,3.0,1
+PID,5.0,angulo_deg,3.5,1
+PID,5.0,angulo_deg,4.0,1
+PID,5.0,angulo_deg,4.5,1
+PID,5.0,angulo_deg,5.0,1
+PID,5.0,angulo_deg,5.5,1
+PID,5.0,angulo_deg,6.0,1
+PID,5.0,angulo_deg,6.5,1
+PID,5.0,angulo_deg,7.0,1
+PID,5.0,angulo_deg,7.5,1
+PID,5.0,angulo_deg,8.0,1
+PID,5.0,angulo_deg,8.5,1
+PID,5.0,angulo_deg,9.0,1
+PID,5.0,angulo_deg,9.5,1
+PID,5.0,angulo_deg,10.0,1
+PID,5.0,angulo_deg,10.05,1
+PID,5.0,angulo_deg,10.100000000000001,1
+PID,5.0,angulo_deg,10.150000000000002,1
+PID,5.0,angulo_deg,10.200000000000003,1
+PID,5.0,angulo_deg,10.250000000000004,1
+PID,5.0,angulo_deg,10.300000000000004,1
+PID,5.0,angulo_deg,10.350000000000005,0
+PID,5.0,angulo_deg,10.400000000000006,0
+PID,5.0,angulo_deg,10.450000000000006,0
+PID,5.0,angulo_deg,10.5,0
+PID,5.0,angulo_deg,11.0,0
+PID,5.0,angulo_deg,11.5,0
+PID,5.0,angulo_deg,12.0,0
+PID,5.0,angulo_deg,12.5,0
+PID,5.0,angulo_deg,13.0,0
+PID,5.0,angulo_deg,13.5,0
+PID,5.0,angulo_deg,14.0,0
+PID,5.0,angulo_deg,14.5,0
+PID,5.0,angulo_deg,15.0,0
+PID,5.0,angulo_deg,15.5,0
+PID,5.0,angulo_deg,16.0,0
+PID,5.0,angulo_deg,16.5,0
+PID,5.0,angulo_deg,17.0,0
+PID,5.0,angulo_deg,17.5,0
+PID,5.0,angulo_deg,18.0,0
+PID,5.0,angulo_deg,18.5,0
+PID,5.0,angulo_deg,19.0,0
+PID,5.0,angulo_deg,19.5,0
+PID,5.0,angulo_deg,20.0,0
+PID,5.0,angulo_deg,20.5,0
+PID,5.0,angulo_deg,21.0,0
+PID,5.0,angulo_deg,21.5,0
+PID,5.0,angulo_deg,22.0,0
+PID,5.0,angulo_deg,22.5,0
+PID,5.0,angulo_deg,23.0,0
+PID,5.0,angulo_deg,23.5,0
+PID,5.0,angulo_deg,24.0,0
+PID,5.0,angulo_deg,24.5,0
+PID,5.0,angulo_deg,25.0,0
+PID,5.0,angulo_deg,25.5,0
+PID,5.0,angulo_deg,26.0,0
+PID,5.0,angulo_deg,26.5,0
+PID,5.0,angulo_deg,27.0,0
+PID,5.0,angulo_deg,27.5,0
+PID,5.0,angulo_deg,28.0,0
+PID,5.0,angulo_deg,28.5,0
+PID,5.0,angulo_deg,29.0,0
+PID,5.0,angulo_deg,29.5,0
+PID,5.0,angulo_deg,30.0,0
+PID,5.0,angulo_deg,30.5,0
+PID,5.0,angulo_deg,31.0,0
+PID,5.0,angulo_deg,31.5,0
+PID,5.0,angulo_deg,32.0,0
+PID,5.0,angulo_deg,32.5,0
+PID,5.0,angulo_deg,33.0,0
+PID,5.0,angulo_deg,33.5,0
+PID,5.0,angulo_deg,34.0,0
+PID,5.0,angulo_deg,34.5,0
+PID,5.0,angulo_deg,35.0,0
+PID,5.0,angulo_deg,35.5,0
+PID,5.0,angulo_deg,36.0,0
+PID,5.0,angulo_deg,36.5,0
+PID,5.0,angulo_deg,37.0,0
+PID,5.0,angulo_deg,37.5,0
+PID,5.0,angulo_deg,38.0,0
+PID,5.0,angulo_deg,38.5,0
+PID,5.0,angulo_deg,39.0,0
+PID,5.0,angulo_deg,39.5,0
+PID,5.0,angulo_deg,40.0,0
+PID,5.0,angulo_deg,40.5,0
+PID,5.0,angulo_deg,41.0,0
+PID,5.0,angulo_deg,41.5,0
+PID,5.0,angulo_deg,42.0,0
+PID,5.0,angulo_deg,42.5,0
+PID,5.0,angulo_deg,43.0,0
+PID,5.0,angulo_deg,43.5,0
+PID,5.0,angulo_deg,44.0,0
+PID,5.0,angulo_deg,44.5,0
+PID,5.0,impulso_Nms,0.0,1
+PID,5.0,impulso_Nms,0.002,1
+PID,5.0,impulso_Nms,0.004,1
+PID,5.0,impulso_Nms,0.006,1
+PID,5.0,impulso_Nms,0.008,1
+PID,5.0,impulso_Nms,0.01,1
+PID,5.0,impulso_Nms,0.012,1
+PID,5.0,impulso_Nms,0.014,1
+PID,5.0,impulso_Nms,0.016,1
+PID,5.0,impulso_Nms,0.018000000000000002,1
+PID,5.0,impulso_Nms,0.02,1
+PID,5.0,impulso_Nms,0.02025,1
+PID,5.0,impulso_Nms,0.0205,0
+PID,5.0,impulso_Nms,0.02075,0
+PID,5.0,impulso_Nms,0.021,0
+PID,5.0,impulso_Nms,0.02125,0
+PID,5.0,impulso_Nms,0.021500000000000002,0
+PID,5.0,impulso_Nms,0.021750000000000002,0
+PID,5.0,impulso_Nms,0.022,0
+PID,5.0,impulso_Nms,0.024,0
+PID,5.0,impulso_Nms,0.026000000000000002,0
+PID,5.0,impulso_Nms,0.028,0
+PID,5.0,impulso_Nms,0.03,0
+PID,5.0,impulso_Nms,0.032,0
+PID,5.0,impulso_Nms,0.034,0
+PID,5.0,impulso_Nms,0.036000000000000004,0
+PID,5.0,impulso_Nms,0.038,0
+PID,5.0,impulso_Nms,0.04,0
+PID,5.0,impulso_Nms,0.042,0
+PID,5.0,impulso_Nms,0.044,0
+PID,5.0,impulso_Nms,0.046,0
+PID,5.0,impulso_Nms,0.048,0
+PID,5.0,impulso_Nms,0.05,0
+PID,5.0,impulso_Nms,0.052000000000000005,0
+PID,5.0,impulso_Nms,0.054,0
+PID,5.0,impulso_Nms,0.056,0
+PID,5.0,impulso_Nms,0.058,0
+PID,5.0,impulso_Nms,0.06,0
+PID,5.0,impulso_Nms,0.062,0
+PID,5.0,impulso_Nms,0.064,0
+PID,5.0,impulso_Nms,0.066,0
+PID,5.0,impulso_Nms,0.068,0
+PID,5.0,impulso_Nms,0.07,0
+PID,5.0,impulso_Nms,0.07200000000000001,0
+PID,5.0,impulso_Nms,0.074,0
+PID,5.0,impulso_Nms,0.076,0
+PID,5.0,impulso_Nms,0.078,0
+PID,5.0,impulso_Nms,0.08,0
+PID,5.0,impulso_Nms,0.082,0
+PID,5.0,impulso_Nms,0.084,0
+PID,5.0,impulso_Nms,0.08600000000000001,0
+PID,5.0,impulso_Nms,0.088,0
+PID,5.0,impulso_Nms,0.09,0
+PID,5.0,impulso_Nms,0.092,0
+PID,5.0,impulso_Nms,0.094,0
+PID,5.0,impulso_Nms,0.096,0
+PID,5.0,impulso_Nms,0.098,0
+PID,5.0,impulso_Nms,0.1,0
+PID-rueda,5.0,angulo_deg,0.0,1
+PID-rueda,5.0,angulo_deg,0.5,1
+PID-rueda,5.0,angulo_deg,1.0,1
+PID-rueda,5.0,angulo_deg,1.5,1
+PID-rueda,5.0,angulo_deg,2.0,1
+PID-rueda,5.0,angulo_deg,2.5,1
+PID-rueda,5.0,angulo_deg,3.0,1
+PID-rueda,5.0,angulo_deg,3.5,1
+PID-rueda,5.0,angulo_deg,4.0,1
+PID-rueda,5.0,angulo_deg,4.5,1
+PID-rueda,5.0,angulo_deg,5.0,1
+PID-rueda,5.0,angulo_deg,5.5,1
+PID-rueda,5.0,angulo_deg,6.0,1
+PID-rueda,5.0,angulo_deg,6.5,1
+PID-rueda,5.0,angulo_deg,7.0,1
+PID-rueda,5.0,angulo_deg,7.5,1
+PID-rueda,5.0,angulo_deg,8.0,1
+PID-rueda,5.0,angulo_deg,8.5,1
+PID-rueda,5.0,angulo_deg,9.0,1
+PID-rueda,5.0,angulo_deg,9.5,1
+PID-rueda,5.0,angulo_deg,10.0,1
+PID-rueda,5.0,angulo_deg,10.05,1
+PID-rueda,5.0,angulo_deg,10.100000000000001,1
+PID-rueda,5.0,angulo_deg,10.150000000000002,1
+PID-rueda,5.0,angulo_deg,10.200000000000003,1
+PID-rueda,5.0,angulo_deg,10.250000000000004,1
+PID-rueda,5.0,angulo_deg,10.300000000000004,1
+PID-rueda,5.0,angulo_deg,10.350000000000005,1
+PID-rueda,5.0,angulo_deg,10.400000000000006,0
+PID-rueda,5.0,angulo_deg,10.450000000000006,0
+PID-rueda,5.0,angulo_deg,10.5,0
+PID-rueda,5.0,angulo_deg,11.0,0
+PID-rueda,5.0,angulo_deg,11.5,0
+PID-rueda,5.0,angulo_deg,12.0,0
+PID-rueda,5.0,angulo_deg,12.5,0
+PID-rueda,5.0,angulo_deg,13.0,0
+PID-rueda,5.0,angulo_deg,13.5,0
+PID-rueda,5.0,angulo_deg,14.0,0
+PID-rueda,5.0,angulo_deg,14.5,0
+PID-rueda,5.0,angulo_deg,15.0,0
+PID-rueda,5.0,angulo_deg,15.5,0
+PID-rueda,5.0,angulo_deg,16.0,0
+PID-rueda,5.0,angulo_deg,16.5,0
+PID-rueda,5.0,angulo_deg,17.0,0
+PID-rueda,5.0,angulo_deg,17.5,0
+PID-rueda,5.0,angulo_deg,18.0,0
+PID-rueda,5.0,angulo_deg,18.5,0
+PID-rueda,5.0,angulo_deg,19.0,0
+PID-rueda,5.0,angulo_deg,19.5,0
+PID-rueda,5.0,angulo_deg,20.0,0
+PID-rueda,5.0,angulo_deg,20.5,0
+PID-rueda,5.0,angulo_deg,21.0,0
+PID-rueda,5.0,angulo_deg,21.5,0
+PID-rueda,5.0,angulo_deg,22.0,0
+PID-rueda,5.0,angulo_deg,22.5,0
+PID-rueda,5.0,angulo_deg,23.0,0
+PID-rueda,5.0,angulo_deg,23.5,0
+PID-rueda,5.0,angulo_deg,24.0,0
+PID-rueda,5.0,angulo_deg,24.5,0
+PID-rueda,5.0,angulo_deg,25.0,0
+PID-rueda,5.0,angulo_deg,25.5,0
+PID-rueda,5.0,angulo_deg,26.0,0
+PID-rueda,5.0,angulo_deg,26.5,0
+PID-rueda,5.0,angulo_deg,27.0,0
+PID-rueda,5.0,angulo_deg,27.5,0
+PID-rueda,5.0,angulo_deg,28.0,0
+PID-rueda,5.0,angulo_deg,28.5,0
+PID-rueda,5.0,angulo_deg,29.0,0
+PID-rueda,5.0,angulo_deg,29.5,0
+PID-rueda,5.0,angulo_deg,30.0,0
+PID-rueda,5.0,angulo_deg,30.5,0
+PID-rueda,5.0,angulo_deg,31.0,0
+PID-rueda,5.0,angulo_deg,31.5,0
+PID-rueda,5.0,angulo_deg,32.0,0
+PID-rueda,5.0,angulo_deg,32.5,0
+PID-rueda,5.0,angulo_deg,33.0,0
+PID-rueda,5.0,angulo_deg,33.5,0
+PID-rueda,5.0,angulo_deg,34.0,0
+PID-rueda,5.0,angulo_deg,34.5,0
+PID-rueda,5.0,angulo_deg,35.0,0
+PID-rueda,5.0,angulo_deg,35.5,0
+PID-rueda,5.0,angulo_deg,36.0,0
+PID-rueda,5.0,angulo_deg,36.5,0
+PID-rueda,5.0,angulo_deg,37.0,0
+PID-rueda,5.0,angulo_deg,37.5,0
+PID-rueda,5.0,angulo_deg,38.0,0
+PID-rueda,5.0,angulo_deg,38.5,0
+PID-rueda,5.0,angulo_deg,39.0,0
+PID-rueda,5.0,angulo_deg,39.5,0
+PID-rueda,5.0,angulo_deg,40.0,0
+PID-rueda,5.0,angulo_deg,40.5,0
+PID-rueda,5.0,angulo_deg,41.0,0
+PID-rueda,5.0,angulo_deg,41.5,0
+PID-rueda,5.0,angulo_deg,42.0,0
+PID-rueda,5.0,angulo_deg,42.5,0
+PID-rueda,5.0,angulo_deg,43.0,0
+PID-rueda,5.0,angulo_deg,43.5,0
+PID-rueda,5.0,angulo_deg,44.0,0
+PID-rueda,5.0,angulo_deg,44.5,0
+PID-rueda,5.0,impulso_Nms,0.0,1
+PID-rueda,5.0,impulso_Nms,0.002,1
+PID-rueda,5.0,impulso_Nms,0.004,1
+PID-rueda,5.0,impulso_Nms,0.006,1
+PID-rueda,5.0,impulso_Nms,0.008,1
+PID-rueda,5.0,impulso_Nms,0.01,1
+PID-rueda,5.0,impulso_Nms,0.012,1
+PID-rueda,5.0,impulso_Nms,0.014,1
+PID-rueda,5.0,impulso_Nms,0.016,1
+PID-rueda,5.0,impulso_Nms,0.018000000000000002,1
+PID-rueda,5.0,impulso_Nms,0.02,1
+PID-rueda,5.0,impulso_Nms,0.02025,1
+PID-rueda,5.0,impulso_Nms,0.0205,0
+PID-rueda,5.0,impulso_Nms,0.02075,0
+PID-rueda,5.0,impulso_Nms,0.021,0
+PID-rueda,5.0,impulso_Nms,0.02125,0
+PID-rueda,5.0,impulso_Nms,0.021500000000000002,0
+PID-rueda,5.0,impulso_Nms,0.021750000000000002,0
+PID-rueda,5.0,impulso_Nms,0.022,0
+PID-rueda,5.0,impulso_Nms,0.024,0
+PID-rueda,5.0,impulso_Nms,0.026000000000000002,0
+PID-rueda,5.0,impulso_Nms,0.028,0
+PID-rueda,5.0,impulso_Nms,0.03,0
+PID-rueda,5.0,impulso_Nms,0.032,0
+PID-rueda,5.0,impulso_Nms,0.034,0
+PID-rueda,5.0,impulso_Nms,0.036000000000000004,0
+PID-rueda,5.0,impulso_Nms,0.038,0
+PID-rueda,5.0,impulso_Nms,0.04,0
+PID-rueda,5.0,impulso_Nms,0.042,0
+PID-rueda,5.0,impulso_Nms,0.044,0
+PID-rueda,5.0,impulso_Nms,0.046,0
+PID-rueda,5.0,impulso_Nms,0.048,0
+PID-rueda,5.0,impulso_Nms,0.05,0
+PID-rueda,5.0,impulso_Nms,0.052000000000000005,0
+PID-rueda,5.0,impulso_Nms,0.054,0
+PID-rueda,5.0,impulso_Nms,0.056,0
+PID-rueda,5.0,impulso_Nms,0.058,0
+PID-rueda,5.0,impulso_Nms,0.06,0
+PID-rueda,5.0,impulso_Nms,0.062,0
+PID-rueda,5.0,impulso_Nms,0.064,0
+PID-rueda,5.0,impulso_Nms,0.066,0
+PID-rueda,5.0,impulso_Nms,0.068,0
+PID-rueda,5.0,impulso_Nms,0.07,0
+PID-rueda,5.0,impulso_Nms,0.07200000000000001,0
+PID-rueda,5.0,impulso_Nms,0.074,0
+PID-rueda,5.0,impulso_Nms,0.076,0
+PID-rueda,5.0,impulso_Nms,0.078,0
+PID-rueda,5.0,impulso_Nms,0.08,0
+PID-rueda,5.0,impulso_Nms,0.082,0
+PID-rueda,5.0,impulso_Nms,0.084,0
+PID-rueda,5.0,impulso_Nms,0.08600000000000001,0
+PID-rueda,5.0,impulso_Nms,0.088,0
+PID-rueda,5.0,impulso_Nms,0.09,0
+PID-rueda,5.0,impulso_Nms,0.092,0
+PID-rueda,5.0,impulso_Nms,0.094,0
+PID-rueda,5.0,impulso_Nms,0.096,0
+PID-rueda,5.0,impulso_Nms,0.098,0
+PID-rueda,5.0,impulso_Nms,0.1,0
+LQR,5.0,angulo_deg,0.0,1
+LQR,5.0,angulo_deg,0.5,1
+LQR,5.0,angulo_deg,1.0,1
+LQR,5.0,angulo_deg,1.5,1
+LQR,5.0,angulo_deg,2.0,1
+LQR,5.0,angulo_deg,2.5,1
+LQR,5.0,angulo_deg,3.0,1
+LQR,5.0,angulo_deg,3.5,1
+LQR,5.0,angulo_deg,4.0,1
+LQR,5.0,angulo_deg,4.5,1
+LQR,5.0,angulo_deg,5.0,1
+LQR,5.0,angulo_deg,5.5,1
+LQR,5.0,angulo_deg,6.0,1
+LQR,5.0,angulo_deg,6.5,1
+LQR,5.0,angulo_deg,7.0,1
+LQR,5.0,angulo_deg,7.5,1
+LQR,5.0,angulo_deg,8.0,1
+LQR,5.0,angulo_deg,8.5,1
+LQR,5.0,angulo_deg,9.0,1
+LQR,5.0,angulo_deg,9.05,1
+LQR,5.0,angulo_deg,9.100000000000001,1
+LQR,5.0,angulo_deg,9.150000000000002,1
+LQR,5.0,angulo_deg,9.200000000000003,0
+LQR,5.0,angulo_deg,9.250000000000004,0
+LQR,5.0,angulo_deg,9.300000000000004,0
+LQR,5.0,angulo_deg,9.350000000000005,0
+LQR,5.0,angulo_deg,9.400000000000006,0
+LQR,5.0,angulo_deg,9.450000000000006,0
+LQR,5.0,angulo_deg,9.5,0
+LQR,5.0,angulo_deg,10.0,0
+LQR,5.0,angulo_deg,10.5,0
+LQR,5.0,angulo_deg,11.0,0
+LQR,5.0,angulo_deg,11.5,0
+LQR,5.0,angulo_deg,12.0,0
+LQR,5.0,angulo_deg,12.5,0
+LQR,5.0,angulo_deg,13.0,0
+LQR,5.0,angulo_deg,13.5,0
+LQR,5.0,angulo_deg,14.0,0
+LQR,5.0,angulo_deg,14.5,0
+LQR,5.0,angulo_deg,15.0,0
+LQR,5.0,angulo_deg,15.5,0
+LQR,5.0,angulo_deg,16.0,0
+LQR,5.0,angulo_deg,16.5,0
+LQR,5.0,angulo_deg,17.0,0
+LQR,5.0,angulo_deg,17.5,0
+LQR,5.0,angulo_deg,18.0,0
+LQR,5.0,angulo_deg,18.5,0
+LQR,5.0,angulo_deg,19.0,0
+LQR,5.0,angulo_deg,19.5,0
+LQR,5.0,angulo_deg,20.0,0
+LQR,5.0,angulo_deg,20.5,0
+LQR,5.0,angulo_deg,21.0,0
+LQR,5.0,angulo_deg,21.5,0
+LQR,5.0,angulo_deg,22.0,0
+LQR,5.0,angulo_deg,22.5,0
+LQR,5.0,angulo_deg,23.0,0
+LQR,5.0,angulo_deg,23.5,0
+LQR,5.0,angulo_deg,24.0,0
+LQR,5.0,angulo_deg,24.5,0
+LQR,5.0,angulo_deg,25.0,0
+LQR,5.0,angulo_deg,25.5,0
+LQR,5.0,angulo_deg,26.0,0
+LQR,5.0,angulo_deg,26.5,0
+LQR,5.0,angulo_deg,27.0,0
+LQR,5.0,angulo_deg,27.5,0
+LQR,5.0,angulo_deg,28.0,0
+LQR,5.0,angulo_deg,28.5,0
+LQR,5.0,angulo_deg,29.0,0
+LQR,5.0,angulo_deg,29.5,0
+LQR,5.0,angulo_deg,30.0,0
+LQR,5.0,angulo_deg,30.5,0
+LQR,5.0,angulo_deg,31.0,0
+LQR,5.0,angulo_deg,31.5,0
+LQR,5.0,angulo_deg,32.0,0
+LQR,5.0,angulo_deg,32.5,0
+LQR,5.0,angulo_deg,33.0,0
+LQR,5.0,angulo_deg,33.5,0
+LQR,5.0,angulo_deg,34.0,0
+LQR,5.0,angulo_deg,34.5,0
+LQR,5.0,angulo_deg,35.0,0
+LQR,5.0,angulo_deg,35.5,0
+LQR,5.0,angulo_deg,36.0,0
+LQR,5.0,angulo_deg,36.5,0
+LQR,5.0,angulo_deg,37.0,0
+LQR,5.0,angulo_deg,37.5,0
+LQR,5.0,angulo_deg,38.0,0
+LQR,5.0,angulo_deg,38.5,0
+LQR,5.0,angulo_deg,39.0,0
+LQR,5.0,angulo_deg,39.5,0
+LQR,5.0,angulo_deg,40.0,0
+LQR,5.0,angulo_deg,40.5,0
+LQR,5.0,angulo_deg,41.0,0
+LQR,5.0,angulo_deg,41.5,0
+LQR,5.0,angulo_deg,42.0,0
+LQR,5.0,angulo_deg,42.5,0
+LQR,5.0,angulo_deg,43.0,0
+LQR,5.0,angulo_deg,43.5,0
+LQR,5.0,angulo_deg,44.0,0
+LQR,5.0,angulo_deg,44.5,0
+LQR,5.0,impulso_Nms,0.0,1
+LQR,5.0,impulso_Nms,0.002,1
+LQR,5.0,impulso_Nms,0.004,1
+LQR,5.0,impulso_Nms,0.006,1
+LQR,5.0,impulso_Nms,0.008,1
+LQR,5.0,impulso_Nms,0.01,1
+LQR,5.0,impulso_Nms,0.012,1
+LQR,5.0,impulso_Nms,0.014,1
+LQR,5.0,impulso_Nms,0.016,1
+LQR,5.0,impulso_Nms,0.018000000000000002,1
+LQR,5.0,impulso_Nms,0.018250000000000002,1
+LQR,5.0,impulso_Nms,0.018500000000000003,1
+LQR,5.0,impulso_Nms,0.018750000000000003,1
+LQR,5.0,impulso_Nms,0.019000000000000003,0
+LQR,5.0,impulso_Nms,0.019250000000000003,0
+LQR,5.0,impulso_Nms,0.019500000000000003,0
+LQR,5.0,impulso_Nms,0.019750000000000004,0
+LQR,5.0,impulso_Nms,0.02,0
+LQR,5.0,impulso_Nms,0.022,0
+LQR,5.0,impulso_Nms,0.024,0
+LQR,5.0,impulso_Nms,0.026000000000000002,0
+LQR,5.0,impulso_Nms,0.028,0
+LQR,5.0,impulso_Nms,0.03,0
+LQR,5.0,impulso_Nms,0.032,0
+LQR,5.0,impulso_Nms,0.034,0
+LQR,5.0,impulso_Nms,0.036000000000000004,0
+LQR,5.0,impulso_Nms,0.038,0
+LQR,5.0,impulso_Nms,0.04,0
+LQR,5.0,impulso_Nms,0.042,0
+LQR,5.0,impulso_Nms,0.044,0
+LQR,5.0,impulso_Nms,0.046,0
+LQR,5.0,impulso_Nms,0.048,0
+LQR,5.0,impulso_Nms,0.05,0
+LQR,5.0,impulso_Nms,0.052000000000000005,0
+LQR,5.0,impulso_Nms,0.054,0
+LQR,5.0,impulso_Nms,0.056,0
+LQR,5.0,impulso_Nms,0.058,0
+LQR,5.0,impulso_Nms,0.06,0
+LQR,5.0,impulso_Nms,0.062,0
+LQR,5.0,impulso_Nms,0.064,0
+LQR,5.0,impulso_Nms,0.066,0
+LQR,5.0,impulso_Nms,0.068,0
+LQR,5.0,impulso_Nms,0.07,0
+LQR,5.0,impulso_Nms,0.07200000000000001,0
+LQR,5.0,impulso_Nms,0.074,0
+LQR,5.0,impulso_Nms,0.076,0
+LQR,5.0,impulso_Nms,0.078,0
+LQR,5.0,impulso_Nms,0.08,0
+LQR,5.0,impulso_Nms,0.082,0
+LQR,5.0,impulso_Nms,0.084,0
+LQR,5.0,impulso_Nms,0.08600000000000001,0
+LQR,5.0,impulso_Nms,0.088,0
+LQR,5.0,impulso_Nms,0.09,0
+LQR,5.0,impulso_Nms,0.092,0
+LQR,5.0,impulso_Nms,0.094,0
+LQR,5.0,impulso_Nms,0.096,0
+LQR,5.0,impulso_Nms,0.098,0
+LQR,5.0,impulso_Nms,0.1,0
+LQI,5.0,angulo_deg,0.0,1
+LQI,5.0,angulo_deg,0.5,1
+LQI,5.0,angulo_deg,1.0,1
+LQI,5.0,angulo_deg,1.5,1
+LQI,5.0,angulo_deg,2.0,1
+LQI,5.0,angulo_deg,2.5,1
+LQI,5.0,angulo_deg,3.0,1
+LQI,5.0,angulo_deg,3.5,1
+LQI,5.0,angulo_deg,4.0,1
+LQI,5.0,angulo_deg,4.5,1
+LQI,5.0,angulo_deg,5.0,1
+LQI,5.0,angulo_deg,5.5,1
+LQI,5.0,angulo_deg,5.55,1
+LQI,5.0,angulo_deg,5.6,1
+LQI,5.0,angulo_deg,5.6499999999999995,1
+LQI,5.0,angulo_deg,5.699999999999999,1
+LQI,5.0,angulo_deg,5.749999999999999,0
+LQI,5.0,angulo_deg,5.799999999999999,0
+LQI,5.0,angulo_deg,5.849999999999999,0
+LQI,5.0,angulo_deg,5.899999999999999,0
+LQI,5.0,angulo_deg,5.949999999999998,0
+LQI,5.0,angulo_deg,6.0,0
+LQI,5.0,angulo_deg,6.5,0
+LQI,5.0,angulo_deg,7.0,0
+LQI,5.0,angulo_deg,7.5,0
+LQI,5.0,angulo_deg,8.0,0
+LQI,5.0,angulo_deg,8.5,0
+LQI,5.0,angulo_deg,9.0,0
+LQI,5.0,angulo_deg,9.5,0
+LQI,5.0,angulo_deg,10.0,0
+LQI,5.0,angulo_deg,10.5,0
+LQI,5.0,angulo_deg,11.0,0
+LQI,5.0,angulo_deg,11.5,0
+LQI,5.0,angulo_deg,12.0,0
+LQI,5.0,angulo_deg,12.5,0
+LQI,5.0,angulo_deg,13.0,0
+LQI,5.0,angulo_deg,13.5,0
+LQI,5.0,angulo_deg,14.0,0
+LQI,5.0,angulo_deg,14.5,0
+LQI,5.0,angulo_deg,15.0,0
+LQI,5.0,angulo_deg,15.5,0
+LQI,5.0,angulo_deg,16.0,0
+LQI,5.0,angulo_deg,16.5,0
+LQI,5.0,angulo_deg,17.0,0
+LQI,5.0,angulo_deg,17.5,0
+LQI,5.0,angulo_deg,18.0,0
+LQI,5.0,angulo_deg,18.5,0
+LQI,5.0,angulo_deg,19.0,0
+LQI,5.0,angulo_deg,19.5,0
+LQI,5.0,angulo_deg,20.0,0
+LQI,5.0,angulo_deg,20.5,0
+LQI,5.0,angulo_deg,21.0,0
+LQI,5.0,angulo_deg,21.5,0
+LQI,5.0,angulo_deg,22.0,0
+LQI,5.0,angulo_deg,22.5,0
+LQI,5.0,angulo_deg,23.0,0
+LQI,5.0,angulo_deg,23.5,0
+LQI,5.0,angulo_deg,24.0,0
+LQI,5.0,angulo_deg,24.5,0
+LQI,5.0,angulo_deg,25.0,0
+LQI,5.0,angulo_deg,25.5,0
+LQI,5.0,angulo_deg,26.0,0
+LQI,5.0,angulo_deg,26.5,0
+LQI,5.0,angulo_deg,27.0,0
+LQI,5.0,angulo_deg,27.5,0
+LQI,5.0,angulo_deg,28.0,0
+LQI,5.0,angulo_deg,28.5,0
+LQI,5.0,angulo_deg,29.0,0
+LQI,5.0,angulo_deg,29.5,0
+LQI,5.0,angulo_deg,30.0,0
+LQI,5.0,angulo_deg,30.5,0
+LQI,5.0,angulo_deg,31.0,0
+LQI,5.0,angulo_deg,31.5,0
+LQI,5.0,angulo_deg,32.0,0
+LQI,5.0,angulo_deg,32.5,0
+LQI,5.0,angulo_deg,33.0,0
+LQI,5.0,angulo_deg,33.5,0
+LQI,5.0,angulo_deg,34.0,0
+LQI,5.0,angulo_deg,34.5,0
+LQI,5.0,angulo_deg,35.0,0
+LQI,5.0,angulo_deg,35.5,0
+LQI,5.0,angulo_deg,36.0,0
+LQI,5.0,angulo_deg,36.5,0
+LQI,5.0,angulo_deg,37.0,0
+LQI,5.0,angulo_deg,37.5,0
+LQI,5.0,angulo_deg,38.0,0
+LQI,5.0,angulo_deg,38.5,0
+LQI,5.0,angulo_deg,39.0,0
+LQI,5.0,angulo_deg,39.5,0
+LQI,5.0,angulo_deg,40.0,0
+LQI,5.0,angulo_deg,40.5,0
+LQI,5.0,angulo_deg,41.0,0
+LQI,5.0,angulo_deg,41.5,0
+LQI,5.0,angulo_deg,42.0,0
+LQI,5.0,angulo_deg,42.5,0
+LQI,5.0,angulo_deg,43.0,0
+LQI,5.0,angulo_deg,43.5,0
+LQI,5.0,angulo_deg,44.0,0
+LQI,5.0,angulo_deg,44.5,0
+LQI,5.0,impulso_Nms,0.0,1
+LQI,5.0,impulso_Nms,0.002,1
+LQI,5.0,impulso_Nms,0.004,1
+LQI,5.0,impulso_Nms,0.006,1
+LQI,5.0,impulso_Nms,0.008,1
+LQI,5.0,impulso_Nms,0.01,1
+LQI,5.0,impulso_Nms,0.012,1
+LQI,5.0,impulso_Nms,0.01225,1
+LQI,5.0,impulso_Nms,0.0125,1
+LQI,5.0,impulso_Nms,0.012750000000000001,0
+LQI,5.0,impulso_Nms,0.013000000000000001,0
+LQI,5.0,impulso_Nms,0.013250000000000001,0
+LQI,5.0,impulso_Nms,0.013500000000000002,0
+LQI,5.0,impulso_Nms,0.013750000000000002,0
+LQI,5.0,impulso_Nms,0.014,0
+LQI,5.0,impulso_Nms,0.016,0
+LQI,5.0,impulso_Nms,0.018000000000000002,0
+LQI,5.0,impulso_Nms,0.02,0
+LQI,5.0,impulso_Nms,0.022,0
+LQI,5.0,impulso_Nms,0.024,0
+LQI,5.0,impulso_Nms,0.026000000000000002,0
+LQI,5.0,impulso_Nms,0.028,0
+LQI,5.0,impulso_Nms,0.03,0
+LQI,5.0,impulso_Nms,0.032,0
+LQI,5.0,impulso_Nms,0.034,0
+LQI,5.0,impulso_Nms,0.036000000000000004,0
+LQI,5.0,impulso_Nms,0.038,0
+LQI,5.0,impulso_Nms,0.04,0
+LQI,5.0,impulso_Nms,0.042,0
+LQI,5.0,impulso_Nms,0.044,0
+LQI,5.0,impulso_Nms,0.046,0
+LQI,5.0,impulso_Nms,0.048,0
+LQI,5.0,impulso_Nms,0.05,0
+LQI,5.0,impulso_Nms,0.052000000000000005,0
+LQI,5.0,impulso_Nms,0.054,0
+LQI,5.0,impulso_Nms,0.056,0
+LQI,5.0,impulso_Nms,0.058,0
+LQI,5.0,impulso_Nms,0.06,0
+LQI,5.0,impulso_Nms,0.062,0
+LQI,5.0,impulso_Nms,0.064,0
+LQI,5.0,impulso_Nms,0.066,0
+LQI,5.0,impulso_Nms,0.068,0
+LQI,5.0,impulso_Nms,0.07,0
+LQI,5.0,impulso_Nms,0.07200000000000001,0
+LQI,5.0,impulso_Nms,0.074,0
+LQI,5.0,impulso_Nms,0.076,0
+LQI,5.0,impulso_Nms,0.078,0
+LQI,5.0,impulso_Nms,0.08,0
+LQI,5.0,impulso_Nms,0.082,0
+LQI,5.0,impulso_Nms,0.084,0
+LQI,5.0,impulso_Nms,0.08600000000000001,0
+LQI,5.0,impulso_Nms,0.088,0
+LQI,5.0,impulso_Nms,0.09,0
+LQI,5.0,impulso_Nms,0.092,0
+LQI,5.0,impulso_Nms,0.094,0
+LQI,5.0,impulso_Nms,0.096,0
+LQI,5.0,impulso_Nms,0.098,0
+LQI,5.0,impulso_Nms,0.1,0
+PID,15.0,angulo_deg,0.0,1
+PID,15.0,angulo_deg,0.5,1
+PID,15.0,angulo_deg,1.0,1
+PID,15.0,angulo_deg,1.5,1
+PID,15.0,angulo_deg,2.0,1
+PID,15.0,angulo_deg,2.5,1
+PID,15.0,angulo_deg,3.0,1
+PID,15.0,angulo_deg,3.5,1
+PID,15.0,angulo_deg,4.0,1
+PID,15.0,angulo_deg,4.5,1
+PID,15.0,angulo_deg,5.0,1
+PID,15.0,angulo_deg,5.5,1
+PID,15.0,angulo_deg,6.0,1
+PID,15.0,angulo_deg,6.5,1
+PID,15.0,angulo_deg,7.0,1
+PID,15.0,angulo_deg,7.5,1
+PID,15.0,angulo_deg,8.0,1
+PID,15.0,angulo_deg,8.5,1
+PID,15.0,angulo_deg,9.0,1
+PID,15.0,angulo_deg,9.5,1
+PID,15.0,angulo_deg,10.0,1
+PID,15.0,angulo_deg,10.5,1
+PID,15.0,angulo_deg,11.0,1
+PID,15.0,angulo_deg,11.5,1
+PID,15.0,angulo_deg,12.0,1
+PID,15.0,angulo_deg,12.5,1
+PID,15.0,angulo_deg,13.0,1
+PID,15.0,angulo_deg,13.5,1
+PID,15.0,angulo_deg,14.0,1
+PID,15.0,angulo_deg,14.5,1
+PID,15.0,angulo_deg,15.0,1
+PID,15.0,angulo_deg,15.5,1
+PID,15.0,angulo_deg,16.0,1
+PID,15.0,angulo_deg,16.5,1
+PID,15.0,angulo_deg,17.0,1
+PID,15.0,angulo_deg,17.5,1
+PID,15.0,angulo_deg,18.0,1
+PID,15.0,angulo_deg,18.5,1
+PID,15.0,angulo_deg,19.0,1
+PID,15.0,angulo_deg,19.5,1
+PID,15.0,angulo_deg,20.0,1
+PID,15.0,angulo_deg,20.5,1
+PID,15.0,angulo_deg,21.0,1
+PID,15.0,angulo_deg,21.5,1
+PID,15.0,angulo_deg,22.0,1
+PID,15.0,angulo_deg,22.05,1
+PID,15.0,angulo_deg,22.1,0
+PID,15.0,angulo_deg,22.150000000000002,0
+PID,15.0,angulo_deg,22.200000000000003,0
+PID,15.0,angulo_deg,22.250000000000004,0
+PID,15.0,angulo_deg,22.300000000000004,0
+PID,15.0,angulo_deg,22.350000000000005,0
+PID,15.0,angulo_deg,22.400000000000006,0
+PID,15.0,angulo_deg,22.450000000000006,0
+PID,15.0,angulo_deg,22.5,0
+PID,15.0,angulo_deg,23.0,0
+PID,15.0,angulo_deg,23.5,0
+PID,15.0,angulo_deg,24.0,0
+PID,15.0,angulo_deg,24.5,0
+PID,15.0,angulo_deg,25.0,0
+PID,15.0,angulo_deg,25.5,0
+PID,15.0,angulo_deg,26.0,0
+PID,15.0,angulo_deg,26.5,0
+PID,15.0,angulo_deg,27.0,0
+PID,15.0,angulo_deg,27.5,0
+PID,15.0,angulo_deg,28.0,0
+PID,15.0,angulo_deg,28.5,0
+PID,15.0,angulo_deg,29.0,0
+PID,15.0,angulo_deg,29.5,0
+PID,15.0,angulo_deg,30.0,0
+PID,15.0,angulo_deg,30.5,0
+PID,15.0,angulo_deg,31.0,0
+PID,15.0,angulo_deg,31.5,0
+PID,15.0,angulo_deg,32.0,0
+PID,15.0,angulo_deg,32.5,0
+PID,15.0,angulo_deg,33.0,0
+PID,15.0,angulo_deg,33.5,0
+PID,15.0,angulo_deg,34.0,0
+PID,15.0,angulo_deg,34.5,0
+PID,15.0,angulo_deg,35.0,0
+PID,15.0,angulo_deg,35.5,0
+PID,15.0,angulo_deg,36.0,0
+PID,15.0,angulo_deg,36.5,0
+PID,15.0,angulo_deg,37.0,0
+PID,15.0,angulo_deg,37.5,0
+PID,15.0,angulo_deg,38.0,0
+PID,15.0,angulo_deg,38.5,0
+PID,15.0,angulo_deg,39.0,0
+PID,15.0,angulo_deg,39.5,0
+PID,15.0,angulo_deg,40.0,0
+PID,15.0,angulo_deg,40.5,0
+PID,15.0,angulo_deg,41.0,0
+PID,15.0,angulo_deg,41.5,0
+PID,15.0,angulo_deg,42.0,0
+PID,15.0,angulo_deg,42.5,0
+PID,15.0,angulo_deg,43.0,0
+PID,15.0,angulo_deg,43.5,0
+PID,15.0,angulo_deg,44.0,0
+PID,15.0,angulo_deg,44.5,0
+PID,15.0,impulso_Nms,0.0,1
+PID,15.0,impulso_Nms,0.002,1
+PID,15.0,impulso_Nms,0.004,1
+PID,15.0,impulso_Nms,0.006,1
+PID,15.0,impulso_Nms,0.008,1
+PID,15.0,impulso_Nms,0.01,1
+PID,15.0,impulso_Nms,0.012,1
+PID,15.0,impulso_Nms,0.014,1
+PID,15.0,impulso_Nms,0.016,1
+PID,15.0,impulso_Nms,0.018000000000000002,1
+PID,15.0,impulso_Nms,0.02,1
+PID,15.0,impulso_Nms,0.022,1
+PID,15.0,impulso_Nms,0.024,1
+PID,15.0,impulso_Nms,0.026000000000000002,1
+PID,15.0,impulso_Nms,0.028,1
+PID,15.0,impulso_Nms,0.03,1
+PID,15.0,impulso_Nms,0.032,1
+PID,15.0,impulso_Nms,0.034,1
+PID,15.0,impulso_Nms,0.036000000000000004,1
+PID,15.0,impulso_Nms,0.038,1
+PID,15.0,impulso_Nms,0.04,1
+PID,15.0,impulso_Nms,0.042,1
+PID,15.0,impulso_Nms,0.04225,1
+PID,15.0,impulso_Nms,0.0425,1
+PID,15.0,impulso_Nms,0.04275,0
+PID,15.0,impulso_Nms,0.043000000000000003,0
+PID,15.0,impulso_Nms,0.043250000000000004,0
+PID,15.0,impulso_Nms,0.043500000000000004,0
+PID,15.0,impulso_Nms,0.043750000000000004,0
+PID,15.0,impulso_Nms,0.044,0
+PID,15.0,impulso_Nms,0.046,0
+PID,15.0,impulso_Nms,0.048,0
+PID,15.0,impulso_Nms,0.05,0
+PID,15.0,impulso_Nms,0.052000000000000005,0
+PID,15.0,impulso_Nms,0.054,0
+PID,15.0,impulso_Nms,0.056,0
+PID,15.0,impulso_Nms,0.058,0
+PID,15.0,impulso_Nms,0.06,0
+PID,15.0,impulso_Nms,0.062,0
+PID,15.0,impulso_Nms,0.064,0
+PID,15.0,impulso_Nms,0.066,0
+PID,15.0,impulso_Nms,0.068,0
+PID,15.0,impulso_Nms,0.07,0
+PID,15.0,impulso_Nms,0.07200000000000001,0
+PID,15.0,impulso_Nms,0.074,0
+PID,15.0,impulso_Nms,0.076,0
+PID,15.0,impulso_Nms,0.078,0
+PID,15.0,impulso_Nms,0.08,0
+PID,15.0,impulso_Nms,0.082,0
+PID,15.0,impulso_Nms,0.084,0
+PID,15.0,impulso_Nms,0.08600000000000001,0
+PID,15.0,impulso_Nms,0.088,0
+PID,15.0,impulso_Nms,0.09,0
+PID,15.0,impulso_Nms,0.092,0
+PID,15.0,impulso_Nms,0.094,0
+PID,15.0,impulso_Nms,0.096,0
+PID,15.0,impulso_Nms,0.098,0
+PID,15.0,impulso_Nms,0.1,0
+PID-rueda,15.0,angulo_deg,0.0,1
+PID-rueda,15.0,angulo_deg,0.5,1
+PID-rueda,15.0,angulo_deg,1.0,1
+PID-rueda,15.0,angulo_deg,1.5,1
+PID-rueda,15.0,angulo_deg,2.0,1
+PID-rueda,15.0,angulo_deg,2.5,1
+PID-rueda,15.0,angulo_deg,3.0,1
+PID-rueda,15.0,angulo_deg,3.5,1
+PID-rueda,15.0,angulo_deg,4.0,1
+PID-rueda,15.0,angulo_deg,4.5,1
+PID-rueda,15.0,angulo_deg,5.0,1
+PID-rueda,15.0,angulo_deg,5.5,1
+PID-rueda,15.0,angulo_deg,6.0,1
+PID-rueda,15.0,angulo_deg,6.5,1
+PID-rueda,15.0,angulo_deg,7.0,1
+PID-rueda,15.0,angulo_deg,7.5,1
+PID-rueda,15.0,angulo_deg,8.0,1
+PID-rueda,15.0,angulo_deg,8.5,1
+PID-rueda,15.0,angulo_deg,9.0,1
+PID-rueda,15.0,angulo_deg,9.5,1
+PID-rueda,15.0,angulo_deg,10.0,1
+PID-rueda,15.0,angulo_deg,10.5,1
+PID-rueda,15.0,angulo_deg,11.0,1
+PID-rueda,15.0,angulo_deg,11.5,1
+PID-rueda,15.0,angulo_deg,12.0,1
+PID-rueda,15.0,angulo_deg,12.5,1
+PID-rueda,15.0,angulo_deg,13.0,1
+PID-rueda,15.0,angulo_deg,13.5,1
+PID-rueda,15.0,angulo_deg,14.0,1
+PID-rueda,15.0,angulo_deg,14.5,1
+PID-rueda,15.0,angulo_deg,15.0,1
+PID-rueda,15.0,angulo_deg,15.5,1
+PID-rueda,15.0,angulo_deg,16.0,1
+PID-rueda,15.0,angulo_deg,16.5,1
+PID-rueda,15.0,angulo_deg,17.0,1
+PID-rueda,15.0,angulo_deg,17.5,1
+PID-rueda,15.0,angulo_deg,18.0,1
+PID-rueda,15.0,angulo_deg,18.5,1
+PID-rueda,15.0,angulo_deg,19.0,1
+PID-rueda,15.0,angulo_deg,19.5,1
+PID-rueda,15.0,angulo_deg,20.0,1
+PID-rueda,15.0,angulo_deg,20.5,1
+PID-rueda,15.0,angulo_deg,21.0,1
+PID-rueda,15.0,angulo_deg,21.5,1
+PID-rueda,15.0,angulo_deg,22.0,1
+PID-rueda,15.0,angulo_deg,22.05,1
+PID-rueda,15.0,angulo_deg,22.1,1
+PID-rueda,15.0,angulo_deg,22.150000000000002,1
+PID-rueda,15.0,angulo_deg,22.200000000000003,1
+PID-rueda,15.0,angulo_deg,22.250000000000004,1
+PID-rueda,15.0,angulo_deg,22.300000000000004,1
+PID-rueda,15.0,angulo_deg,22.350000000000005,1
+PID-rueda,15.0,angulo_deg,22.400000000000006,1
+PID-rueda,15.0,angulo_deg,22.450000000000006,0
+PID-rueda,15.0,angulo_deg,22.5,0
+PID-rueda,15.0,angulo_deg,23.0,0
+PID-rueda,15.0,angulo_deg,23.5,0
+PID-rueda,15.0,angulo_deg,24.0,0
+PID-rueda,15.0,angulo_deg,24.5,0
+PID-rueda,15.0,angulo_deg,25.0,0
+PID-rueda,15.0,angulo_deg,25.5,0
+PID-rueda,15.0,angulo_deg,26.0,0
+PID-rueda,15.0,angulo_deg,26.5,0
+PID-rueda,15.0,angulo_deg,27.0,0
+PID-rueda,15.0,angulo_deg,27.5,0
+PID-rueda,15.0,angulo_deg,28.0,0
+PID-rueda,15.0,angulo_deg,28.5,0
+PID-rueda,15.0,angulo_deg,29.0,0
+PID-rueda,15.0,angulo_deg,29.5,0
+PID-rueda,15.0,angulo_deg,30.0,0
+PID-rueda,15.0,angulo_deg,30.5,0
+PID-rueda,15.0,angulo_deg,31.0,0
+PID-rueda,15.0,angulo_deg,31.5,0
+PID-rueda,15.0,angulo_deg,32.0,0
+PID-rueda,15.0,angulo_deg,32.5,0
+PID-rueda,15.0,angulo_deg,33.0,0
+PID-rueda,15.0,angulo_deg,33.5,0
+PID-rueda,15.0,angulo_deg,34.0,0
+PID-rueda,15.0,angulo_deg,34.5,0
+PID-rueda,15.0,angulo_deg,35.0,0
+PID-rueda,15.0,angulo_deg,35.5,0
+PID-rueda,15.0,angulo_deg,36.0,0
+PID-rueda,15.0,angulo_deg,36.5,0
+PID-rueda,15.0,angulo_deg,37.0,0
+PID-rueda,15.0,angulo_deg,37.5,0
+PID-rueda,15.0,angulo_deg,38.0,0
+PID-rueda,15.0,angulo_deg,38.5,0
+PID-rueda,15.0,angulo_deg,39.0,0
+PID-rueda,15.0,angulo_deg,39.5,0
+PID-rueda,15.0,angulo_deg,40.0,0
+PID-rueda,15.0,angulo_deg,40.5,0
+PID-rueda,15.0,angulo_deg,41.0,0
+PID-rueda,15.0,angulo_deg,41.5,0
+PID-rueda,15.0,angulo_deg,42.0,0
+PID-rueda,15.0,angulo_deg,42.5,0
+PID-rueda,15.0,angulo_deg,43.0,0
+PID-rueda,15.0,angulo_deg,43.5,0
+PID-rueda,15.0,angulo_deg,44.0,0
+PID-rueda,15.0,angulo_deg,44.5,0
+PID-rueda,15.0,impulso_Nms,0.0,1
+PID-rueda,15.0,impulso_Nms,0.002,1
+PID-rueda,15.0,impulso_Nms,0.004,1
+PID-rueda,15.0,impulso_Nms,0.006,1
+PID-rueda,15.0,impulso_Nms,0.008,1
+PID-rueda,15.0,impulso_Nms,0.01,1
+PID-rueda,15.0,impulso_Nms,0.012,1
+PID-rueda,15.0,impulso_Nms,0.014,1
+PID-rueda,15.0,impulso_Nms,0.016,1
+PID-rueda,15.0,impulso_Nms,0.018000000000000002,1
+PID-rueda,15.0,impulso_Nms,0.02,1
+PID-rueda,15.0,impulso_Nms,0.022,1
+PID-rueda,15.0,impulso_Nms,0.024,1
+PID-rueda,15.0,impulso_Nms,0.026000000000000002,1
+PID-rueda,15.0,impulso_Nms,0.028,1
+PID-rueda,15.0,impulso_Nms,0.03,1
+PID-rueda,15.0,impulso_Nms,0.032,1
+PID-rueda,15.0,impulso_Nms,0.034,1
+PID-rueda,15.0,impulso_Nms,0.036000000000000004,1
+PID-rueda,15.0,impulso_Nms,0.038,1
+PID-rueda,15.0,impulso_Nms,0.04,1
+PID-rueda,15.0,impulso_Nms,0.042,1
+PID-rueda,15.0,impulso_Nms,0.04225,1
+PID-rueda,15.0,impulso_Nms,0.0425,1
+PID-rueda,15.0,impulso_Nms,0.04275,1
+PID-rueda,15.0,impulso_Nms,0.043000000000000003,1
+PID-rueda,15.0,impulso_Nms,0.043250000000000004,1
+PID-rueda,15.0,impulso_Nms,0.043500000000000004,1
+PID-rueda,15.0,impulso_Nms,0.043750000000000004,0
+PID-rueda,15.0,impulso_Nms,0.044,0
+PID-rueda,15.0,impulso_Nms,0.046,0
+PID-rueda,15.0,impulso_Nms,0.048,0
+PID-rueda,15.0,impulso_Nms,0.05,0
+PID-rueda,15.0,impulso_Nms,0.052000000000000005,0
+PID-rueda,15.0,impulso_Nms,0.054,0
+PID-rueda,15.0,impulso_Nms,0.056,0
+PID-rueda,15.0,impulso_Nms,0.058,0
+PID-rueda,15.0,impulso_Nms,0.06,0
+PID-rueda,15.0,impulso_Nms,0.062,0
+PID-rueda,15.0,impulso_Nms,0.064,0
+PID-rueda,15.0,impulso_Nms,0.066,0
+PID-rueda,15.0,impulso_Nms,0.068,0
+PID-rueda,15.0,impulso_Nms,0.07,0
+PID-rueda,15.0,impulso_Nms,0.07200000000000001,0
+PID-rueda,15.0,impulso_Nms,0.074,0
+PID-rueda,15.0,impulso_Nms,0.076,0
+PID-rueda,15.0,impulso_Nms,0.078,0
+PID-rueda,15.0,impulso_Nms,0.08,0
+PID-rueda,15.0,impulso_Nms,0.082,0
+PID-rueda,15.0,impulso_Nms,0.084,0
+PID-rueda,15.0,impulso_Nms,0.08600000000000001,0
+PID-rueda,15.0,impulso_Nms,0.088,0
+PID-rueda,15.0,impulso_Nms,0.09,0
+PID-rueda,15.0,impulso_Nms,0.092,0
+PID-rueda,15.0,impulso_Nms,0.094,0
+PID-rueda,15.0,impulso_Nms,0.096,0
+PID-rueda,15.0,impulso_Nms,0.098,0
+PID-rueda,15.0,impulso_Nms,0.1,0
+LQR,15.0,angulo_deg,0.0,1
+LQR,15.0,angulo_deg,0.5,1
+LQR,15.0,angulo_deg,1.0,1
+LQR,15.0,angulo_deg,1.5,1
+LQR,15.0,angulo_deg,2.0,1
+LQR,15.0,angulo_deg,2.5,1
+LQR,15.0,angulo_deg,3.0,1
+LQR,15.0,angulo_deg,3.5,1
+LQR,15.0,angulo_deg,4.0,1
+LQR,15.0,angulo_deg,4.5,1
+LQR,15.0,angulo_deg,5.0,1
+LQR,15.0,angulo_deg,5.5,1
+LQR,15.0,angulo_deg,6.0,1
+LQR,15.0,angulo_deg,6.5,1
+LQR,15.0,angulo_deg,7.0,1
+LQR,15.0,angulo_deg,7.5,1
+LQR,15.0,angulo_deg,8.0,1
+LQR,15.0,angulo_deg,8.5,1
+LQR,15.0,angulo_deg,9.0,1
+LQR,15.0,angulo_deg,9.5,1
+LQR,15.0,angulo_deg,10.0,1
+LQR,15.0,angulo_deg,10.5,1
+LQR,15.0,angulo_deg,11.0,1
+LQR,15.0,angulo_deg,11.5,1
+LQR,15.0,angulo_deg,12.0,1
+LQR,15.0,angulo_deg,12.5,1
+LQR,15.0,angulo_deg,13.0,1
+LQR,15.0,angulo_deg,13.5,1
+LQR,15.0,angulo_deg,14.0,1
+LQR,15.0,angulo_deg,14.5,1
+LQR,15.0,angulo_deg,15.0,1
+LQR,15.0,angulo_deg,15.5,1
+LQR,15.0,angulo_deg,16.0,1
+LQR,15.0,angulo_deg,16.5,1
+LQR,15.0,angulo_deg,17.0,1
+LQR,15.0,angulo_deg,17.5,1
+LQR,15.0,angulo_deg,18.0,1
+LQR,15.0,angulo_deg,18.5,1
+LQR,15.0,angulo_deg,19.0,1
+LQR,15.0,angulo_deg,19.5,1
+LQR,15.0,angulo_deg,20.0,1
+LQR,15.0,angulo_deg,20.5,1
+LQR,15.0,angulo_deg,21.0,1
+LQR,15.0,angulo_deg,21.5,1
+LQR,15.0,angulo_deg,22.0,1
+LQR,15.0,angulo_deg,22.05,1
+LQR,15.0,angulo_deg,22.1,1
+LQR,15.0,angulo_deg,22.150000000000002,1
+LQR,15.0,angulo_deg,22.200000000000003,1
+LQR,15.0,angulo_deg,22.250000000000004,1
+LQR,15.0,angulo_deg,22.300000000000004,1
+LQR,15.0,angulo_deg,22.350000000000005,1
+LQR,15.0,angulo_deg,22.400000000000006,1
+LQR,15.0,angulo_deg,22.450000000000006,0
+LQR,15.0,angulo_deg,22.5,0
+LQR,15.0,angulo_deg,23.0,0
+LQR,15.0,angulo_deg,23.5,0
+LQR,15.0,angulo_deg,24.0,0
+LQR,15.0,angulo_deg,24.5,0
+LQR,15.0,angulo_deg,25.0,0
+LQR,15.0,angulo_deg,25.5,0
+LQR,15.0,angulo_deg,26.0,0
+LQR,15.0,angulo_deg,26.5,0
+LQR,15.0,angulo_deg,27.0,0
+LQR,15.0,angulo_deg,27.5,0
+LQR,15.0,angulo_deg,28.0,0
+LQR,15.0,angulo_deg,28.5,0
+LQR,15.0,angulo_deg,29.0,0
+LQR,15.0,angulo_deg,29.5,0
+LQR,15.0,angulo_deg,30.0,0
+LQR,15.0,angulo_deg,30.5,0
+LQR,15.0,angulo_deg,31.0,0
+LQR,15.0,angulo_deg,31.5,0
+LQR,15.0,angulo_deg,32.0,0
+LQR,15.0,angulo_deg,32.5,0
+LQR,15.0,angulo_deg,33.0,0
+LQR,15.0,angulo_deg,33.5,0
+LQR,15.0,angulo_deg,34.0,0
+LQR,15.0,angulo_deg,34.5,0
+LQR,15.0,angulo_deg,35.0,0
+LQR,15.0,angulo_deg,35.5,0
+LQR,15.0,angulo_deg,36.0,0
+LQR,15.0,angulo_deg,36.5,0
+LQR,15.0,angulo_deg,37.0,0
+LQR,15.0,angulo_deg,37.5,0
+LQR,15.0,angulo_deg,38.0,0
+LQR,15.0,angulo_deg,38.5,0
+LQR,15.0,angulo_deg,39.0,0
+LQR,15.0,angulo_deg,39.5,0
+LQR,15.0,angulo_deg,40.0,0
+LQR,15.0,angulo_deg,40.5,0
+LQR,15.0,angulo_deg,41.0,0
+LQR,15.0,angulo_deg,41.5,0
+LQR,15.0,angulo_deg,42.0,0
+LQR,15.0,angulo_deg,42.5,0
+LQR,15.0,angulo_deg,43.0,0
+LQR,15.0,angulo_deg,43.5,0
+LQR,15.0,angulo_deg,44.0,0
+LQR,15.0,angulo_deg,44.5,0
+LQR,15.0,impulso_Nms,0.0,1
+LQR,15.0,impulso_Nms,0.002,1
+LQR,15.0,impulso_Nms,0.004,1
+LQR,15.0,impulso_Nms,0.006,1
+LQR,15.0,impulso_Nms,0.008,1
+LQR,15.0,impulso_Nms,0.01,1
+LQR,15.0,impulso_Nms,0.012,1
+LQR,15.0,impulso_Nms,0.014,1
+LQR,15.0,impulso_Nms,0.016,1
+LQR,15.0,impulso_Nms,0.018000000000000002,1
+LQR,15.0,impulso_Nms,0.02,1
+LQR,15.0,impulso_Nms,0.022,1
+LQR,15.0,impulso_Nms,0.024,1
+LQR,15.0,impulso_Nms,0.026000000000000002,1
+LQR,15.0,impulso_Nms,0.028,1
+LQR,15.0,impulso_Nms,0.03,1
+LQR,15.0,impulso_Nms,0.032,1
+LQR,15.0,impulso_Nms,0.034,1
+LQR,15.0,impulso_Nms,0.036000000000000004,1
+LQR,15.0,impulso_Nms,0.038,1
+LQR,15.0,impulso_Nms,0.04,1
+LQR,15.0,impulso_Nms,0.042,1
+LQR,15.0,impulso_Nms,0.044,1
+LQR,15.0,impulso_Nms,0.04425,1
+LQR,15.0,impulso_Nms,0.0445,1
+LQR,15.0,impulso_Nms,0.04475,0
+LQR,15.0,impulso_Nms,0.045,0
+LQR,15.0,impulso_Nms,0.04525,0
+LQR,15.0,impulso_Nms,0.0455,0
+LQR,15.0,impulso_Nms,0.04575,0
+LQR,15.0,impulso_Nms,0.046,0
+LQR,15.0,impulso_Nms,0.048,0
+LQR,15.0,impulso_Nms,0.05,0
+LQR,15.0,impulso_Nms,0.052000000000000005,0
+LQR,15.0,impulso_Nms,0.054,0
+LQR,15.0,impulso_Nms,0.056,0
+LQR,15.0,impulso_Nms,0.058,0
+LQR,15.0,impulso_Nms,0.06,0
+LQR,15.0,impulso_Nms,0.062,0
+LQR,15.0,impulso_Nms,0.064,0
+LQR,15.0,impulso_Nms,0.066,0
+LQR,15.0,impulso_Nms,0.068,0
+LQR,15.0,impulso_Nms,0.07,0
+LQR,15.0,impulso_Nms,0.07200000000000001,0
+LQR,15.0,impulso_Nms,0.074,0
+LQR,15.0,impulso_Nms,0.076,0
+LQR,15.0,impulso_Nms,0.078,0
+LQR,15.0,impulso_Nms,0.08,0
+LQR,15.0,impulso_Nms,0.082,0
+LQR,15.0,impulso_Nms,0.084,0
+LQR,15.0,impulso_Nms,0.08600000000000001,0
+LQR,15.0,impulso_Nms,0.088,0
+LQR,15.0,impulso_Nms,0.09,0
+LQR,15.0,impulso_Nms,0.092,0
+LQR,15.0,impulso_Nms,0.094,0
+LQR,15.0,impulso_Nms,0.096,0
+LQR,15.0,impulso_Nms,0.098,0
+LQR,15.0,impulso_Nms,0.1,0
+LQI,15.0,angulo_deg,0.0,1
+LQI,15.0,angulo_deg,0.5,1
+LQI,15.0,angulo_deg,1.0,1
+LQI,15.0,angulo_deg,1.5,1
+LQI,15.0,angulo_deg,2.0,1
+LQI,15.0,angulo_deg,2.5,1
+LQI,15.0,angulo_deg,3.0,1
+LQI,15.0,angulo_deg,3.5,1
+LQI,15.0,angulo_deg,4.0,1
+LQI,15.0,angulo_deg,4.5,1
+LQI,15.0,angulo_deg,5.0,1
+LQI,15.0,angulo_deg,5.5,1
+LQI,15.0,angulo_deg,6.0,1
+LQI,15.0,angulo_deg,6.5,1
+LQI,15.0,angulo_deg,7.0,1
+LQI,15.0,angulo_deg,7.5,1
+LQI,15.0,angulo_deg,8.0,1
+LQI,15.0,angulo_deg,8.5,1
+LQI,15.0,angulo_deg,9.0,1
+LQI,15.0,angulo_deg,9.5,1
+LQI,15.0,angulo_deg,10.0,1
+LQI,15.0,angulo_deg,10.5,1
+LQI,15.0,angulo_deg,11.0,1
+LQI,15.0,angulo_deg,11.5,1
+LQI,15.0,angulo_deg,12.0,1
+LQI,15.0,angulo_deg,12.5,1
+LQI,15.0,angulo_deg,13.0,1
+LQI,15.0,angulo_deg,13.5,1
+LQI,15.0,angulo_deg,14.0,1
+LQI,15.0,angulo_deg,14.5,1
+LQI,15.0,angulo_deg,15.0,1
+LQI,15.0,angulo_deg,15.5,1
+LQI,15.0,angulo_deg,16.0,1
+LQI,15.0,angulo_deg,16.5,1
+LQI,15.0,angulo_deg,17.0,1
+LQI,15.0,angulo_deg,17.5,1
+LQI,15.0,angulo_deg,18.0,1
+LQI,15.0,angulo_deg,18.5,1
+LQI,15.0,angulo_deg,19.0,1
+LQI,15.0,angulo_deg,19.5,1
+LQI,15.0,angulo_deg,20.0,1
+LQI,15.0,angulo_deg,20.5,1
+LQI,15.0,angulo_deg,21.0,1
+LQI,15.0,angulo_deg,21.5,1
+LQI,15.0,angulo_deg,21.55,1
+LQI,15.0,angulo_deg,21.6,1
+LQI,15.0,angulo_deg,21.650000000000002,1
+LQI,15.0,angulo_deg,21.700000000000003,1
+LQI,15.0,angulo_deg,21.750000000000004,1
+LQI,15.0,angulo_deg,21.800000000000004,0
+LQI,15.0,angulo_deg,21.850000000000005,0
+LQI,15.0,angulo_deg,21.900000000000006,0
+LQI,15.0,angulo_deg,21.950000000000006,0
+LQI,15.0,angulo_deg,22.0,0
+LQI,15.0,angulo_deg,22.5,0
+LQI,15.0,angulo_deg,23.0,0
+LQI,15.0,angulo_deg,23.5,0
+LQI,15.0,angulo_deg,24.0,0
+LQI,15.0,angulo_deg,24.5,0
+LQI,15.0,angulo_deg,25.0,0
+LQI,15.0,angulo_deg,25.5,0
+LQI,15.0,angulo_deg,26.0,0
+LQI,15.0,angulo_deg,26.5,0
+LQI,15.0,angulo_deg,27.0,0
+LQI,15.0,angulo_deg,27.5,0
+LQI,15.0,angulo_deg,28.0,0
+LQI,15.0,angulo_deg,28.5,0
+LQI,15.0,angulo_deg,29.0,0
+LQI,15.0,angulo_deg,29.5,0
+LQI,15.0,angulo_deg,30.0,0
+LQI,15.0,angulo_deg,30.5,0
+LQI,15.0,angulo_deg,31.0,0
+LQI,15.0,angulo_deg,31.5,0
+LQI,15.0,angulo_deg,32.0,0
+LQI,15.0,angulo_deg,32.5,0
+LQI,15.0,angulo_deg,33.0,0
+LQI,15.0,angulo_deg,33.5,0
+LQI,15.0,angulo_deg,34.0,0
+LQI,15.0,angulo_deg,34.5,0
+LQI,15.0,angulo_deg,35.0,0
+LQI,15.0,angulo_deg,35.5,0
+LQI,15.0,angulo_deg,36.0,0
+LQI,15.0,angulo_deg,36.5,0
+LQI,15.0,angulo_deg,37.0,0
+LQI,15.0,angulo_deg,37.5,0
+LQI,15.0,angulo_deg,38.0,0
+LQI,15.0,angulo_deg,38.5,0
+LQI,15.0,angulo_deg,39.0,0
+LQI,15.0,angulo_deg,39.5,0
+LQI,15.0,angulo_deg,40.0,0
+LQI,15.0,angulo_deg,40.5,0
+LQI,15.0,angulo_deg,41.0,0
+LQI,15.0,angulo_deg,41.5,0
+LQI,15.0,angulo_deg,42.0,0
+LQI,15.0,angulo_deg,42.5,0
+LQI,15.0,angulo_deg,43.0,0
+LQI,15.0,angulo_deg,43.5,0
+LQI,15.0,angulo_deg,44.0,0
+LQI,15.0,angulo_deg,44.5,0
+LQI,15.0,impulso_Nms,0.0,1
+LQI,15.0,impulso_Nms,0.002,1
+LQI,15.0,impulso_Nms,0.004,1
+LQI,15.0,impulso_Nms,0.006,1
+LQI,15.0,impulso_Nms,0.008,1
+LQI,15.0,impulso_Nms,0.01,1
+LQI,15.0,impulso_Nms,0.012,1
+LQI,15.0,impulso_Nms,0.014,1
+LQI,15.0,impulso_Nms,0.016,1
+LQI,15.0,impulso_Nms,0.018000000000000002,1
+LQI,15.0,impulso_Nms,0.02,1
+LQI,15.0,impulso_Nms,0.022,1
+LQI,15.0,impulso_Nms,0.024,1
+LQI,15.0,impulso_Nms,0.026000000000000002,1
+LQI,15.0,impulso_Nms,0.028,1
+LQI,15.0,impulso_Nms,0.03,1
+LQI,15.0,impulso_Nms,0.032,1
+LQI,15.0,impulso_Nms,0.034,1
+LQI,15.0,impulso_Nms,0.036000000000000004,1
+LQI,15.0,impulso_Nms,0.038,1
+LQI,15.0,impulso_Nms,0.04,1
+LQI,15.0,impulso_Nms,0.042,1
+LQI,15.0,impulso_Nms,0.04225,1
+LQI,15.0,impulso_Nms,0.0425,1
+LQI,15.0,impulso_Nms,0.04275,1
+LQI,15.0,impulso_Nms,0.043000000000000003,1
+LQI,15.0,impulso_Nms,0.043250000000000004,1
+LQI,15.0,impulso_Nms,0.043500000000000004,0
+LQI,15.0,impulso_Nms,0.043750000000000004,0
+LQI,15.0,impulso_Nms,0.044,0
+LQI,15.0,impulso_Nms,0.046,0
+LQI,15.0,impulso_Nms,0.048,0
+LQI,15.0,impulso_Nms,0.05,0
+LQI,15.0,impulso_Nms,0.052000000000000005,0
+LQI,15.0,impulso_Nms,0.054,0
+LQI,15.0,impulso_Nms,0.056,0
+LQI,15.0,impulso_Nms,0.058,0
+LQI,15.0,impulso_Nms,0.06,0
+LQI,15.0,impulso_Nms,0.062,0
+LQI,15.0,impulso_Nms,0.064,0
+LQI,15.0,impulso_Nms,0.066,0
+LQI,15.0,impulso_Nms,0.068,0
+LQI,15.0,impulso_Nms,0.07,0
+LQI,15.0,impulso_Nms,0.07200000000000001,0
+LQI,15.0,impulso_Nms,0.074,0
+LQI,15.0,impulso_Nms,0.076,0
+LQI,15.0,impulso_Nms,0.078,0
+LQI,15.0,impulso_Nms,0.08,0
+LQI,15.0,impulso_Nms,0.082,0
+LQI,15.0,impulso_Nms,0.084,0
+LQI,15.0,impulso_Nms,0.08600000000000001,0
+LQI,15.0,impulso_Nms,0.088,0
+LQI,15.0,impulso_Nms,0.09,0
+LQI,15.0,impulso_Nms,0.092,0
+LQI,15.0,impulso_Nms,0.094,0
+LQI,15.0,impulso_Nms,0.096,0
+LQI,15.0,impulso_Nms,0.098,0
+LQI,15.0,impulso_Nms,0.1,0
+PID,solo voltaje,angulo_deg,0.0,1
+PID,solo voltaje,angulo_deg,0.5,1
+PID,solo voltaje,angulo_deg,1.0,1
+PID,solo voltaje,angulo_deg,1.5,1
+PID,solo voltaje,angulo_deg,2.0,1
+PID,solo voltaje,angulo_deg,2.5,1
+PID,solo voltaje,angulo_deg,3.0,1
+PID,solo voltaje,angulo_deg,3.5,1
+PID,solo voltaje,angulo_deg,4.0,1
+PID,solo voltaje,angulo_deg,4.5,1
+PID,solo voltaje,angulo_deg,5.0,1
+PID,solo voltaje,angulo_deg,5.5,1
+PID,solo voltaje,angulo_deg,6.0,1
+PID,solo voltaje,angulo_deg,6.5,1
+PID,solo voltaje,angulo_deg,7.0,1
+PID,solo voltaje,angulo_deg,7.5,1
+PID,solo voltaje,angulo_deg,8.0,1
+PID,solo voltaje,angulo_deg,8.5,1
+PID,solo voltaje,angulo_deg,9.0,1
+PID,solo voltaje,angulo_deg,9.5,1
+PID,solo voltaje,angulo_deg,10.0,1
+PID,solo voltaje,angulo_deg,10.5,1
+PID,solo voltaje,angulo_deg,11.0,1
+PID,solo voltaje,angulo_deg,11.5,1
+PID,solo voltaje,angulo_deg,12.0,1
+PID,solo voltaje,angulo_deg,12.5,1
+PID,solo voltaje,angulo_deg,13.0,1
+PID,solo voltaje,angulo_deg,13.5,1
+PID,solo voltaje,angulo_deg,14.0,1
+PID,solo voltaje,angulo_deg,14.5,1
+PID,solo voltaje,angulo_deg,15.0,1
+PID,solo voltaje,angulo_deg,15.5,1
+PID,solo voltaje,angulo_deg,16.0,1
+PID,solo voltaje,angulo_deg,16.5,1
+PID,solo voltaje,angulo_deg,17.0,1
+PID,solo voltaje,angulo_deg,17.5,1
+PID,solo voltaje,angulo_deg,18.0,1
+PID,solo voltaje,angulo_deg,18.5,1
+PID,solo voltaje,angulo_deg,19.0,1
+PID,solo voltaje,angulo_deg,19.5,1
+PID,solo voltaje,angulo_deg,20.0,1
+PID,solo voltaje,angulo_deg,20.5,1
+PID,solo voltaje,angulo_deg,21.0,1
+PID,solo voltaje,angulo_deg,21.5,1
+PID,solo voltaje,angulo_deg,22.0,1
+PID,solo voltaje,angulo_deg,22.5,1
+PID,solo voltaje,angulo_deg,23.0,1
+PID,solo voltaje,angulo_deg,23.5,1
+PID,solo voltaje,angulo_deg,24.0,1
+PID,solo voltaje,angulo_deg,24.05,1
+PID,solo voltaje,angulo_deg,24.1,1
+PID,solo voltaje,angulo_deg,24.150000000000002,1
+PID,solo voltaje,angulo_deg,24.200000000000003,1
+PID,solo voltaje,angulo_deg,24.250000000000004,0
+PID,solo voltaje,angulo_deg,24.300000000000004,0
+PID,solo voltaje,angulo_deg,24.350000000000005,0
+PID,solo voltaje,angulo_deg,24.400000000000006,0
+PID,solo voltaje,angulo_deg,24.450000000000006,0
+PID,solo voltaje,angulo_deg,24.5,0
+PID,solo voltaje,angulo_deg,25.0,0
+PID,solo voltaje,angulo_deg,25.5,0
+PID,solo voltaje,angulo_deg,26.0,0
+PID,solo voltaje,angulo_deg,26.5,0
+PID,solo voltaje,angulo_deg,27.0,0
+PID,solo voltaje,angulo_deg,27.5,0
+PID,solo voltaje,angulo_deg,28.0,0
+PID,solo voltaje,angulo_deg,28.5,0
+PID,solo voltaje,angulo_deg,29.0,0
+PID,solo voltaje,angulo_deg,29.5,0
+PID,solo voltaje,angulo_deg,30.0,0
+PID,solo voltaje,angulo_deg,30.5,0
+PID,solo voltaje,angulo_deg,31.0,0
+PID,solo voltaje,angulo_deg,31.5,0
+PID,solo voltaje,angulo_deg,32.0,0
+PID,solo voltaje,angulo_deg,32.5,0
+PID,solo voltaje,angulo_deg,33.0,0
+PID,solo voltaje,angulo_deg,33.5,0
+PID,solo voltaje,angulo_deg,34.0,0
+PID,solo voltaje,angulo_deg,34.5,0
+PID,solo voltaje,angulo_deg,35.0,0
+PID,solo voltaje,angulo_deg,35.5,0
+PID,solo voltaje,angulo_deg,36.0,0
+PID,solo voltaje,angulo_deg,36.5,0
+PID,solo voltaje,angulo_deg,37.0,0
+PID,solo voltaje,angulo_deg,37.5,0
+PID,solo voltaje,angulo_deg,38.0,0
+PID,solo voltaje,angulo_deg,38.5,0
+PID,solo voltaje,angulo_deg,39.0,0
+PID,solo voltaje,angulo_deg,39.5,0
+PID,solo voltaje,angulo_deg,40.0,0
+PID,solo voltaje,angulo_deg,40.5,0
+PID,solo voltaje,angulo_deg,41.0,0
+PID,solo voltaje,angulo_deg,41.5,0
+PID,solo voltaje,angulo_deg,42.0,0
+PID,solo voltaje,angulo_deg,42.5,0
+PID,solo voltaje,angulo_deg,43.0,0
+PID,solo voltaje,angulo_deg,43.5,0
+PID,solo voltaje,angulo_deg,44.0,0
+PID,solo voltaje,angulo_deg,44.5,0
+PID-rueda,solo voltaje,angulo_deg,0.0,1
+PID-rueda,solo voltaje,angulo_deg,0.5,1
+PID-rueda,solo voltaje,angulo_deg,1.0,1
+PID-rueda,solo voltaje,angulo_deg,1.5,1
+PID-rueda,solo voltaje,angulo_deg,2.0,1
+PID-rueda,solo voltaje,angulo_deg,2.5,1
+PID-rueda,solo voltaje,angulo_deg,3.0,1
+PID-rueda,solo voltaje,angulo_deg,3.5,1
+PID-rueda,solo voltaje,angulo_deg,4.0,1
+PID-rueda,solo voltaje,angulo_deg,4.5,1
+PID-rueda,solo voltaje,angulo_deg,5.0,1
+PID-rueda,solo voltaje,angulo_deg,5.5,1
+PID-rueda,solo voltaje,angulo_deg,6.0,1
+PID-rueda,solo voltaje,angulo_deg,6.5,1
+PID-rueda,solo voltaje,angulo_deg,7.0,1
+PID-rueda,solo voltaje,angulo_deg,7.5,1
+PID-rueda,solo voltaje,angulo_deg,8.0,1
+PID-rueda,solo voltaje,angulo_deg,8.5,1
+PID-rueda,solo voltaje,angulo_deg,9.0,1
+PID-rueda,solo voltaje,angulo_deg,9.5,1
+PID-rueda,solo voltaje,angulo_deg,10.0,1
+PID-rueda,solo voltaje,angulo_deg,10.5,1
+PID-rueda,solo voltaje,angulo_deg,11.0,1
+PID-rueda,solo voltaje,angulo_deg,11.5,1
+PID-rueda,solo voltaje,angulo_deg,12.0,1
+PID-rueda,solo voltaje,angulo_deg,12.5,1
+PID-rueda,solo voltaje,angulo_deg,13.0,1
+PID-rueda,solo voltaje,angulo_deg,13.5,1
+PID-rueda,solo voltaje,angulo_deg,14.0,1
+PID-rueda,solo voltaje,angulo_deg,14.5,1
+PID-rueda,solo voltaje,angulo_deg,15.0,1
+PID-rueda,solo voltaje,angulo_deg,15.5,1
+PID-rueda,solo voltaje,angulo_deg,16.0,1
+PID-rueda,solo voltaje,angulo_deg,16.5,1
+PID-rueda,solo voltaje,angulo_deg,17.0,1
+PID-rueda,solo voltaje,angulo_deg,17.5,1
+PID-rueda,solo voltaje,angulo_deg,18.0,1
+PID-rueda,solo voltaje,angulo_deg,18.5,1
+PID-rueda,solo voltaje,angulo_deg,19.0,1
+PID-rueda,solo voltaje,angulo_deg,19.5,1
+PID-rueda,solo voltaje,angulo_deg,20.0,1
+PID-rueda,solo voltaje,angulo_deg,20.5,1
+PID-rueda,solo voltaje,angulo_deg,21.0,1
+PID-rueda,solo voltaje,angulo_deg,21.5,1
+PID-rueda,solo voltaje,angulo_deg,22.0,1
+PID-rueda,solo voltaje,angulo_deg,22.5,1
+PID-rueda,solo voltaje,angulo_deg,23.0,1
+PID-rueda,solo voltaje,angulo_deg,23.5,1
+PID-rueda,solo voltaje,angulo_deg,24.0,1
+PID-rueda,solo voltaje,angulo_deg,24.5,1
+PID-rueda,solo voltaje,angulo_deg,24.55,1
+PID-rueda,solo voltaje,angulo_deg,24.6,0
+PID-rueda,solo voltaje,angulo_deg,24.650000000000002,0
+PID-rueda,solo voltaje,angulo_deg,24.700000000000003,0
+PID-rueda,solo voltaje,angulo_deg,24.750000000000004,0
+PID-rueda,solo voltaje,angulo_deg,24.800000000000004,0
+PID-rueda,solo voltaje,angulo_deg,24.850000000000005,0
+PID-rueda,solo voltaje,angulo_deg,24.900000000000006,0
+PID-rueda,solo voltaje,angulo_deg,24.950000000000006,0
+PID-rueda,solo voltaje,angulo_deg,25.0,0
+PID-rueda,solo voltaje,angulo_deg,25.5,0
+PID-rueda,solo voltaje,angulo_deg,26.0,0
+PID-rueda,solo voltaje,angulo_deg,26.5,0
+PID-rueda,solo voltaje,angulo_deg,27.0,0
+PID-rueda,solo voltaje,angulo_deg,27.5,0
+PID-rueda,solo voltaje,angulo_deg,28.0,0
+PID-rueda,solo voltaje,angulo_deg,28.5,0
+PID-rueda,solo voltaje,angulo_deg,29.0,0
+PID-rueda,solo voltaje,angulo_deg,29.5,0
+PID-rueda,solo voltaje,angulo_deg,30.0,0
+PID-rueda,solo voltaje,angulo_deg,30.5,0
+PID-rueda,solo voltaje,angulo_deg,31.0,0
+PID-rueda,solo voltaje,angulo_deg,31.5,0
+PID-rueda,solo voltaje,angulo_deg,32.0,0
+PID-rueda,solo voltaje,angulo_deg,32.5,0
+PID-rueda,solo voltaje,angulo_deg,33.0,0
+PID-rueda,solo voltaje,angulo_deg,33.5,0
+PID-rueda,solo voltaje,angulo_deg,34.0,0
+PID-rueda,solo voltaje,angulo_deg,34.5,0
+PID-rueda,solo voltaje,angulo_deg,35.0,0
+PID-rueda,solo voltaje,angulo_deg,35.5,0
+PID-rueda,solo voltaje,angulo_deg,36.0,0
+PID-rueda,solo voltaje,angulo_deg,36.5,0
+PID-rueda,solo voltaje,angulo_deg,37.0,0
+PID-rueda,solo voltaje,angulo_deg,37.5,0
+PID-rueda,solo voltaje,angulo_deg,38.0,0
+PID-rueda,solo voltaje,angulo_deg,38.5,0
+PID-rueda,solo voltaje,angulo_deg,39.0,0
+PID-rueda,solo voltaje,angulo_deg,39.5,0
+PID-rueda,solo voltaje,angulo_deg,40.0,0
+PID-rueda,solo voltaje,angulo_deg,40.5,0
+PID-rueda,solo voltaje,angulo_deg,41.0,0
+PID-rueda,solo voltaje,angulo_deg,41.5,0
+PID-rueda,solo voltaje,angulo_deg,42.0,0
+PID-rueda,solo voltaje,angulo_deg,42.5,0
+PID-rueda,solo voltaje,angulo_deg,43.0,0
+PID-rueda,solo voltaje,angulo_deg,43.5,0
+PID-rueda,solo voltaje,angulo_deg,44.0,0
+PID-rueda,solo voltaje,angulo_deg,44.5,0
+LQR,solo voltaje,angulo_deg,0.0,1
+LQR,solo voltaje,angulo_deg,0.5,1
+LQR,solo voltaje,angulo_deg,1.0,1
+LQR,solo voltaje,angulo_deg,1.5,1
+LQR,solo voltaje,angulo_deg,2.0,1
+LQR,solo voltaje,angulo_deg,2.5,1
+LQR,solo voltaje,angulo_deg,3.0,1
+LQR,solo voltaje,angulo_deg,3.5,1
+LQR,solo voltaje,angulo_deg,4.0,1
+LQR,solo voltaje,angulo_deg,4.5,1
+LQR,solo voltaje,angulo_deg,5.0,1
+LQR,solo voltaje,angulo_deg,5.5,1
+LQR,solo voltaje,angulo_deg,6.0,1
+LQR,solo voltaje,angulo_deg,6.5,1
+LQR,solo voltaje,angulo_deg,7.0,1
+LQR,solo voltaje,angulo_deg,7.5,1
+LQR,solo voltaje,angulo_deg,8.0,1
+LQR,solo voltaje,angulo_deg,8.5,1
+LQR,solo voltaje,angulo_deg,9.0,1
+LQR,solo voltaje,angulo_deg,9.5,1
+LQR,solo voltaje,angulo_deg,10.0,1
+LQR,solo voltaje,angulo_deg,10.5,1
+LQR,solo voltaje,angulo_deg,11.0,1
+LQR,solo voltaje,angulo_deg,11.5,1
+LQR,solo voltaje,angulo_deg,12.0,1
+LQR,solo voltaje,angulo_deg,12.5,1
+LQR,solo voltaje,angulo_deg,13.0,1
+LQR,solo voltaje,angulo_deg,13.5,1
+LQR,solo voltaje,angulo_deg,14.0,1
+LQR,solo voltaje,angulo_deg,14.5,1
+LQR,solo voltaje,angulo_deg,15.0,1
+LQR,solo voltaje,angulo_deg,15.5,1
+LQR,solo voltaje,angulo_deg,16.0,1
+LQR,solo voltaje,angulo_deg,16.5,1
+LQR,solo voltaje,angulo_deg,17.0,1
+LQR,solo voltaje,angulo_deg,17.5,1
+LQR,solo voltaje,angulo_deg,18.0,1
+LQR,solo voltaje,angulo_deg,18.5,1
+LQR,solo voltaje,angulo_deg,19.0,1
+LQR,solo voltaje,angulo_deg,19.5,1
+LQR,solo voltaje,angulo_deg,20.0,1
+LQR,solo voltaje,angulo_deg,20.5,1
+LQR,solo voltaje,angulo_deg,21.0,1
+LQR,solo voltaje,angulo_deg,21.5,1
+LQR,solo voltaje,angulo_deg,22.0,1
+LQR,solo voltaje,angulo_deg,22.5,1
+LQR,solo voltaje,angulo_deg,23.0,1
+LQR,solo voltaje,angulo_deg,23.5,1
+LQR,solo voltaje,angulo_deg,24.0,1
+LQR,solo voltaje,angulo_deg,24.5,1
+LQR,solo voltaje,angulo_deg,24.55,1
+LQR,solo voltaje,angulo_deg,24.6,0
+LQR,solo voltaje,angulo_deg,24.650000000000002,0
+LQR,solo voltaje,angulo_deg,24.700000000000003,0
+LQR,solo voltaje,angulo_deg,24.750000000000004,0
+LQR,solo voltaje,angulo_deg,24.800000000000004,0
+LQR,solo voltaje,angulo_deg,24.850000000000005,0
+LQR,solo voltaje,angulo_deg,24.900000000000006,0
+LQR,solo voltaje,angulo_deg,24.950000000000006,0
+LQR,solo voltaje,angulo_deg,25.0,0
+LQR,solo voltaje,angulo_deg,25.5,0
+LQR,solo voltaje,angulo_deg,26.0,0
+LQR,solo voltaje,angulo_deg,26.5,0
+LQR,solo voltaje,angulo_deg,27.0,0
+LQR,solo voltaje,angulo_deg,27.5,0
+LQR,solo voltaje,angulo_deg,28.0,0
+LQR,solo voltaje,angulo_deg,28.5,0
+LQR,solo voltaje,angulo_deg,29.0,0
+LQR,solo voltaje,angulo_deg,29.5,0
+LQR,solo voltaje,angulo_deg,30.0,0
+LQR,solo voltaje,angulo_deg,30.5,0
+LQR,solo voltaje,angulo_deg,31.0,0
+LQR,solo voltaje,angulo_deg,31.5,0
+LQR,solo voltaje,angulo_deg,32.0,0
+LQR,solo voltaje,angulo_deg,32.5,0
+LQR,solo voltaje,angulo_deg,33.0,0
+LQR,solo voltaje,angulo_deg,33.5,0
+LQR,solo voltaje,angulo_deg,34.0,0
+LQR,solo voltaje,angulo_deg,34.5,0
+LQR,solo voltaje,angulo_deg,35.0,0
+LQR,solo voltaje,angulo_deg,35.5,0
+LQR,solo voltaje,angulo_deg,36.0,0
+LQR,solo voltaje,angulo_deg,36.5,0
+LQR,solo voltaje,angulo_deg,37.0,0
+LQR,solo voltaje,angulo_deg,37.5,0
+LQR,solo voltaje,angulo_deg,38.0,0
+LQR,solo voltaje,angulo_deg,38.5,0
+LQR,solo voltaje,angulo_deg,39.0,0
+LQR,solo voltaje,angulo_deg,39.5,0
+LQR,solo voltaje,angulo_deg,40.0,0
+LQR,solo voltaje,angulo_deg,40.5,0
+LQR,solo voltaje,angulo_deg,41.0,0
+LQR,solo voltaje,angulo_deg,41.5,0
+LQR,solo voltaje,angulo_deg,42.0,0
+LQR,solo voltaje,angulo_deg,42.5,0
+LQR,solo voltaje,angulo_deg,43.0,0
+LQR,solo voltaje,angulo_deg,43.5,0
+LQR,solo voltaje,angulo_deg,44.0,0
+LQR,solo voltaje,angulo_deg,44.5,0
+LQI,solo voltaje,angulo_deg,0.0,1
+LQI,solo voltaje,angulo_deg,0.5,1
+LQI,solo voltaje,angulo_deg,1.0,1
+LQI,solo voltaje,angulo_deg,1.5,1
+LQI,solo voltaje,angulo_deg,2.0,1
+LQI,solo voltaje,angulo_deg,2.5,1
+LQI,solo voltaje,angulo_deg,3.0,1
+LQI,solo voltaje,angulo_deg,3.5,1
+LQI,solo voltaje,angulo_deg,4.0,1
+LQI,solo voltaje,angulo_deg,4.5,1
+LQI,solo voltaje,angulo_deg,5.0,1
+LQI,solo voltaje,angulo_deg,5.5,1
+LQI,solo voltaje,angulo_deg,6.0,1
+LQI,solo voltaje,angulo_deg,6.5,1
+LQI,solo voltaje,angulo_deg,7.0,1
+LQI,solo voltaje,angulo_deg,7.5,1
+LQI,solo voltaje,angulo_deg,8.0,1
+LQI,solo voltaje,angulo_deg,8.5,1
+LQI,solo voltaje,angulo_deg,9.0,1
+LQI,solo voltaje,angulo_deg,9.5,1
+LQI,solo voltaje,angulo_deg,10.0,1
+LQI,solo voltaje,angulo_deg,10.5,1
+LQI,solo voltaje,angulo_deg,11.0,1
+LQI,solo voltaje,angulo_deg,11.5,1
+LQI,solo voltaje,angulo_deg,12.0,1
+LQI,solo voltaje,angulo_deg,12.5,1
+LQI,solo voltaje,angulo_deg,13.0,1
+LQI,solo voltaje,angulo_deg,13.5,1
+LQI,solo voltaje,angulo_deg,14.0,1
+LQI,solo voltaje,angulo_deg,14.5,1
+LQI,solo voltaje,angulo_deg,15.0,1
+LQI,solo voltaje,angulo_deg,15.5,1
+LQI,solo voltaje,angulo_deg,16.0,1
+LQI,solo voltaje,angulo_deg,16.5,1
+LQI,solo voltaje,angulo_deg,17.0,1
+LQI,solo voltaje,angulo_deg,17.5,1
+LQI,solo voltaje,angulo_deg,18.0,1
+LQI,solo voltaje,angulo_deg,18.5,1
+LQI,solo voltaje,angulo_deg,19.0,1
+LQI,solo voltaje,angulo_deg,19.5,1
+LQI,solo voltaje,angulo_deg,20.0,1
+LQI,solo voltaje,angulo_deg,20.5,1
+LQI,solo voltaje,angulo_deg,21.0,1
+LQI,solo voltaje,angulo_deg,21.5,1
+LQI,solo voltaje,angulo_deg,22.0,1
+LQI,solo voltaje,angulo_deg,22.5,1
+LQI,solo voltaje,angulo_deg,23.0,1
+LQI,solo voltaje,angulo_deg,23.5,1
+LQI,solo voltaje,angulo_deg,24.0,1
+LQI,solo voltaje,angulo_deg,24.5,1
+LQI,solo voltaje,angulo_deg,24.55,1
+LQI,solo voltaje,angulo_deg,24.6,0
+LQI,solo voltaje,angulo_deg,24.650000000000002,0
+LQI,solo voltaje,angulo_deg,24.700000000000003,0
+LQI,solo voltaje,angulo_deg,24.750000000000004,0
+LQI,solo voltaje,angulo_deg,24.800000000000004,0
+LQI,solo voltaje,angulo_deg,24.850000000000005,0
+LQI,solo voltaje,angulo_deg,24.900000000000006,0
+LQI,solo voltaje,angulo_deg,24.950000000000006,0
+LQI,solo voltaje,angulo_deg,25.0,0
+LQI,solo voltaje,angulo_deg,25.5,0
+LQI,solo voltaje,angulo_deg,26.0,0
+LQI,solo voltaje,angulo_deg,26.5,0
+LQI,solo voltaje,angulo_deg,27.0,0
+LQI,solo voltaje,angulo_deg,27.5,0
+LQI,solo voltaje,angulo_deg,28.0,0
+LQI,solo voltaje,angulo_deg,28.5,0
+LQI,solo voltaje,angulo_deg,29.0,0
+LQI,solo voltaje,angulo_deg,29.5,0
+LQI,solo voltaje,angulo_deg,30.0,0
+LQI,solo voltaje,angulo_deg,30.5,0
+LQI,solo voltaje,angulo_deg,31.0,0
+LQI,solo voltaje,angulo_deg,31.5,0
+LQI,solo voltaje,angulo_deg,32.0,0
+LQI,solo voltaje,angulo_deg,32.5,0
+LQI,solo voltaje,angulo_deg,33.0,0
+LQI,solo voltaje,angulo_deg,33.5,0
+LQI,solo voltaje,angulo_deg,34.0,0
+LQI,solo voltaje,angulo_deg,34.5,0
+LQI,solo voltaje,angulo_deg,35.0,0
+LQI,solo voltaje,angulo_deg,35.5,0
+LQI,solo voltaje,angulo_deg,36.0,0
+LQI,solo voltaje,angulo_deg,36.5,0
+LQI,solo voltaje,angulo_deg,37.0,0
+LQI,solo voltaje,angulo_deg,37.5,0
+LQI,solo voltaje,angulo_deg,38.0,0
+LQI,solo voltaje,angulo_deg,38.5,0
+LQI,solo voltaje,angulo_deg,39.0,0
+LQI,solo voltaje,angulo_deg,39.5,0
+LQI,solo voltaje,angulo_deg,40.0,0
+LQI,solo voltaje,angulo_deg,40.5,0
+LQI,solo voltaje,angulo_deg,41.0,0
+LQI,solo voltaje,angulo_deg,41.5,0
+LQI,solo voltaje,angulo_deg,42.0,0
+LQI,solo voltaje,angulo_deg,42.5,0
+LQI,solo voltaje,angulo_deg,43.0,0
+LQI,solo voltaje,angulo_deg,43.5,0
+LQI,solo voltaje,angulo_deg,44.0,0
+LQI,solo voltaje,angulo_deg,44.5,0
