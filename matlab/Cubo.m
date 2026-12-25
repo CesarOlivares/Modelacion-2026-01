@@ -47,6 +47,7 @@ classdef Cubo
                 p.I_max_A = Inf;
             end
             p.d = p.lado*sqrt(2)/2;
+            p.M_lateral = 0;
             p.M_grav = (p.m_cubo + p.m_rueda)*Cubo.G*p.d;
             p.I_barra = p.I_cubo + (p.m_cubo + p.m_rueda)*p.d^2;
         end
@@ -90,7 +91,8 @@ classdef Cubo
             if nargin < 4, tau_d = 0; end
             u = Cubo.actuador(u, x(3,:), p);
             tau_m = p.K_t*x(4,:); tau_f = Cubo.friccion(x(3,:), p);
-            theta_dd = (p.M_grav*sin(x(1,:)) - tau_m + tau_f + tau_d)/p.I_barra;
+            gravedad = p.M_grav*sin(x(1,:)) + p.M_lateral*cos(x(1,:));
+            theta_dd = (gravedad - tau_m + tau_f + tau_d)/p.I_barra;
             dx = [x(2,:); theta_dd; (tau_m - tau_f)/p.I_rueda - theta_dd;
                   (u - p.R*x(4,:) - p.K_t*x(3,:))/p.L];
         end
@@ -250,12 +252,16 @@ classdef Cubo
                 op.errores = [0 zeros(1,4); Cubo.TS zeros(1,4)]
                 op.tau_patada = Cubo.TORQUE_GOLPE_NM
                 op.t_patada = Cubo.INICIO_GOLPE_S; op.dur_patada = Cubo.DURACION_GOLPE_S
+                op.periodo_golpe = 1; op.delta_cm = 0
             end
             pd = Cubo.parametros(false);
             pid = Cubo.pidPolos(pd);
             lqr = Cubo.lqrDiscreto(Cubo.parametros());
             lqi = Cubo.lqiDiscreto(Cubo.parametros());
             P = Cubo.parametros(completo);
+            masa = P.m_cubo + P.m_rueda;
+            P.M_lateral = masa*Cubo.G*op.delta_cm;
+            P.I_barra = P.I_barra + masa*op.delta_cm^2;
             extra = {'Ts', Cubo.TS; 'angulo_caida', Cubo.ANGULO_CAIDA; 'x0', x0(:);
                 'controlador', controlador; 'Kp', pid.Kp; 'Ki', pid.Ki; 'Kd', pid.Kd; 'K', lqr.K;
                 'K_lqi', lqi.K; 'Kw', Cubo.KW; 'paso_w', Sensores.PASO_W; 'paso_i', Sensores.PASO_I};

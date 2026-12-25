@@ -38,6 +38,7 @@ class Parametros:
     V_max: float = FACTOR_SALIDA_ESCON * ALIMENTACION_V
     w_suave: float = W_SUAVE
     I_max_A: float = I_PICO_A         # Pico del ESCON durante menos de 20 s (docs/fuentes.md).
+    delta_cm: float = 0.0      # m, desplazamiento transversal del centro de masa
 
     @property
     def d(self):
@@ -52,7 +53,7 @@ class Parametros:
     @property
     def I_barra(self):
         """Inercia efectiva respecto de la arista, sin la rueda girando [kg m2]."""
-        return self.I_cubo + (self.m_cubo + self.m_rueda) * self.d ** 2
+        return self.I_cubo + (self.m_cubo + self.m_rueda) * (self.d ** 2 + self.delta_cm ** 2)
 
     @property
     def theta_max_rad(self):
@@ -82,7 +83,8 @@ def derivadas(x, u, p, tau_d=0.0):
     """Ecuaciones de Euler-Lagrange del cubo con rueda y motor DC. x tiene forma (..., 4)."""
     theta, theta_dot, w, i = np.moveaxis(x, -1, 0)
     tau_m, tau_f = p.K_t * i, friccion(w, p)
-    theta_dd = (p.M_grav * np.sin(theta) - tau_m + tau_f + tau_d) / p.I_barra
+    gravedad = p.M_grav * np.sin(theta) + (p.m_cubo + p.m_rueda) * G * p.delta_cm * np.cos(theta)
+    theta_dd = (gravedad - tau_m + tau_f + tau_d) / p.I_barra
     w_dot = (tau_m - tau_f) / p.I_rueda - theta_dd
     # El puente responde al giro instantaneo incluso entre muestras del controlador.
     i_dot = (actuador(u, w, p) - p.R * i - p.K_t * w) / p.L

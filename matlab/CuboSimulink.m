@@ -9,8 +9,9 @@ classdef CuboSimulink
             sys = linearize(mdl, io);
         end
 
-        function mdl = construirSimulink(archivo)
+        function mdl = construirSimulink(archivo, n_golpes)
             % Construye el diagrama reproducible con el mismo paso RK4 que MATLAB.
+            if nargin < 2, n_golpes = 1; end
             [carpeta, mdl] = fileparts(archivo);
             if ~isfolder(carpeta), mkdir(carpeta); end
             if bdIsLoaded(mdl), close_system(mdl, 0); end
@@ -23,7 +24,7 @@ classdef CuboSimulink
             CuboSimulink.construirControlador(mdl, ts);
             CuboSimulink.construirRetardo(mdl, ts);
             CuboSimulink.construirDriver(mdl);
-            CuboSimulink.conectarModelo(mdl, ts);
+            CuboSimulink.conectarModelo(mdl, ts, n_golpes);
             save_system(mdl, archivo);
         end
 
@@ -75,13 +76,17 @@ classdef CuboSimulink
                  {'InvI','gain','Gain','1/P.I_barra'}, {'Int_dth','int','InitialCondition','P.x0(2)'}, ...
                  {'Int_th','int','InitialCondition','P.x0(1)'}, ...
                  {'Sin','trig','Operator','sin'}, {'Grav','gain','Gain','P.M_grav'}, ...
+                 {'Cos','trig','Operator','cos'}, {'Lateral','gain','Gain','P.M_lateral'}, ...
+                 {'Gravedad','sum','Inputs','++'}, ...
                  {'Rueda','sum','Inputs','+-'}, {'InvIw','gain','Gain','1/P.I_rueda'}, ...
                  {'Relativa','sum','Inputs','+-'}, ...
                  {'Int_w','int','InitialCondition','P.x0(3)'}, ...
                  {'theta','out'}, {'theta_dot','out'}, {'w','out'}}, ...
-                {'Grav/1','Torques/1'; 'tau_m/1','Torques/2'; 'tau_f/1','Torques/3'; 'tau_d/1','Torques/4';
+                {'Gravedad/1','Torques/1'; 'tau_m/1','Torques/2'; 'tau_f/1','Torques/3'; 'tau_d/1','Torques/4';
                  'Torques/1','InvI/1'; 'InvI/1','Int_dth/1';
                  'Int_dth/1','Int_th/1'; 'Int_th/1','Sin/1'; 'Sin/1','Grav/1';
+                 'Int_th/1','Cos/1'; 'Cos/1','Lateral/1';
+                 'Grav/1','Gravedad/1'; 'Lateral/1','Gravedad/2';
                  'Int_th/1','theta/1'; 'Int_dth/1','theta_dot/1'; 'tau_m/1','Rueda/1'; 'tau_f/1','Rueda/2';
                  'Rueda/1','InvIw/1'; 'InvIw/1','Relativa/1';
                  'InvI/1','Relativa/2'; 'Relativa/1','Int_w/1'; 'Int_w/1','w/1'});
@@ -196,7 +201,7 @@ classdef CuboSimulink
                  'Tension/1','u/1'});
         end
 
-        function conectarModelo(mdl, ts)
+        function conectarModelo(mdl, ts, n_golpes)
             % Selecciona el regulador y registra la respuesta al mismo golpe en ambos casos.
             CuboSimulink.armar(mdl, ...
                 {{'Saturacion','sat','UpperLimit','P.V_max','LowerLimit','-P.V_max'}, ...
@@ -212,6 +217,37 @@ classdef CuboSimulink
                  'GolpeInicio/1','Golpe/1'; 'GolpeFin/1','Golpe/2';
                  'Golpe/1','Planta/2'; 'Planta/1','RegistroX/1';
                  'Saturacion/1','RegistroU/1'});
+            CuboSimulink.agregarGolpes(mdl, n_golpes);
+            set_param([mdl '/RegistroU'], 'Name', 'Registro de voltaje');
+            set_param([mdl '/RegistroX'], 'Name', 'Registro de estados');
+            golpe = [mdl '/Golpe'];
+            try
+                set_param(golpe,'NameLocation','left');
+            catch
+                set_param(golpe,'ShowName','off');
+                p = get_param(golpe,'Position');
+                nota = Simulink.Annotation(mdl,'Golpe');
+                nota.Position = p(1:2) + [-38 4];
+            end
+        end
+
+        function agregarGolpes(mdl, n_golpes)
+            % Reutiliza los dos escalones del pulso nominal para cada golpe extra.
+            if n_golpes < 2, return; end
+            % Desplaza los extremos por debajo del error de redondeo de la malla temporal.
+            ajuste = ' - 1e-12';
+            set_param([mdl '/GolpeInicio'],'Time',['P.t_patada' ajuste]);
+            set_param([mdl '/GolpeFin'],'Time',['P.t_patada + P.dur_patada' ajuste]);
+            set_param([mdl '/Golpe'], 'Inputs', repmat('+',1,2*n_golpes));
+            for k = 2:n_golpes
+                inicio = sprintf('GolpeInicio%d',k);
+                fin = sprintf('GolpeFin%d',k);
+                tiempo = sprintf('P.t_patada + %d*P.periodo_golpe',k-1);
+                add_block([mdl '/GolpeInicio'],[mdl '/' inicio], 'Time',[tiempo ajuste]);
+                add_block([mdl '/GolpeFin'],[mdl '/' fin], 'Time',[tiempo ' + P.dur_patada' ajuste]);
+                add_line(mdl,[inicio '/1'],sprintf('Golpe/%d',2*k-1),'autorouting','on');
+                add_line(mdl,[fin '/1'],sprintf('Golpe/%d',2*k),'autorouting','on');
+            end
         end
 
         function ruta = subsistema(padre, nombre)
